@@ -1,0 +1,269 @@
+object SoundForm: TSoundForm
+  Left = 174
+  Height = 344
+  Top = 352
+  Width = 202
+  ActiveControl = NameEdit
+  BorderStyle = bsSingle
+  Caption = 'Sound Properties'
+  ClientHeight = 344
+  ClientWidth = 202
+  Font.Height = -11
+  Font.Name = 'lucida [b&h]'
+  FormStyle = fsStayOnTop
+  OnClose = FormClose
+  OnDeactivate = FormDeactivate
+  OnDestroy = FormDestroy
+  Position = poDesktopCenter
+  LCLVersion = '0.9.29'
+  Visible = True
+  object NameLabel: TLabel
+    Left = 8
+    Height = 17
+    Top = 8
+    Width = 33
+    AutoSize = False
+    Caption = '&Name:'
+    FocusControl = NameEdit
+    Layout = tlCenter
+    ParentColor = False
+  end
+  object FileNameLabel: TLabel
+    Left = 8
+    Height = 21
+    Top = 112
+    Width = 189
+    AutoSize = False
+    Caption = 'Filename: '
+    ParentColor = False
+    ParentShowHint = False
+    ShowHint = True
+  end
+  object OKBtn: TButton
+    Left = 116
+    Height = 21
+    Top = 300
+    Width = 81
+    Caption = '&OK'
+    Default = True
+    ModalResult = 1
+    OnClick = OKBtnClick
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 6
+  end
+  object NameEdit: TEdit
+    Left = 48
+    Height = 21
+    Hint = 'The name of the sound'
+    Top = 8
+    Width = 149
+    OnChange = NameEditChange
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+  end
+  object SaveBtn: TButton
+    Left = 8
+    Height = 21
+    Hint = 'Save the sound to a file'
+    Top = 72
+    Width = 189
+    Caption = 'Sa&ve Sound'
+    OnClick = SaveBtnClick
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 2
+  end
+  object FileBtn: TButton
+    Left = 8
+    Height = 21
+    Hint = 'Load the sound from a file'
+    Top = 40
+    Width = 132
+    Caption = '&Load Sound'
+    OnClick = FileBtnClick
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 1
+  end
+  object AdvancedPanel: TPanel
+    Left = 0
+    Height = 152
+    Top = 128
+    Width = 207
+    BevelOuter = bvNone
+    ClientHeight = 152
+    ClientWidth = 207
+    TabOrder = 3
+    object VolumeLabel: TLabel
+      Left = 8
+      Height = 25
+      Top = 8
+      Width = 52
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'Volume:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object PanLabel: TLabel
+      Left = 8
+      Height = 25
+      Top = 44
+      Width = 44
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'Pan:'
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object PreloadCheck: TCheckBox
+      Left = 8
+      Height = 18
+      Hint = 'Indicates whether to preload the sound when the game starts'
+      Top = 80
+      Width = 67
+      Caption = '&Preload'
+      OnClick = PreloadCheckClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 2
+    end
+    object EditSoundBtn: TButton
+      Left = 8
+      Height = 21
+      Hint = 'Edit the sound using an external sound editor'
+      Top = 116
+      Width = 189
+      Caption = '&Edit Sound'
+      OnClick = EditSoundBtnClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 3
+    end
+    object VolumeBar: TTrackBar
+      Left = 60
+      Height = 29
+      Hint = 'Indicates the default volume for the sound'
+      Top = 8
+      Width = 129
+      Frequency = 7
+      Max = 100
+      OnChange = VolumeBarChange
+      PageSize = 10
+      Position = 100
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+    end
+    object PanBar: TTrackBar
+      Left = 60
+      Height = 29
+      Hint = 'Indicates the default pan for the sound'
+      Top = 44
+      Width = 129
+      Frequency = 10
+      Max = 50
+      Min = -50
+      OnChange = PanBarChange
+      PageSize = 10
+      Position = 0
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+    end
+  end
+  object PlayBtn: TBitBtn
+    Left = 149
+    Height = 24
+    Hint = 'Play the sound'
+    Top = 40
+    Width = 24
+    Glyph.Data = {
+      36030000424D3603000000000000360000002800000010000000100000000100
+      18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+      FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF006600395E2AFF00FFFF
+      00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+      FF00FFFF00FF006600026F04165D0EFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF00660016AB2B07840F05
+      6303FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+      FF00FFFF00FF0066001CB53617B02D0C95171A5C11FF00FFFF00FFFF00FFFF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF00660022BB441CB53617
+      B02D037906096105FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+      FF00FFFF00FF00660029C25222BB441CB5360FA91F05880B275A1BFF00FFFF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF00660030C96029C25222
+      BB4417B02D0FA91F02710311610BFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+      FF00FFFF00FF00660033CC6630C96029C2521CB53617B02D037D06066404FF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF00660035CE6833CC6630
+      C96022BB4415A128165D0EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+      FF00FFFF00FF0066003CD56F35CE6833CC66149428056303FF00FFFF00FFFF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF00660043DC763CD56F2B
+      BB550F5F09FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+      FF00FFFF00FF00660049E27C25A842046D07FF00FFFF00FFFF00FFFF00FFFF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF006600158721096105FF
+      00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+      FF00FFFF00FF006600245D19FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+      00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+    }
+    NumGlyphs = 0
+    OnClick = PlayBtnClick
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 4
+  end
+  object StopBtn: TBitBtn
+    Left = 173
+    Height = 24
+    Hint = 'Stop the sound'
+    Top = 40
+    Width = 24
+    Glyph.Data = {
+      36030000424D3603000000000000360000002800000010000000100000000100
+      18000000000000030000330B0000330B00000000000000000000FF00FFFF00FF
+      FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+      FFFF00FFFF00FFFF00FFFF00FFFF00FF0F30B51636B81A39B81A39B71839BB17
+      39B91337BD0D35C00A32C0072FBE022CC00026B6FF00FFFF00FFFF00FF1138D4
+      1F44D92A4DDA2F51DA2E51DB2C51DB2951DC244FDF1C4BE01547E00D42E0053A
+      E00132D70026B5FF00FFFF00FF1941DE2C50E13759E34464E57E94EDE2E8FBFF
+      FFFFFFFFFFDCE4FB7192F1134BE90A43E80439E0022BBEFF00FFFF00FF2248DF
+      385AE34363E4A2B2F2FFFFFFBBC8F6728FEE6F8FEFBACAF8FFFFFF98B1F60E48
+      E9083EE1052EC1FF00FFFF00FF2C51E14261E48B9EEEFFFFFF8398EE4669E640
+      66E73763E82C5DE97294F1FFFFFF6B8DF00F43E10B33C1FF00FFFF00FF3558E2
+      4B68E5EBEFFCBBC6F54E6DE6496AE6FFFFFFFFFFFF2D5CE82456E8B6C7F8DBE3
+      FB1848E01238C2FF00FFFF00FF3F5FE4536FE7FFFFFF8195ED506DE64868E5FF
+      FFFFFFFFFF2C58E62352E66587EEFFFFFF1F4CDF183CC0FF00FFFF00FF4564E5
+      5A75E8FFFFFF8195ED506CE64867E5FFFFFFFFFFFF2C55E42450E46483ECFFFF
+      FF254EDE1D3FBFFF00FFFF00FF4F6CE6637DE8EFF1FDB7C2F5516CE64865E4FF
+      FFFFFFFFFF2C52E2264EE2B0BFF5E0E6FB2A50DC2141BFFF00FFFF00FF536FE7
+      6C85EA97A9F1FFFFFF8093ED4C67E54261E43A5BE33054E26C86EBFFFFFF728A
+      EC2D51DC2342BEFF00FFFF00FF5E79E87A91EC7089EBA6B5F2FFFFFFB1BDF470
+      86EA6B83E9B0BDF4FFFFFF95A8F03053E12F52DB2342BDFF00FFFF00FF6B85EA
+      8DA1EF8097ED6F88EB97A8F0EEF0FCFFFFFFFFFFFFE9EDFC899DEE4162E43A5C
+      E33053DC1E3EBCFF00FFFF00FF778EEC9DAEF18CA0EF7990EC7089EB6A83E965
+      7EE9627CE95D78E85673E74E6CE64162E42F52DB1939BAFF00FFFF00FFFF00FF
+      768DEC6781EA5B76E85470E74F6CE64A69E64B69E54665E53F60E33B5DE33154
+      E22347D8FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+      00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+    }
+    NumGlyphs = 0
+    OnClick = StopBtnClick
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 5
+  end
+  object OpenDialog1: TOpenDialog
+    Filter = 'Sound files|*.wav;*.mid;*.mp3|Wave files|*.wav|Midi files|*.mid|MP3 files|*.mp3|All files|*.*'
+    Options = [ofHideReadOnly, ofFileMustExist]
+    left = 152
+    top = 208
+  end
+  object SaveDialog1: TSaveDialog
+    Filter = 'wave files|*.wav'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    left = 96
+    top = 208
+  end
+end

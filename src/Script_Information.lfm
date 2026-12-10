@@ -1,0 +1,118 @@
+object ScriptInfoForm: TScriptInfoForm
+  Left = 550
+  Height = 409
+  Top = 267
+  Width = 416
+  ActiveControl = InfoList
+  Caption = 'Script Information'
+  ClientHeight = 409
+  ClientWidth = 416
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  OnClose = FormClose
+  Position = poDefault
+  LCLVersion = '0.9.29'
+  Visible = True
+  object ToolBar: TToolBar
+    Left = 0
+    Height = 24
+    Top = 0
+    Width = 416
+    AutoSize = True
+    BorderWidth = 1
+    Images = ImagesForm.ToolbarImages
+    Indent = 3
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+    object OKBtn: TToolButton
+      Left = 3
+      Hint = 'Close the form'
+      Top = 2
+      Caption = 'OKBtn'
+      ImageIndex = 18
+      OnClick = OKBtnClick
+    end
+    object ToolButton2: TToolButton
+      Left = 26
+      Top = 2
+      Width = 8
+      Caption = 'ToolButton2'
+      ImageIndex = 14
+      Style = tbsSeparator
+    end
+    object SaveBtn: TToolButton
+      Left = 34
+      Hint = 'Save the information to a file'
+      Top = 2
+      Caption = 'SaveBtn'
+      ImageIndex = 2
+      OnClick = SaveBtnClick
+    end
+    object ToolButton3: TToolButton
+      Left = 57
+      Top = 2
+      Width = 8
+      Caption = 'ToolButton3'
+      ImageIndex = 3
+      Style = tbsSeparator
+    end
+    object PrintBtn: TToolButton
+      Left = 65
+      Hint = 'Print the information'
+      Top = 2
+      Caption = 'PrintBtn'
+      ImageIndex = 3
+      OnClick = PrintBtnClick
+    end
+    object ToolButton1: TToolButton
+      Left = 88
+      Top = 2
+      Width = 8
+      Caption = 'ToolButton1'
+      ImageIndex = 4
+      Style = tbsSeparator
+    end
+    object RefreshBtn: TToolButton
+      Left = 96
+      Hint = 'Refresh the Information'
+      Top = 2
+      Caption = 'RefreshBtn'
+      ImageIndex = 84
+      OnClick = RefreshBtnClick
+    end
+  end
+  object InfoStatus: TStatusBar
+    Left = 0
+    Height = 15
+    Top = 394
+    Width = 416
+    Panels = <    
+      item
+        Text = 'Click a line to move to the resource'
+        Width = 50
+      end>
+  end
+  object InfoList: TMemo
+    Left = 0
+    Height = 370
+    Top = 24
+    Width = 416
+    Align = alClient
+    ParentFont = False
+    ScrollBars = ssAutoVertical
+    TabOrder = 1
+  end
+  object PrintDialog1: TPrintDialog
+    left = 168
+    top = 40
+  end
+  object SaveDialog1: TSaveDialog
+    DefaultExt = '.rtf'
+    Filter = 'Documents|*.rtf|Text Files|*.txt'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    left = 128
+    top = 40
+  end
+end

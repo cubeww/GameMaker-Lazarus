@@ -1,0 +1,98 @@
+object ObjectInformationForm: TObjectInformationForm
+  Left = 363
+  Height = 547
+  Top = 118
+  Width = 476
+  ActiveControl = TextObj
+  Caption = 'Object Information'
+  ClientHeight = 547
+  ClientWidth = 476
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  OnActivate = FormActivate
+  OnClose = FormClose
+  Position = poDefaultPosOnly
+  LCLVersion = '0.9.29'
+  object ToolBar: TToolBar
+    Left = 0
+    Height = 24
+    Top = 0
+    Width = 476
+    AutoSize = True
+    BorderWidth = 1
+    Images = ImagesForm.ToolbarImages
+    Indent = 3
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+    object OKBtn: TToolButton
+      Left = 3
+      Hint = 'Close the form'
+      Top = 2
+      Caption = 'OKBtn'
+      ImageIndex = 18
+      OnClick = OKBtnClick
+    end
+    object ToolButton2: TToolButton
+      Left = 26
+      Top = 2
+      Width = 8
+      Caption = 'ToolButton2'
+      ImageIndex = 14
+      Style = tbsSeparator
+    end
+    object SaveBtn: TToolButton
+      Left = 34
+      Hint = 'Save the object information to a file'
+      Top = 2
+      Caption = 'SaveBtn'
+      ImageIndex = 2
+      OnClick = SaveBtnClick
+    end
+    object ToolButton3: TToolButton
+      Left = 57
+      Top = 2
+      Width = 8
+      Caption = 'ToolButton3'
+      ImageIndex = 3
+      Style = tbsSeparator
+    end
+    object PrintBtn: TToolButton
+      Left = 65
+      Hint = 'Print the object information'
+      Top = 2
+      Caption = 'PrintBtn'
+      ImageIndex = 3
+      OnClick = PrintBtnClick
+    end
+  end
+  object TextObj: TMemo
+    Left = 0
+    Height = 523
+    Top = 24
+    Width = 476
+    Align = alClient
+    ParentFont = False
+    ScrollBars = ssAutoVertical
+    TabOrder = 1
+  end
+  object PrintDialog1: TPrintDialog
+    left = 168
+    top = 40
+  end
+  object SaveDialog1: TSaveDialog
+    DefaultExt = '.rtf'
+    Filter = 'Documents|*.rtf|Text Files|*.txt'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    left = 128
+    top = 40
+  end
+  object RefreshTimer: TTimer
+    Enabled = False
+    Interval = 50
+    OnTimer = RefreshTimerTimer
+    left = 56
+    top = 104
+  end
+end

@@ -1,0 +1,316 @@
+object TimeLineForm: TTimeLineForm
+  Left = 65
+  Height = 383
+  Top = 729
+  Width = 741
+  ActiveControl = ActionPages
+  Caption = 'Time Line Properties'
+  ClientHeight = 383
+  ClientWidth = 741
+  Constraints.MinHeight = 380
+  Constraints.MinWidth = 544
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnResize = FormResize
+  Position = poDesktopCenter
+  LCLVersion = '0.9.29'
+  Visible = True
+  object Panel1: TPanel
+    Left = 0
+    Height = 383
+    Top = 0
+    Width = 200
+    Align = alLeft
+    BevelOuter = bvLowered
+    ClientHeight = 383
+    ClientWidth = 200
+    ParentFont = False
+    TabOrder = 0
+    object Label2: TLabel
+      Left = 12
+      Height = 17
+      Top = 12
+      Width = 41
+      AutoSize = False
+      Caption = '&Name:'
+      FocusControl = NameEdit
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+    end
+    object OKBtn: TButton
+      Left = 12
+      Height = 21
+      Top = 292
+      Width = 180
+      Caption = '&OK'
+      Default = True
+      ModalResult = 1
+      OnClick = OKBtnClick
+      ParentFont = False
+      TabOrder = 7
+    end
+    object NameEdit: TEdit
+      Left = 12
+      Height = 21
+      Hint = 'The name of the time line'
+      Top = 36
+      Width = 180
+      AutoSize = False
+      OnChange = NameEditChange
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 0
+    end
+    object AddEventBtn: TButton
+      Left = 12
+      Height = 21
+      Hint = 'Click here to add another moment'
+      Top = 84
+      Width = 80
+      BorderSpacing.InnerBorder = 4
+      Caption = 'Add'
+      OnClick = AddEventBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 1
+    end
+    object DeleteEventBtn: TButton
+      Left = 12
+      Height = 21
+      Hint = 'Delete the currently selected moment'
+      Top = 120
+      Width = 80
+      BorderSpacing.InnerBorder = 4
+      Caption = 'Delete'
+      OnClick = DeleteEventBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 3
+    end
+    object ChangeEventBtn: TButton
+      Left = 112
+      Height = 21
+      Hint = 'Change the moment'
+      Top = 84
+      Width = 80
+      BorderSpacing.InnerBorder = 4
+      Caption = 'Change'
+      OnClick = ChangeEventBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 2
+    end
+    object MergeEventBtn: TButton
+      Left = 112
+      Height = 21
+      Hint = 'Merges a number of moments into one'
+      Top = 172
+      Width = 80
+      BorderSpacing.InnerBorder = 4
+      Caption = 'Merge'
+      OnClick = MergeEventBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 5
+    end
+    object ShiftEventBtn: TButton
+      Left = 12
+      Height = 21
+      Hint = 'Shift moments by an amount'
+      Top = 172
+      Width = 80
+      BorderSpacing.InnerBorder = 4
+      Caption = 'Shift'
+      OnClick = ShiftEventBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 4
+    end
+    object ClearEventBtn: TButton
+      Left = 12
+      Height = 21
+      Hint = 'Clears all moments'
+      Top = 208
+      Width = 80
+      BorderSpacing.InnerBorder = 4
+      Caption = 'Clear'
+      OnClick = ClearEventBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 6
+    end
+    object DuplicateEventBtn: TButton
+      Left = 112
+      Height = 21
+      Hint = 'Duplicates the moment'
+      Top = 120
+      Width = 80
+      BorderSpacing.InnerBorder = 4
+      Caption = 'Duplicate'
+      OnClick = DuplicateEventBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 8
+    end
+  end
+  object ActionPanel: TPanel
+    Left = 200
+    Height = 383
+    Top = 0
+    Width = 405
+    Align = alClient
+    BevelOuter = bvLowered
+    ClientHeight = 383
+    ClientWidth = 405
+    ParentFont = False
+    TabOrder = 1
+    object Label3: TLabel
+      Left = 12
+      Height = 18
+      Top = 12
+      Width = 62
+      Caption = 'Moments:'
+      ParentColor = False
+      ParentFont = False
+    end
+    object Label4: TLabel
+      Left = 208
+      Height = 18
+      Top = 12
+      Width = 52
+      Caption = 'Actions:'
+      ParentColor = False
+      ParentFont = False
+    end
+    object ActionList: TListBox
+      AnchorSideTop.Control = Label4
+      AnchorSideTop.Side = asrBottom
+      Left = 208
+      Height = 275
+      Hint = ' '
+      Top = 30
+      Width = 185
+      DragMode = dmAutomatic
+      ItemHeight = 26
+      OnDblClick = ActionListDblClick
+      OnDragDrop = ActionListDragDrop
+      OnDragOver = ActionListDragOver
+      OnDrawItem = ActionListDrawItem
+      OnMouseMove = ActionListMouseMove
+      OnMouseDown = ActionListMouseDown
+      OnStartDrag = ActionListStartDrag
+      ParentShowHint = False
+      ParentFont = False
+      PopupMenu = ListMenu
+      Style = lbOwnerDrawFixed
+      TabOrder = 0
+    end
+    object EventList: TListBox
+      AnchorSideTop.Control = Label3
+      AnchorSideTop.Side = asrBottom
+      Left = 12
+      Height = 275
+      Hint = ' '
+      Top = 30
+      Width = 185
+      ItemHeight = 0
+      OnClick = EventListClick
+      ParentShowHint = False
+      ParentFont = False
+      PopupMenu = EventsMenu
+      TabOrder = 1
+    end
+  end
+  object ActionPages: TPageControl
+    Left = 605
+    Height = 383
+    Top = 0
+    Width = 136
+    Align = alRight
+    Font.CharSet = ANSI_CHARSET
+    Font.Height = -11
+    Font.Name = 'Arial'
+    ParentFont = False
+    TabOrder = 2
+    TabPosition = tpRight
+  end
+  object ListMenu: TPopupMenu
+    left = 416
+    top = 36
+    object EditProperties1: TMenuItem
+      Caption = '&Edit Values'
+      OnClick = EditProperties1Click
+    end
+    object N6: TMenuItem
+      Caption = '-'
+    end
+    object Cut1: TMenuItem
+      Caption = 'C&ut'
+      ShortCut = 16472
+      OnClick = Cut1Click
+    end
+    object Copy1: TMenuItem
+      Caption = '&Copy'
+      ShortCut = 16451
+      OnClick = Copy1Click
+    end
+    object Paste1: TMenuItem
+      Caption = '&Paste'
+      ShortCut = 16470
+      OnClick = Paste1Click
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object Delete1: TMenuItem
+      Caption = '&Delete'
+      ShortCut = 46
+      OnClick = Delete1Click
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object SelectAll1: TMenuItem
+      Caption = 'Select &All'
+      ShortCut = 16449
+      OnClick = SelectAll1Click
+    end
+    object N3: TMenuItem
+      Caption = '-'
+    end
+    object Clear1: TMenuItem
+      Caption = 'C&lear'
+      OnClick = Clear1Click
+    end
+  end
+  object EventsMenu: TPopupMenu
+    left = 216
+    top = 36
+    object AddEvent1: TMenuItem
+      Caption = 'Add Moment'
+      OnClick = AddEventBtnClick
+    end
+    object ChangeEvent1: TMenuItem
+      Caption = 'Change Moment'
+      OnClick = ChangeEventBtnClick
+    end
+    object DeleteEvent1: TMenuItem
+      Caption = 'Delete Moment'
+      OnClick = DeleteEventBtnClick
+    end
+    object N4: TMenuItem
+      Caption = '-'
+    end
+    object ShiftMoments1: TMenuItem
+      Caption = 'Shift Moments'
+      OnClick = ShiftEventBtnClick
+    end
+    object MergeMoments1: TMenuItem
+      Caption = 'Merge Moments'
+      OnClick = MergeEventBtnClick
+    end
+  end
+end

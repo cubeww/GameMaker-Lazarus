@@ -1,0 +1,121 @@
+object ExtInstallForm: TExtInstallForm
+  Left = 757
+  Height = 288
+  Top = 255
+  Width = 282
+  ActiveControl = OKBtn
+  BorderIcons = [biSystemMenu]
+  Caption = 'Installing Extension Packages'
+  ClientHeight = 288
+  ClientWidth = 282
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  Position = poScreenCenter
+  LCLVersion = '0.9.29'
+  object Label11: TLabel
+    Left = 8
+    Height = 16
+    Top = 8
+    Width = 101
+    Caption = 'Installed packages:'
+    Font.Height = -11
+    Font.Style = [fsBold]
+    ParentColor = False
+    ParentFont = False
+  end
+  object ExtList: TListBox
+    Left = 11
+    Height = 249
+    Top = 24
+    Width = 161
+    ItemHeight = 0
+    Sorted = True
+    TabOrder = 0
+  end
+  object OKBtn: TButton
+    Left = 184
+    Height = 21
+    Hint = 'Close the form'
+    Top = 247
+    Width = 89
+    Caption = 'OK'
+    Default = True
+    Font.Name = 'Default'
+    ModalResult = 1
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 1
+  end
+  object FindMoreBtn: TButton
+    Left = 183
+    Height = 21
+    Hint = 'Find other extension packages on the website.'
+    Top = 128
+    Width = 90
+    Caption = 'Find More'
+    Font.Name = 'Default'
+    OnClick = FindMoreBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 2
+  end
+  object HelpBtn: TButton
+    Left = 183
+    Height = 21
+    Hint = 'Display the help file for the selected package'
+    Top = 208
+    Width = 90
+    Caption = 'Help'
+    Font.Name = 'Default'
+    OnClick = HelpBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 3
+  end
+  object InstallBtn: TButton
+    Left = 183
+    Height = 21
+    Hint = 'Install an extension package'
+    Top = 24
+    Width = 90
+    Caption = 'Install'
+    Font.Name = 'Default'
+    OnClick = InstallBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 4
+  end
+  object UninstallBtn: TButton
+    Left = 183
+    Height = 21
+    Hint = 'UniInstall the selected extension package'
+    Top = 64
+    Width = 90
+    Caption = 'Uninstall'
+    Font.Name = 'Default'
+    OnClick = UninstallBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 5
+  end
+  object OpenPackageDialog: TOpenDialog
+    Title = 'Installing an Extension Package'
+    DefaultExt = '.gex'
+    FileName = 'package.gex'
+    Filter = 'Extension Packages (*.gex)|*.gex'
+    Options = [ofHideReadOnly, ofPathMustExist, ofFileMustExist, ofEnableSizing]
+    left = 216
+    top = 176
+  end
+  object Timer1: TTimer
+    Interval = 50
+    OnTimer = Timer1Timer
+    left = 240
+    top = 96
+  end
+end

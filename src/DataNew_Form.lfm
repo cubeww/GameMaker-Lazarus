@@ -1,0 +1,220 @@
+object DataFileForm: TDataFileForm
+  Left = 927
+  Height = 413
+  Top = 49
+  Width = 295
+  ActiveControl = FileNameEdit
+  BorderIcons = [biSystemMenu]
+  Caption = 'Included File Properties'
+  ClientHeight = 413
+  ClientWidth = 295
+  Constraints.MinHeight = 370
+  Constraints.MinWidth = 178
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  Position = poScreenCenter
+  LCLVersion = '0.9.29'
+  object Label1: TLabel
+    Left = 8
+    Height = 17
+    Top = 8
+    Width = 65
+    AutoSize = False
+    Caption = 'File &Name:'
+    FocusControl = FileNameEdit
+    Layout = tlCenter
+    ParentColor = False
+    ParentFont = False
+  end
+  object SizeLabel: TLabel
+    Left = 184
+    Height = 16
+    Top = 80
+    Width = 70
+    Caption = 'Size: 0 bytes'
+    Font.Height = -11
+    ParentColor = False
+    ParentFont = False
+  end
+  object OrigNameLabel: TLabel
+    Left = 8
+    Height = 25
+    Top = 40
+    Width = 277
+    AutoSize = False
+    Caption = 'Original File:'
+    ParentColor = False
+    ParentFont = False
+  end
+  object OKBtn: TButton
+    Left = 210
+    Height = 21
+    Top = 376
+    Width = 75
+    Caption = '&OK'
+    Default = True
+    ModalResult = 1
+    ParentFont = False
+    TabOrder = 7
+  end
+  object RemoveEndCheck: TCheckBox
+    Left = 16
+    Height = 18
+    Hint = 'Whether to remove the file at the end of the game'
+    Top = 188
+    Width = 153
+    Caption = '&Remove at game end'
+    OnClick = RemoveEndCheckClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 5
+  end
+  object FileNameEdit: TEdit
+    Left = 80
+    Height = 21
+    Hint = 'The filename under which to save the resource'
+    Top = 8
+    Width = 205
+    AutoSize = False
+    OnChange = FileNameEditChange
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 0
+  end
+  object OverWriteCheck: TCheckBox
+    Left = 16
+    Height = 18
+    Hint = 'Whether to overwrite the file if it already exists'
+    Top = 160
+    Width = 195
+    Caption = 'O&verwrite the file if it exists'
+    OnClick = OverWriteCheckClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 4
+  end
+  object FreeMemoryCheck: TCheckBox
+    Left = 16
+    Height = 18
+    Hint = 'Whether to free the memory after exporting the file'
+    Top = 132
+    Width = 182
+    Caption = 'Fr&ee memory after export'
+    OnClick = FreeMemoryCheckClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 3
+  end
+  object LoadFileBtn: TButton
+    Left = 16
+    Height = 21
+    Hint = 'Load the resource data from a file'
+    Top = 72
+    Width = 105
+    Caption = '&Load'
+    OnClick = LoadFileBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 1
+  end
+  object StoreCheck: TCheckBox
+    Left = 16
+    Height = 18
+    Hint = 'Whether to store the file in the editable version of the game.'#13#10'If not the file will only be included when creating an executable.'
+    Top = 104
+    Width = 203
+    Caption = '&Store in the editable gmk file'
+    OnClick = StoreCheckClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 2
+  end
+  object GroupBox1: TGroupBox
+    Left = 16
+    Height = 152
+    Hint = 'Indicate to which folder the file must be exported'
+    Top = 216
+    Width = 269
+    Caption = ' Export '
+    ClientHeight = 130
+    ClientWidth = 261
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 6
+    object ExpBut0: TRadioButton
+      Left = 8
+      Height = 18
+      Top = 5
+      Width = 188
+      Caption = '&Don''t export automatically'
+      OnClick = ExpBut3Click
+      ParentFont = False
+      TabOrder = 0
+      TabStop = False
+    end
+    object ExpBut1: TRadioButton
+      Tag = 1
+      Left = 8
+      Height = 18
+      Top = 29
+      Width = 214
+      Caption = 'Export to the &temporary folder'
+      OnClick = ExpBut3Click
+      ParentFont = False
+      TabOrder = 1
+      TabStop = False
+    end
+    object ExpBut2: TRadioButton
+      Tag = 2
+      Left = 8
+      Height = 18
+      Top = 53
+      Width = 278
+      Caption = 'Export to the folder containing the &game'
+      Checked = True
+      OnClick = ExpBut3Click
+      ParentFont = False
+      State = cbChecked
+      TabOrder = 2
+    end
+    object ExpBut3: TRadioButton
+      Tag = 3
+      Left = 8
+      Height = 18
+      Top = 81
+      Width = 211
+      Caption = 'Export to the following &folder:'
+      OnClick = ExpBut3Click
+      ParentFont = False
+      TabOrder = 3
+      TabStop = False
+    end
+    object ExportFolderEdit: TEdit
+      Left = 50
+      Height = 21
+      Hint = 'The folder to which to export the file'
+      Top = 105
+      Width = 209
+      AutoSize = False
+      OnChange = ExportFolderEditChange
+      ParentFont = False
+      ParentShowHint = False
+      TabOrder = 4
+    end
+  end
+  object CancelBtn: TButton
+    Left = 16
+    Height = 21
+    Top = 376
+    Width = 75
+    Caption = '&Cancel'
+    ModalResult = 2
+    ParentFont = False
+    TabOrder = 8
+  end
+  object OpenDialog1: TOpenDialog
+    Options = [ofHideReadOnly, ofFileMustExist, ofEnableSizing]
+    left = 224
+    top = 136
+  end
+end

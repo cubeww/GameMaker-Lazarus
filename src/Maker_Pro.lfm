@@ -1,0 +1,230 @@
+object RegistrationForm: TRegistrationForm
+  Left = 279
+  Height = 287
+  Top = 245
+  Width = 670
+  ActiveControl = PurchaseBtn
+  BorderIcons = []
+  BorderStyle = bsSingle
+  Caption = 'Upgrade to the Pro Edition'
+  ClientHeight = 287
+  ClientWidth = 670
+  Font.CharSet = ANSI_CHARSET
+  Font.Height = -11
+  Font.Name = 'lucida [b&h]'
+  Position = poScreenCenter
+  LCLVersion = '0.9.29'
+  object InfoPanel: TPanel
+    Left = 196
+    Height = 287
+    Top = 0
+    Width = 474
+    Align = alClient
+    BevelInner = bvLowered
+    BevelOuter = bvNone
+    ClientHeight = 272
+    ClientWidth = 474
+    TabOrder = 0
+    object Panel2: TPanel
+      Left = 8
+      Height = 240
+      Top = 40
+      Width = 460
+      BevelOuter = bvLowered
+      BevelWidth = 2
+      ClientHeight = 240
+      ClientWidth = 460
+      Color = clInfoBk
+      ParentColor = False
+      TabOrder = 1
+      object Label1: TLabel
+        Left = 8
+        Height = 48
+        Top = 8
+        Width = 444
+        AutoSize = False
+        Caption = 'You are currently using the limited Light Edition of Game Maker. You are highly '#13#10'recommended to upgrade the program to the Pro Edition. There are many reasons'#13#10'to upgrade to the Pro Edition among which:'#13#10
+        Color = clBackground
+        ParentColor = False
+        Transparent = False
+        WordWrap = True
+      end
+      object FeatureLabel: TLabel
+        Left = 8
+        Height = 57
+        Top = 64
+        Width = 444
+        AutoSize = False
+        Caption = 'You will no longer be reminded of registration and no pop-up logo is shown in the games you create with the program.'
+        Color = clBackground
+        Font.CharSet = ANSI_CHARSET
+        Font.Height = -11
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        WordWrap = True
+      end
+      object Label4: TLabel
+        Left = 8
+        Height = 101
+        Top = 128
+        Width = 444
+        AutoSize = False
+        Caption = 'The upgrade fee is currently 15 Euro or US $20 (subject to change). To pay online with'#13#10'credit card or PayPal and immediate activate the program, press the top button.'#13#10#13#10'If you already purchased the product and obtained an activation code or want to rein'
+        Color = clBackground
+        ParentColor = False
+        Transparent = False
+        WordWrap = True
+      end
+    end
+    object HeadText: TPanel
+      Left = 8
+      Height = 25
+      Top = 8
+      Width = 460
+      BevelOuter = bvLowered
+      BevelWidth = 2
+      Caption = 'You are using the Lite Edition of Game Maker'
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -12
+      Font.Name = 'lucida [b&h]'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+    end
+  end
+  object Panel1: TPanel
+    Left = 0
+    Height = 287
+    Top = 0
+    Width = 196
+    Align = alLeft
+    BevelInner = bvLowered
+    BevelOuter = bvNone
+    ClientHeight = 287
+    ClientWidth = 196
+    TabOrder = 1
+    object Label2: TLabel
+      Left = 12
+      Height = 33
+      Top = 116
+      Width = 177
+      AutoSize = False
+      Caption = 'Press to enter an activation code or purchase reference.'
+      Color = clBackground
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -10
+      Font.Name = 'lucida [b&h]'
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+      WordWrap = True
+    end
+    object Label3: TLabel
+      Left = 12
+      Height = 37
+      Top = 40
+      Width = 177
+      AutoSize = False
+      Caption = 'Directly purchase the registration online with credit card or PayPal.'
+      Color = clBackground
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -10
+      Font.Name = 'lucida [b&h]'
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+      WordWrap = True
+    end
+    object Label5: TLabel
+      Left = 12
+      Height = 44
+      Top = 188
+      Width = 177
+      AutoSize = False
+      Caption = 'Use this button for other payment options and answers to questions.'
+      Color = clBackground
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -10
+      Font.Name = 'lucida [b&h]'
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+      WordWrap = True
+    end
+    object CloseBtn: TButton
+      Left = 12
+      Height = 21
+      Hint = 'Don''t upgrade to the Pro Edition now and close this form.'
+      Top = 248
+      Width = 180
+      Cancel = True
+      Caption = 'Don''t Upgrade Now'
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -12
+      Font.Name = 'lucida [b&h]'
+      ModalResult = 1
+      OnClick = CloseBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 3
+    end
+    object WebsiteBtn: TButton
+      Left = 12
+      Height = 21
+      Hint = 'This button will bring you to the upgrade page on the website where you can '#13#10'find information about the various ways of upgrading the program to the Pro Edition.'
+      Top = 156
+      Width = 180
+      Caption = 'Go to Upgrade Webpage'
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -12
+      Font.Name = 'lucida [b&h]'
+      OnClick = WebsiteBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 2
+    end
+    object ActivationBtn: TButton
+      Left = 12
+      Height = 21
+      Hint = 'Press this button if you purchased the product before and want to enter your'#13#10'activation code, or want to reinstall the license, or lost it.'
+      Top = 84
+      Width = 180
+      Caption = 'Enter Activation Code'
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -12
+      Font.Name = 'lucida [b&h]'
+      OnClick = ActivationBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+    end
+    object PurchaseBtn: TButton
+      Left = 12
+      Height = 21
+      Hint = 'Press this button to purchase the product online using credit card or PayPal'#13#10'and immediately have it upgraded to the Pro edition.'
+      Top = 8
+      Width = 180
+      Caption = 'Purchase Online'
+      Default = True
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -12
+      Font.Name = 'lucida [b&h]'
+      OnClick = PurchaseBtnClick
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+    end
+  end
+  object FeatureTimer: TTimer
+    Interval = 10000
+    OnTimer = FeatureTimerTimer
+    left = 208
+    top = 48
+  end
+end

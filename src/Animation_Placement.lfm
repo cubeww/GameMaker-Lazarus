@@ -1,0 +1,99 @@
+object PlacementForm: TPlacementForm
+  Left = 371
+  Height = 320
+  Top = 156
+  Width = 226
+  ActiveControl = SizeGroup.RadioButton0
+  Caption = 'Inserting Image(s)'
+  ClientHeight = 320
+  ClientWidth = 226
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  Position = poScreenCenter
+  LCLVersion = '0.9.29'
+  object Label1: TLabel
+    Left = 8
+    Height = 44
+    Top = 8
+    Width = 209
+    AutoSize = False
+    Caption = 'The size of the image(s) is not equal to the current image. What should happen?'
+    ParentColor = False
+    WordWrap = True
+  end
+  object SizeGroup: TRadioGroup
+    Left = 8
+    Height = 100
+    Top = 56
+    Width = 209
+    AutoFill = True
+    Caption = ' Size '
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+    ChildSizing.EnlargeVertical = crsHomogenousChildResize
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.ShrinkVertical = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 1
+    ClientHeight = 77
+    ClientWidth = 201
+    ItemIndex = 0
+    Items.Strings = (
+      'Keep original size'
+      'Use new size'
+      'Use maximal size'
+    )
+    TabOrder = 0
+  end
+  object PlacementGroup: TRadioGroup
+    Left = 8
+    Height = 109
+    Top = 164
+    Width = 209
+    AutoFill = True
+    Caption = ' Placement '
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+    ChildSizing.EnlargeVertical = crsHomogenousChildResize
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.ShrinkVertical = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 1
+    ClientHeight = 86
+    ClientWidth = 201
+    ItemIndex = 0
+    Items.Strings = (
+      'Place at left-top'
+      'Place in center'
+      'Stretch'
+    )
+    TabOrder = 1
+  end
+  object OKBtn: TButton
+    Left = 141
+    Height = 21
+    Top = 282
+    Width = 76
+    Anchors = [akRight, akBottom]
+    Caption = '&OK'
+    Default = True
+    Font.Name = 'Default'
+    OnClick = OKBtnClick
+    ParentFont = False
+    TabOrder = 2
+  end
+  object CancelBtn: TButton
+    Left = 8
+    Height = 21
+    Top = 282
+    Width = 76
+    Anchors = [akRight, akBottom]
+    Caption = '&Cancel'
+    Font.Name = 'Default'
+    OnClick = CancelBtnClick
+    ParentFont = False
+    TabOrder = 3
+  end
+end

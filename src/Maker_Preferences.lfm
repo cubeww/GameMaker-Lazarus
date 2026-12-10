@@ -1,0 +1,609 @@
+object PreferencesForm: TPreferencesForm
+  Left = 299
+  Height = 353
+  Top = 169
+  Width = 597
+  ActiveControl = PageControl1
+  BorderIcons = []
+  Caption = 'Preferences'
+  ClientHeight = 353
+  ClientWidth = 597
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  Position = poDesktopCenter
+  LCLVersion = '0.9.29'
+  object PageControl1: TPageControl
+    Left = 0
+    Height = 313
+    Top = 0
+    Width = 597
+    ActivePage = TabSheet1
+    Align = alTop
+    TabIndex = 0
+    TabOrder = 0
+    object TabSheet1: TTabSheet
+      Caption = '&General'
+      ClientHeight = 274
+      ClientWidth = 591
+      object GroupBox1: TGroupBox
+        Left = 0
+        Height = 274
+        Top = 0
+        Width = 591
+        Align = alClient
+        ClientHeight = 267
+        ClientWidth = 583
+        TabOrder = 0
+        object Label3: TLabel
+          Left = 8
+          Height = 17
+          Top = 96
+          Width = 188
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = 'Ma&ximal number of backups :'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object ShowRecentCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 16
+          Width = 300
+          Caption = '&Show recently edited games in the file menu'
+          TabOrder = 0
+        end
+        object HideWaitCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 216
+          Width = 358
+          Caption = '&Hide the designer and wait while the game is running'
+          TabOrder = 7
+        end
+        object BackupCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 72
+          Width = 368
+          Caption = '&Keep backup copies of files (with extension .gb1, .gb2)'
+          TabOrder = 2
+        end
+        object WarningCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 240
+          Width = 351
+          Caption = '&Run games in secure mode, not executing programs'
+          TabOrder = 6
+        end
+        object LoadLastCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 40
+          Width = 221
+          Caption = '&Load last opened file on startup'
+          TabOrder = 1
+        end
+        object ShowProgressCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 128
+          Width = 303
+          Caption = 'Show &progress while loading and saving files'
+          TabOrder = 3
+        end
+        object RemoveTempCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 152
+          Width = 356
+          Caption = 'At startup, check for, and remove old temporary files'
+          TabOrder = 4
+        end
+        object NoWebsiteCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 184
+          Width = 337
+          Caption = 'Don''t show the &website image in the main window'
+          TabOrder = 5
+        end
+        object MaxBackupValue: TSpinEdit
+          Left = 204
+          Height = 15
+          Top = 87
+          Width = 78
+          TabOrder = 8
+        end
+      end
+    end
+    object TabSheet5: TTabSheet
+      Caption = '&Forms'
+      ClientHeight = 274
+      ClientWidth = 591
+      ImageIndex = 4
+      object GroupBox5: TGroupBox
+        Left = 6
+        Height = 105
+        Top = 152
+        Width = 404
+        Caption = ' Room Form '
+        ClientHeight = 82
+        ClientWidth = 396
+        TabOrder = 2
+        object RemoveOutsideCheck: TCheckBox
+          Left = 12
+          Height = 18
+          Top = 7
+          Width = 286
+          Caption = '&When closing, remove instances outside the room'
+          TabOrder = 0
+        end
+        object RememberRoomSettingsCheck: TCheckBox
+          Left = 12
+          Height = 18
+          Top = 55
+          Width = 278
+          Caption = 'R&emember room settings when closing the form'
+          TabOrder = 1
+        end
+      end
+      object GroupBox7: TGroupBox
+        Left = 6
+        Height = 57
+        Top = 6
+        Width = 404
+        Caption = ' Sprite Form '
+        ClientHeight = 34
+        ClientWidth = 396
+        TabOrder = 0
+        object SpriteOriginCheck: TCheckBox
+          Left = 12
+          Height = 18
+          Top = 7
+          Width = 310
+          Caption = 'Show the origin and &bounding box in the sprite image'
+          TabOrder = 0
+        end
+      end
+      object GroupBox8: TGroupBox
+        Left = 6
+        Height = 57
+        Top = 80
+        Width = 404
+        Caption = ' Object Form '
+        ClientHeight = 34
+        ClientWidth = 396
+        TabOrder = 1
+        object ActionHintsCheck: TCheckBox
+          Left = 12
+          Height = 18
+          Top = 7
+          Width = 271
+          Caption = '&In object properties, show hints for the actions'
+          TabOrder = 0
+        end
+      end
+    end
+    object TabSheet4: TTabSheet
+      Caption = '&Scripts and Code'
+      ClientHeight = 259
+      ClientWidth = 576
+      ImageIndex = 3
+      object GroupBox4: TGroupBox
+        Left = 0
+        Height = 274
+        Top = 0
+        Width = 591
+        Align = alClient
+        ClientHeight = 267
+        ClientWidth = 583
+        TabOrder = 0
+        object Label1: TLabel
+          Left = 16
+          Height = 17
+          Top = 40
+          Width = 105
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '&Number of undo:'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object Label2: TLabel
+          Left = 16
+          Height = 17
+          Top = 96
+          Width = 105
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '&Indent amount:'
+          Layout = tlCenter
+          ParentColor = False
+        end
+        object GroupUndoCheck: TCheckBox
+          Left = 16
+          Height = 18
+          Top = 16
+          Width = 145
+          Caption = '&Group undo operations'
+          TabOrder = 0
+        end
+        object AutomaticIndentCheck: TCheckBox
+          Left = 16
+          Height = 18
+          Top = 72
+          Width = 139
+          Caption = '&Automatic indentation'
+          TabOrder = 1
+        end
+        object RadioCode1: TRadioButton
+          Left = 16
+          Height = 18
+          Top = 176
+          Width = 148
+          Caption = 'Use &built-in code editor'
+          Checked = True
+          State = cbChecked
+          TabOrder = 5
+        end
+        object RadioCode2: TRadioButton
+          Left = 16
+          Height = 18
+          Top = 200
+          Width = 151
+          Caption = 'Use &external code editor'
+          TabOrder = 7
+          TabStop = False
+        end
+        object CodeEdit: TEdit
+          Left = 40
+          Height = 22
+          Top = 224
+          Width = 233
+          TabOrder = 4
+        end
+        object CodeButton: TButton
+          Left = 280
+          Height = 21
+          Top = 224
+          Width = 25
+          BorderSpacing.InnerBorder = 4
+          Caption = '...'
+          OnClick = CodeButtonClick
+          TabOrder = 6
+        end
+        object SmartTabsCheck: TCheckBox
+          Left = 16
+          Height = 18
+          Top = 128
+          Width = 78
+          Caption = 'Smart &tabs'
+          TabOrder = 2
+        end
+        object FunctionHelpCheck: TCheckBox
+          Left = 16
+          Height = 18
+          Top = 152
+          Width = 247
+          Caption = 'Show &help on function and variable names'
+          TabOrder = 3
+        end
+        object UndoValue: TSpinEdit
+          Left = 125
+          Height = 16
+          Top = 44
+          Width = 78
+          TabOrder = 8
+        end
+        object IndentValue: TSpinEdit
+          Left = 125
+          Height = 16
+          Top = 99
+          Width = 78
+          TabOrder = 9
+        end
+      end
+    end
+    object TabSheet3: TTabSheet
+      Caption = 'C&olors'
+      ClientHeight = 259
+      ClientWidth = 576
+      ImageIndex = 3
+      object GroupBox2: TGroupBox
+        Left = 0
+        Height = 274
+        Top = 0
+        Width = 591
+        Align = alClient
+        ClientHeight = 267
+        ClientWidth = 583
+        TabOrder = 0
+        object GroupBox6: TGroupBox
+          Left = 32
+          Height = 185
+          Top = 40
+          Width = 257
+          Caption = ' Colors '
+          ClientHeight = 162
+          ClientWidth = 249
+          TabOrder = 1
+          object ColorShape: TShape
+            Left = 168
+            Height = 25
+            Top = 8
+            Width = 73
+          end
+          object ColorList: TListBox
+            Left = 6
+            Height = 152
+            Top = 8
+            Width = 137
+            Items.Strings = (
+              'Normal Text'
+              'Keywords'
+              'Comment'
+              'Object Names'
+              'Room Names'
+              'Sprite Names'
+              'Sound Names'
+              'Background Names'
+              'Script Names'
+              'Local Variables'
+              'Global Variables'
+              'Functions'
+              'Constants'
+              'Paths'
+              'Fonts'
+              'Time Lines'
+            )
+            ItemHeight = 20
+            OnClick = ColorListClick
+            TabOrder = 0
+          end
+          object ChangeColorBtn: TButton
+            Left = 168
+            Height = 21
+            Top = 40
+            Width = 75
+            BorderSpacing.InnerBorder = 4
+            Caption = 'C&hange'
+            Font.Name = 'Default'
+            OnClick = ChangeColorBtnClick
+            ParentFont = False
+            TabOrder = 1
+          end
+        end
+        object ColorCodeCheck: TCheckBox
+          Left = 8
+          Height = 18
+          Top = 16
+          Width = 110
+          Caption = '&Use color coding'
+          TabOrder = 0
+        end
+        object FontButton: TButton
+          Left = 16
+          Height = 21
+          Top = 232
+          Width = 75
+          BorderSpacing.InnerBorder = 4
+          Caption = '&Font'
+          Font.Name = 'Default'
+          OnClick = FontButtonClick
+          ParentFont = False
+          TabOrder = 2
+        end
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = 'I&mage Editor'
+      ClientHeight = 259
+      ClientWidth = 591
+      ImageIndex = 2
+      object GroupBox3: TGroupBox
+        Left = 0
+        Height = 274
+        Top = 0
+        Width = 591
+        Align = alClient
+        ClientHeight = 267
+        ClientWidth = 583
+        TabOrder = 0
+        object RadioEditor1: TRadioButton
+          Left = 16
+          Height = 18
+          Top = 24
+          Width = 155
+          Caption = 'Use &built-in image editor'
+          Checked = True
+          State = cbChecked
+          TabOrder = 0
+        end
+        object RadioEditor2: TRadioButton
+          Left = 16
+          Height = 18
+          Top = 48
+          Width = 158
+          Caption = 'Use &external image editor'
+          TabOrder = 1
+          TabStop = False
+        end
+        object EditorEdit: TEdit
+          Left = 40
+          Height = 22
+          Top = 72
+          Width = 233
+          TabOrder = 2
+        end
+        object EditorButton: TButton
+          Left = 280
+          Height = 21
+          Top = 72
+          Width = 25
+          BorderSpacing.InnerBorder = 4
+          Caption = '...'
+          OnClick = EditorButtonClick
+          TabOrder = 3
+        end
+      end
+    end
+    object TabSheet6: TTabSheet
+      Caption = 'So&und Editor'
+      ClientHeight = 274
+      ClientWidth = 591
+      ImageIndex = 5
+      object GroupBox9: TGroupBox
+        Left = 0
+        Height = 274
+        Top = 0
+        Width = 591
+        Align = alClient
+        ClientHeight = 267
+        ClientWidth = 583
+        TabOrder = 0
+        object Label5: TLabel
+          Left = 8
+          Height = 16
+          Top = 24
+          Width = 191
+          Caption = 'External sound editor for WAV files:'
+          ParentColor = False
+        end
+        object Label6: TLabel
+          Left = 8
+          Height = 16
+          Top = 88
+          Width = 186
+          Caption = 'External sound editor for MIDI files:'
+          ParentColor = False
+        end
+        object Label7: TLabel
+          Left = 8
+          Height = 16
+          Top = 152
+          Width = 187
+          Caption = 'External sound editor for MP3 files:'
+          ParentColor = False
+        end
+        object WaveEditorEdit: TEdit
+          Left = 40
+          Height = 22
+          Top = 48
+          Width = 233
+          TabOrder = 0
+        end
+        object WaveEditorBtn: TButton
+          Left = 280
+          Height = 21
+          Top = 48
+          Width = 25
+          BorderSpacing.InnerBorder = 4
+          Caption = '...'
+          OnClick = WaveEditorBtnClick
+          TabOrder = 1
+        end
+        object MidiEditorEdit: TEdit
+          Left = 40
+          Height = 22
+          Top = 112
+          Width = 233
+          TabOrder = 2
+        end
+        object MidiEditorBtn: TButton
+          Left = 280
+          Height = 21
+          Top = 112
+          Width = 25
+          BorderSpacing.InnerBorder = 4
+          Caption = '...'
+          OnClick = MidiEditorBtnClick
+          TabOrder = 3
+        end
+        object Mp3EditorEdit: TEdit
+          Left = 40
+          Height = 22
+          Top = 176
+          Width = 233
+          TabOrder = 4
+        end
+        object Mp3EditorBtn: TButton
+          Left = 280
+          Height = 21
+          Top = 176
+          Width = 25
+          BorderSpacing.InnerBorder = 4
+          Caption = '...'
+          OnClick = Mp3EditorBtnClick
+          TabOrder = 5
+        end
+      end
+    end
+  end
+  object CancelBtn: TButton
+    Left = 336
+    Height = 21
+    Top = 320
+    Width = 75
+    Caption = '&Cancel'
+    Font.Name = 'Default'
+    ModalResult = 2
+    ParentFont = False
+    TabOrder = 1
+  end
+  object OKBtn: TButton
+    Left = 496
+    Height = 21
+    Top = 320
+    Width = 75
+    Caption = '&OK'
+    Default = True
+    Font.Name = 'Default'
+    ModalResult = 1
+    ParentFont = False
+    TabOrder = 2
+  end
+  object ColorDialog1: TColorDialog
+    Color = clBlack
+    CustomColors.Strings = (
+      'ColorA=000000'
+      'ColorB=000080'
+      'ColorC=008000'
+      'ColorD=008080'
+      'ColorE=800000'
+      'ColorF=800080'
+      'ColorG=808000'
+      'ColorH=808080'
+      'ColorI=C0C0C0'
+      'ColorJ=0000FF'
+      'ColorK=00FF00'
+      'ColorL=00FFFF'
+      'ColorM=FF0000'
+      'ColorN=FF00FF'
+      'ColorO=FFFF00'
+      'ColorP=FFFFFF'
+      'ColorQ=C0DCC0'
+      'ColorR=F0CAA6'
+      'ColorS=F0FBFF'
+      'ColorT=A4A0A0'
+    )
+    left = 180
+    top = 320
+  end
+  object FontDialog1: TFontDialog
+    Font.Height = -11
+    MinFontSize = 0
+    MaxFontSize = 0
+    Options = []
+    left = 144
+    top = 320
+  end
+  object EditorDialog: TOpenDialog
+    DefaultExt = '.app'
+    Filter = 'Programs|*.app|All Files|*.*'
+    InitialDir = 'Applications'
+    left = 104
+    top = 320
+  end
+end

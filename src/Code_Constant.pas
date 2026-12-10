@@ -1,0 +1,378 @@
+unit Code_Constant;
+
+{$mode delphi}{$H+}
+
+interface
+
+procedure Code_Constant_Add(name: string);
+function Code_Constant_Number: Integer;
+function Code_Constant_Name(numb: Integer): string;
+function Code_Constant_Find(name: string): Boolean;
+function Code_Constant_Find_Simple(name: string): Boolean;
+
+implementation
+
+uses
+  Sprite_Main, Background_Main, Sound_Main, Font_Main, Path_Main,
+  Script_Main, TimeLine_Main, Object_Main, Room_Main,
+  Option_Main, Extension_Main;
+
+var
+  const_numb: Integer = 0;
+  const_names: array of string;
+
+procedure Code_Constant_Add(name: string);
+begin
+  if Length(const_names) <= const_numb then
+    SetLength(const_names, const_numb + 10);
+  Inc(const_numb);
+  const_names[const_numb - 1] := name;
+end;
+
+procedure AddRealConstant(name: string; val: Real);
+begin
+  Code_Constant_Add(name);
+end;
+
+function Code_Constant_Number: Integer;
+begin
+  Result := const_numb;
+end;
+
+function Code_Constant_Name(numb: Integer): string;
+begin
+  Result := '';
+  if (numb >= 0) and (numb < const_numb) then
+    Result := const_names[numb];
+end;
+
+function Code_Constant_Find(name: string): Boolean;
+var
+  i: Integer;
+begin
+  Result := True;
+  if Object_Find(name) >= 0 then Exit;
+  if Sprite_Find(name) >= 0 then Exit;
+  if Sound_Find(name) >= 0 then Exit;
+  if Background_Find(name) >= 0 then Exit;
+  if Path_Find(name) >= 0 then Exit;
+  if Font_Find(name) >= 0 then Exit;
+  if TimeLine_Find(name) >= 0 then Exit;
+  if Script_Find(name) >= 0 then Exit;
+  if Room_Find(name) >= 0 then Exit;
+  for i := 0 to const_numb - 1 do
+    if const_names[i] = name then Exit;
+  if Extension_Constant_Exists(name) then Exit;
+  Result := False;
+end;
+
+function Code_Constant_Find_Simple(name: string): Boolean;
+var
+  i: Integer;
+begin
+  Result := True;
+  for i := 0 to const_numb - 1 do
+    if const_names[i] = name then Exit;
+  for i := 0 to option_const_numb - 1 do
+    if option_const_name[i] = name then Exit;
+  if Extension_Constant_Exists(name) then Exit;
+  Result := False;
+end;
+
+initialization
+  SetLength(const_names, 0);
+  const_numb := 0;
+  AddRealConstant('os_win32', 0);
+  AddRealConstant('os_win64', 1);
+  AddRealConstant('os_macosx', 2);
+  AddRealConstant('os_psp', 3);
+  AddRealConstant('self', 0);
+  AddRealConstant('other', 0);
+  AddRealConstant('all', 0);
+  AddRealConstant('noone', 0);
+  AddRealConstant('global', 0);
+  AddRealConstant('local', 0);
+  AddRealConstant('true', 1);
+  AddRealConstant('false', 0);
+  AddRealConstant('pi', 3.141592653589793238);
+  AddRealConstant('pr_pointlist', 1);
+  AddRealConstant('pr_linelist', 2);
+  AddRealConstant('pr_linestrip', 3);
+  AddRealConstant('pr_trianglelist', 4);
+  AddRealConstant('pr_trianglestrip', 5);
+  AddRealConstant('pr_trianglefan', 6);
+  AddRealConstant('c_aqua', 16776960);
+  AddRealConstant('c_black', 0);
+  AddRealConstant('c_blue', 16711680);
+  AddRealConstant('c_dkgray', 4210752);
+  AddRealConstant('c_fuchsia', 16711935);
+  AddRealConstant('c_gray', 8421504);
+  AddRealConstant('c_green', 32768);
+  AddRealConstant('c_lime', 65280);
+  AddRealConstant('c_ltgray', 12632256);
+  AddRealConstant('c_maroon', 128);
+  AddRealConstant('c_navy', 8388608);
+  AddRealConstant('c_olive', 32896);
+  AddRealConstant('c_purple', 8388736);
+  AddRealConstant('c_red', 255);
+  AddRealConstant('c_silver', 12632256);
+  AddRealConstant('c_teal', 8421376);
+  AddRealConstant('c_white', 16777215);
+  AddRealConstant('c_yellow', 65535);
+  AddRealConstant('c_orange', 4235519);
+  AddRealConstant('bm_normal', 0);
+  AddRealConstant('bm_add', 1);
+  AddRealConstant('bm_max', 2);
+  AddRealConstant('bm_subtract', 3);
+  AddRealConstant('bm_zero', 1);
+  AddRealConstant('bm_one', 2);
+  AddRealConstant('bm_src_color', 3);
+  AddRealConstant('bm_inv_src_color', 4);
+  AddRealConstant('bm_src_alpha', 5);
+  AddRealConstant('bm_inv_src_alpha', 6);
+  AddRealConstant('bm_dest_alpha', 7);
+  AddRealConstant('bm_inv_dest_alpha', 8);
+  AddRealConstant('bm_dest_color', 9);
+  AddRealConstant('bm_inv_dest_color', 10);
+  AddRealConstant('bm_src_alpha_sat', 11);
+  AddRealConstant('se_none', 0);
+  AddRealConstant('se_chorus', 1);
+  AddRealConstant('se_echo', 2);
+  AddRealConstant('se_flanger', 4);
+  AddRealConstant('se_gargle', 8);
+  AddRealConstant('se_reverb', 16);
+  AddRealConstant('se_compressor', 32);
+  AddRealConstant('se_equalizer', 64);
+  AddRealConstant('fa_left', 0);
+  AddRealConstant('fa_center', 1);
+  AddRealConstant('fa_right', 2);
+  AddRealConstant('fa_top', 0);
+  AddRealConstant('fa_middle', 1);
+  AddRealConstant('fa_bottom', 2);
+  AddRealConstant('mb_any', -1);
+  AddRealConstant('mb_none', 0);
+  AddRealConstant('mb_left', 1);
+  AddRealConstant('mb_right', 2);
+  AddRealConstant('mb_middle', 3);
+  AddRealConstant('vk_nokey', 0);
+  AddRealConstant('vk_anykey', 1);
+  AddRealConstant('vk_enter', 13);
+  AddRealConstant('vk_return', 13);
+  AddRealConstant('vk_shift', 16);
+  AddRealConstant('vk_control', 17);
+  AddRealConstant('vk_alt', 18);
+  AddRealConstant('vk_escape', 27);
+  AddRealConstant('vk_space', 32);
+  AddRealConstant('vk_backspace', 8);
+  AddRealConstant('vk_tab', 9);
+  AddRealConstant('vk_pause', 19);
+  AddRealConstant('vk_printscreen', 44);
+  AddRealConstant('vk_left', 37);
+  AddRealConstant('vk_right', 39);
+  AddRealConstant('vk_up', 38);
+  AddRealConstant('vk_down', 40);
+  AddRealConstant('vk_home', 36);
+  AddRealConstant('vk_end', 35);
+  AddRealConstant('vk_delete', 46);
+  AddRealConstant('vk_insert', 45);
+  AddRealConstant('vk_pageup', 33);
+  AddRealConstant('vk_pagedown', 34);
+  AddRealConstant('vk_f1', 112);
+  AddRealConstant('vk_f2', 113);
+  AddRealConstant('vk_f3', 114);
+  AddRealConstant('vk_f4', 115);
+  AddRealConstant('vk_f5', 116);
+  AddRealConstant('vk_f6', 117);
+  AddRealConstant('vk_f7', 118);
+  AddRealConstant('vk_f8', 119);
+  AddRealConstant('vk_f9', 120);
+  AddRealConstant('vk_f10', 121);
+  AddRealConstant('vk_f11', 122);
+  AddRealConstant('vk_f12', 123);
+  AddRealConstant('vk_numpad0', 96);
+  AddRealConstant('vk_numpad1', 97);
+  AddRealConstant('vk_numpad2', 98);
+  AddRealConstant('vk_numpad3', 99);
+  AddRealConstant('vk_numpad4', 100);
+  AddRealConstant('vk_numpad5', 101);
+  AddRealConstant('vk_numpad6', 102);
+  AddRealConstant('vk_numpad7', 103);
+  AddRealConstant('vk_numpad8', 104);
+  AddRealConstant('vk_numpad9', 105);
+  AddRealConstant('vk_divide', 111);
+  AddRealConstant('vk_multiply', 106);
+  AddRealConstant('vk_subtract', 109);
+  AddRealConstant('vk_add', 107);
+  AddRealConstant('vk_decimal', 110);
+  AddRealConstant('vk_lshift', 160);
+  AddRealConstant('vk_lcontrol', 162);
+  AddRealConstant('vk_lalt', 164);
+  AddRealConstant('vk_rshift', 161);
+  AddRealConstant('vk_rcontrol', 163);
+  AddRealConstant('vk_ralt', 165);
+  AddRealConstant('ev_create', 0);
+  AddRealConstant('ev_destroy', 0);
+  AddRealConstant('ev_step', 0);
+  AddRealConstant('ev_alarm', 0);
+  AddRealConstant('ev_keyboard', 0);
+  AddRealConstant('ev_mouse', 0);
+  AddRealConstant('ev_collision', 0);
+  AddRealConstant('ev_other', 0);
+  AddRealConstant('ev_draw', 0);
+  AddRealConstant('ev_keypress', 0);
+  AddRealConstant('ev_keyrelease', 0);
+  AddRealConstant('ev_left_button', 0);
+  AddRealConstant('ev_right_button', 1);
+  AddRealConstant('ev_middle_button', 2);
+  AddRealConstant('ev_no_button', 3);
+  AddRealConstant('ev_left_press', 4);
+  AddRealConstant('ev_right_press', 5);
+  AddRealConstant('ev_middle_press', 6);
+  AddRealConstant('ev_left_release', 7);
+  AddRealConstant('ev_right_release', 8);
+  AddRealConstant('ev_middle_release', 9);
+  AddRealConstant('ev_mouse_enter', 10);
+  AddRealConstant('ev_mouse_leave', 11);
+  AddRealConstant('ev_global_press', 12);
+  AddRealConstant('ev_global_release', 13);
+  AddRealConstant('ev_joystick1_left', 16);
+  AddRealConstant('ev_joystick1_right', 17);
+  AddRealConstant('ev_joystick1_up', 18);
+  AddRealConstant('ev_joystick1_down', 19);
+  AddRealConstant('ev_joystick1_button1', 21);
+  AddRealConstant('ev_joystick1_button2', 22);
+  AddRealConstant('ev_joystick1_button3', 23);
+  AddRealConstant('ev_joystick1_button4', 24);
+  AddRealConstant('ev_joystick1_button5', 25);
+  AddRealConstant('ev_joystick1_button6', 26);
+  AddRealConstant('ev_joystick1_button7', 27);
+  AddRealConstant('ev_joystick1_button8', 28);
+  AddRealConstant('ev_joystick2_left', 31);
+  AddRealConstant('ev_joystick2_right', 32);
+  AddRealConstant('ev_joystick2_up', 33);
+  AddRealConstant('ev_joystick2_down', 34);
+  AddRealConstant('ev_joystick2_button1', 36);
+  AddRealConstant('ev_joystick2_button2', 37);
+  AddRealConstant('ev_joystick2_button3', 38);
+  AddRealConstant('ev_joystick2_button4', 39);
+  AddRealConstant('ev_joystick2_button5', 40);
+  AddRealConstant('ev_joystick2_button6', 41);
+  AddRealConstant('ev_joystick2_button7', 42);
+  AddRealConstant('ev_joystick2_button8', 43);
+  AddRealConstant('ev_global_left_button', 50);
+  AddRealConstant('ev_global_right_button', 51);
+  AddRealConstant('ev_global_middle_button', 52);
+  AddRealConstant('ev_global_left_press', 53);
+  AddRealConstant('ev_global_right_press', 54);
+  AddRealConstant('ev_global_middle_press', 55);
+  AddRealConstant('ev_global_left_release', 56);
+  AddRealConstant('ev_global_right_release', 57);
+  AddRealConstant('ev_global_middle_release', 58);
+  AddRealConstant('ev_mouse_wheel_up', 60);
+  AddRealConstant('ev_mouse_wheel_down', 61);
+  AddRealConstant('ev_outside', 0);
+  AddRealConstant('ev_boundary', 1);
+  AddRealConstant('ev_game_start', 2);
+  AddRealConstant('ev_game_end', 3);
+  AddRealConstant('ev_room_start', 4);
+  AddRealConstant('ev_room_end', 5);
+  AddRealConstant('ev_no_more_lives', 6);
+  AddRealConstant('ev_animation_end', 7);
+  AddRealConstant('ev_end_of_path', 8);
+  AddRealConstant('ev_no_more_health', 9);
+  AddRealConstant('ev_user0', 10);
+  AddRealConstant('ev_user1', 11);
+  AddRealConstant('ev_user2', 12);
+  AddRealConstant('ev_user3', 13);
+  AddRealConstant('ev_user4', 14);
+  AddRealConstant('ev_user5', 15);
+  AddRealConstant('ev_user6', 16);
+  AddRealConstant('ev_user7', 17);
+  AddRealConstant('ev_user8', 18);
+  AddRealConstant('ev_user9', 19);
+  AddRealConstant('ev_user10', 20);
+  AddRealConstant('ev_user11', 21);
+  AddRealConstant('ev_user12', 22);
+  AddRealConstant('ev_user13', 23);
+  AddRealConstant('ev_user14', 24);
+  AddRealConstant('ev_user15', 25);
+  AddRealConstant('ev_close_button', 30);
+  AddRealConstant('ev_step_normal', 0);
+  AddRealConstant('ev_step_begin', 1);
+  AddRealConstant('ev_step_end', 2);
+  AddRealConstant('ty_real', 0);
+  AddRealConstant('ty_string', 1);
+  AddRealConstant('dll_cdecl', 0);
+  AddRealConstant('dll_stdcall', 1);
+  AddRealConstant('fa_readonly', 1);
+  AddRealConstant('fa_hidden', 2);
+  AddRealConstant('fa_sysfile', 4);
+  AddRealConstant('fa_volumeid', 8);
+  AddRealConstant('fa_directory', 16);
+  AddRealConstant('fa_archive', 32);
+  AddRealConstant('cr_default', 0);
+  AddRealConstant('cr_none', -1);
+  AddRealConstant('cr_arrow', -2);
+  AddRealConstant('cr_arrrow', -2);
+  AddRealConstant('cr_cross', -3);
+  AddRealConstant('cr_beam', -4);
+  AddRealConstant('cr_size_nesw', -6);
+  AddRealConstant('cr_size_ns', -7);
+  AddRealConstant('cr_size_nwse', -8);
+  AddRealConstant('cr_size_we', -9);
+  AddRealConstant('cr_uparrow', -10);
+  AddRealConstant('cr_hourglass', -11);
+  AddRealConstant('cr_drag', -12);
+  AddRealConstant('cr_nodrop', -13);
+  AddRealConstant('cr_hsplit', -14);
+  AddRealConstant('cr_vsplit', -15);
+  AddRealConstant('cr_multidrag', -16);
+  AddRealConstant('cr_sqlwait', -17);
+  AddRealConstant('cr_no', -18);
+  AddRealConstant('cr_appstart', -19);
+  AddRealConstant('cr_help', -20);
+  AddRealConstant('cr_handpoint', -21);
+  AddRealConstant('cr_size_all', -22);
+  AddRealConstant('pt_shape_pixel', 0);
+  AddRealConstant('pt_shape_disk', 1);
+  AddRealConstant('pt_shape_square', 2);
+  AddRealConstant('pt_shape_line', 3);
+  AddRealConstant('pt_shape_star', 4);
+  AddRealConstant('pt_shape_circle', 5);
+  AddRealConstant('pt_shape_ring', 6);
+  AddRealConstant('pt_shape_sphere', 7);
+  AddRealConstant('pt_shape_flare', 8);
+  AddRealConstant('pt_shape_spark', 9);
+  AddRealConstant('pt_shape_explosion', 10);
+  AddRealConstant('pt_shape_cloud', 11);
+  AddRealConstant('pt_shape_smoke', 12);
+  AddRealConstant('pt_shape_snow', 13);
+  AddRealConstant('ps_distr_linear', 0);
+  AddRealConstant('ps_distr_gaussian', 1);
+  AddRealConstant('ps_distr_invgaussian', 2);
+  AddRealConstant('ps_shape_rectangle', 0);
+  AddRealConstant('ps_shape_ellipse', 1);
+  AddRealConstant('ps_shape_diamond', 2);
+  AddRealConstant('ps_shape_line', 3);
+  AddRealConstant('ps_force_constant', 0);
+  AddRealConstant('ps_force_linear', 1);
+  AddRealConstant('ps_force_quadratic', 2);
+  AddRealConstant('ps_deflect_vertical', 0);
+  AddRealConstant('ps_deflect_horizontal', 1);
+  AddRealConstant('ps_change_all', 0);
+  AddRealConstant('ps_change_shape', 1);
+  AddRealConstant('ps_change_motion', 2);
+  AddRealConstant('ef_explosion', 0);
+  AddRealConstant('ef_ring', 1);
+  AddRealConstant('ef_ellipse', 2);
+  AddRealConstant('ef_firework', 3);
+  AddRealConstant('ef_smoke', 4);
+  AddRealConstant('ef_smokeup', 5);
+  AddRealConstant('ef_star', 6);
+  AddRealConstant('ef_spark', 7);
+  AddRealConstant('ef_flare', 8);
+  AddRealConstant('ef_cloud', 9);
+  AddRealConstant('ef_rain', 10);
+  AddRealConstant('ef_snow', 11);
+
+end.

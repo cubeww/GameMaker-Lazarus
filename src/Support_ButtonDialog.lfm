@@ -1,0 +1,63 @@
+object ButtonDialogForm: TButtonDialogForm
+  Left = 602
+  Height = 114
+  Top = 237
+  Width = 358
+  ActiveControl = But1
+  BorderIcons = []
+  Caption = 'ButtonDialogForm'
+  ClientHeight = 114
+  ClientWidth = 358
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  Position = poScreenCenter
+  LCLVersion = '0.9.29'
+  object MessLabel: TLabel
+    Left = 12
+    Height = 49
+    Top = 12
+    Width = 336
+    AutoSize = False
+    ParentColor = False
+    WordWrap = True
+  end
+  object But1: TButton
+    Tag = 1
+    Left = 12
+    Height = 21
+    Top = 76
+    Width = 75
+    BorderSpacing.InnerBorder = 4
+    Font.Name = 'Default'
+    ModalResult = 1
+    OnClick = But3Click
+    ParentFont = False
+    TabOrder = 0
+  end
+  object But2: TButton
+    Tag = 2
+    Left = 144
+    Height = 21
+    Top = 76
+    Width = 75
+    BorderSpacing.InnerBorder = 4
+    Font.Name = 'Default'
+    ModalResult = 1
+    OnClick = But3Click
+    ParentFont = False
+    TabOrder = 1
+  end
+  object But3: TButton
+    Tag = 3
+    Left = 273
+    Height = 21
+    Top = 76
+    Width = 75
+    BorderSpacing.InnerBorder = 4
+    Font.Name = 'Default'
+    ModalResult = 1
+    OnClick = But3Click
+    ParentFont = False
+    TabOrder = 2
+  end
+end

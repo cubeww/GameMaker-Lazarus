@@ -1,0 +1,18 @@
+# Reference files and decompilation artifacts
+References/
+
+# Build outputs
+build/
+lib/
+
+# Lazarus / FPC temporary files
+backup/
+*.lps
+*.compiled
+*.ppu
+*.o
+*.or
+*.a
+*.exe
+*.dbg
+*.bak

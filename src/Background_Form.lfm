@@ -1,0 +1,306 @@
+object BackgroundForm: TBackgroundForm
+  Left = 418
+  Height = 306
+  Top = 297
+  Width = 603
+  ActiveControl = NameEdit
+  Caption = 'Background Properties'
+  ClientHeight = 306
+  ClientWidth = 603
+  Constraints.MinHeight = 304
+  Constraints.MinWidth = 380
+  FormStyle = fsStayOnTop
+  OnClose = FormClose
+  ParentFont = True
+  Position = poDesktopCenter
+  LCLVersion = '0.9.29'
+  Visible = True
+  object Panel1: TPanel
+    Left = 0
+    Height = 306
+    Top = 0
+    Width = 400
+    Align = alLeft
+    BevelOuter = bvLowered
+    BevelWidth = 2
+    ClientHeight = 306
+    ClientWidth = 400
+    TabOrder = 0
+    object NameLabel: TLabel
+      Left = 12
+      Height = 17
+      Top = 12
+      Width = 36
+      AutoSize = False
+      Caption = '&Name:'
+      FocusControl = NameEdit
+      Layout = tlCenter
+      ParentColor = False
+    end
+    object WidthLabel: TLabel
+      Left = 12
+      Height = 18
+      Top = 72
+      Width = 63
+      Caption = 'Width: 32'
+      ParentColor = False
+    end
+    object HeightLabel: TLabel
+      Left = 116
+      Height = 18
+      Top = 72
+      Width = 67
+      Caption = 'Height: 32'
+      ParentColor = False
+    end
+    object OKBtn: TButton
+      Left = 16
+      Height = 21
+      Top = 259
+      Width = 188
+      Caption = '&OK'
+      Default = True
+      ModalResult = 1
+      OnClick = OKBtnClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 7
+    end
+    object NameEdit: TEdit
+      Left = 64
+      Height = 21
+      Hint = 'The name of the background'
+      Top = 8
+      Width = 140
+      OnChange = NameEditChange
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+    end
+    object FileBtn: TButton
+      Left = 16
+      Height = 21
+      Hint = 'Load the background from a file'
+      Top = 40
+      Width = 188
+      Caption = '&Load Background'
+      OnClick = FileBtnClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+    end
+    object TransparentCheck: TCheckBox
+      Left = 24
+      Height = 18
+      Hint = 'Indicate whether the background has a transparent background'
+      Top = 96
+      Width = 97
+      Caption = '&Transparent'
+      OnClick = TransparentCheckClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 2
+    end
+    object EditBtn: TButton
+      Left = 16
+      Height = 21
+      Hint = 'Edit the background image'
+      Top = 132
+      Width = 188
+      Caption = '&Edit Background'
+      OnClick = EditBtnClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 3
+    end
+    object TilePropertyGroup: TGroupBox
+      Left = 216
+      Height = 276
+      Top = 8
+      Width = 180
+      Caption = ' Tile Properties '
+      ClientHeight = 254
+      ClientWidth = 172
+      TabOrder = 8
+      object Label4: TLabel
+        Left = 42
+        Height = 17
+        Top = 20
+        Width = 69
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'Tile Width:'
+        ParentColor = False
+      end
+      object Label5: TLabel
+        Left = 28
+        Height = 17
+        Top = 48
+        Width = 81
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'Tile Height:'
+        ParentColor = False
+      end
+      object Label3: TLabel
+        Left = -4
+        Height = 17
+        Top = 84
+        Width = 115
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'Horizontal Offset:'
+        ParentColor = False
+      end
+      object Label8: TLabel
+        Left = 8
+        Height = 17
+        Top = 113
+        Width = 101
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'Vertical Offset:'
+        ParentColor = False
+      end
+      object Label9: TLabel
+        Left = 12
+        Height = 17
+        Top = 148
+        Width = 99
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'Horizontal Sep:'
+        ParentColor = False
+      end
+      object Label10: TLabel
+        Left = 30
+        Height = 17
+        Top = 176
+        Width = 81
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'Vertical Sep:'
+        ParentColor = False
+      end
+      object TileWidthValue: TSpinEdit
+        Left = 118
+        Height = 15
+        Top = 20
+        Width = 50
+        OnChange = TileWidthValueChange
+        TabOrder = 0
+      end
+      object TileHeightValue: TSpinEdit
+        Left = 119
+        Height = 15
+        Top = 51
+        Width = 50
+        OnChange = TileHeightValueChange
+        TabOrder = 1
+      end
+      object TileXoffValue: TSpinEdit
+        Left = 119
+        Height = 15
+        Top = 80
+        Width = 50
+        OnChange = TileXoffValueChange
+        TabOrder = 2
+      end
+      object TileYoffValue: TSpinEdit
+        Left = 119
+        Height = 15
+        Top = 112
+        Width = 50
+        OnChange = TileYoffValueChange
+        TabOrder = 3
+      end
+      object TileHSepValue: TSpinEdit
+        Left = 119
+        Height = 15
+        Top = 144
+        Width = 50
+        OnChange = TileHSepValueChange
+        TabOrder = 4
+      end
+      object TileVSepValue: TSpinEdit
+        Left = 118
+        Height = 15
+        Top = 173
+        Width = 50
+        OnChange = TileVSepValueChange
+        TabOrder = 5
+      end
+    end
+    object SmoothCheck: TCheckBox
+      Left = 24
+      Height = 18
+      Hint = 'Indicate whether the edges of the background must be smooth (only when transparent)'
+      Top = 172
+      Width = 110
+      Caption = '&Smooth edges'
+      OnClick = SmoothCheckClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 4
+    end
+    object PreloadCheck: TCheckBox
+      Left = 24
+      Height = 18
+      Hint = 'Indicate whether to preload the image into texture memory when the game starts'
+      Top = 200
+      Width = 117
+      Caption = '&Preload texture'
+      OnClick = PreloadCheckClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 5
+    end
+    object TileSetCheck: TCheckBox
+      Left = 24
+      Height = 18
+      Hint = 'Indicate whether to use this background as a tile set'
+      Top = 228
+      Width = 108
+      Caption = '&Use as tile set'
+      OnClick = TileSetCheckClick
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 6
+    end
+  end
+  object ScrollBox1: TScrollBox
+    Left = 400
+    Height = 306
+    Top = 0
+    Width = 203
+    Align = alClient
+    ClientHeight = 291
+    ClientWidth = 188
+    TabOrder = 1
+    object BackgroundImage: TImage
+      Left = 0
+      Height = 20
+      Top = 0
+      Width = 20
+      AutoSize = True
+      Picture.Data = {
+        07544269746D617066010000424D660100000000000076000000280000001400
+        0000140000000100040000000000F00000000000000000000000100000000000
+        0000000000000000800000800000008080008000000080008000808000008080
+        8000C0C0C0000000FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFF
+        FF00888888888888888888880000888888888888888888880000880000000000
+        0000008800008808888888888888808800008808888888888888808800008808
+        8888888888888088000088088888888888888088000088088888888888888088
+        0000880888888888888880880000880888888888888880880000880888888888
+        8888808800008808888888888888808800008808888888888888808800008808
+        8888888888888088000088088888888888888088000088088888888888888088
+        0000880888888888888880880000880000000000000000880000888888888888
+        888888880000888888888888888888880000
+      }
+    end
+  end
+  object OpenPictureDialog1: TOpenPictureDialog
+    left = 372
+    top = 48
+  end
+end

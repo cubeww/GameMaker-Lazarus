@@ -1,0 +1,533 @@
+object SpriteForm: TSpriteForm
+  Left = 635
+  Height = 329
+  Top = 207
+  Width = 623
+  ActiveControl = NameEdit
+  Caption = 'Sprite Properties'
+  ClientHeight = 329
+  ClientWidth = 623
+  Constraints.MinHeight = 290
+  Constraints.MinWidth = 512
+  Font.Height = -11
+  Font.Name = 'lucida [b&h]'
+  FormStyle = fsStayOnTop
+  OnClose = FormClose
+  OnCreate = FormCreate
+  Position = poDefaultPosOnly
+  LCLVersion = '0.9.29'
+  Visible = True
+  object Panel1: TPanel
+    Left = 0
+    Height = 329
+    Top = 0
+    Width = 412
+    Align = alLeft
+    BevelOuter = bvLowered
+    BevelWidth = 2
+    ClientHeight = 329
+    ClientWidth = 412
+    TabOrder = 0
+    object AdvancedPanel: TPanel
+      Left = 176
+      Height = 325
+      Top = 2
+      Width = 234
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 325
+      ClientWidth = 234
+      TabOrder = 0
+      object GroupBox1: TGroupBox
+        Left = 8
+        Height = 89
+        Top = 78
+        Width = 220
+        Caption = ' Origin '
+        ClientHeight = 66
+        ClientWidth = 212
+        Font.CharSet = ANSI_CHARSET
+        Font.Height = -11
+        Font.Name = 'lucida [b&h]'
+        ParentFont = False
+        TabOrder = 3
+        object Label2: TLabel
+          Left = 16
+          Height = 13
+          Top = 11
+          Width = 17
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '&X  '
+          Color = clBackground
+          ParentColor = False
+          Transparent = False
+        end
+        object Label3: TLabel
+          Left = 131
+          Height = 17
+          Top = 9
+          Width = 17
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '&Y  '
+          Color = clBackground
+          ParentColor = False
+          Transparent = False
+        end
+        object CenterOriginBtn: TButton
+          Left = 74
+          Height = 21
+          Hint = 'Put the origin in the center of the image'
+          Top = 38
+          Width = 65
+          BorderSpacing.InnerBorder = 4
+          Caption = 'Center'
+          Font.Name = 'Default'
+          OnClick = CenterOriginBtnClick
+          ParentFont = False
+          ParentShowHint = False
+          ShowHint = True
+          TabOrder = 0
+        end
+        object XOriginValue: TSpinEdit
+          Left = 38
+          Height = 23
+          Top = 5
+          Width = 50
+          AutoSize = False
+          MaxValue = 1920
+          OnChange = XOriginValueChange
+          TabOrder = 1
+        end
+        object YOriginValue: TSpinEdit
+          Left = 156
+          Height = 23
+          Top = 5
+          Width = 50
+          AutoSize = False
+          MaxValue = 1920
+          OnChange = YOriginValueChange
+          TabOrder = 2
+        end
+      end
+      object GroupBox2: TGroupBox
+        Left = 8
+        Height = 140
+        Top = 174
+        Width = 220
+        Caption = ' Bounding Box '
+        ClientHeight = 117
+        ClientWidth = 212
+        TabOrder = 4
+        object Label4: TLabel
+          Left = 4
+          Height = 13
+          Top = 63
+          Width = 29
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '&Left '
+          ParentColor = False
+        end
+        object Label5: TLabel
+          Left = 115
+          Height = 17
+          Top = 64
+          Width = 33
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '&Right '
+          ParentColor = False
+        end
+        object Label6: TLabel
+          Left = 4
+          Height = 13
+          Top = 95
+          Width = 29
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '&Top '
+          ParentColor = False
+        end
+        object Label7: TLabel
+          Left = 94
+          Height = 17
+          Top = 94
+          Width = 54
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = '&Bottom '
+          ParentColor = False
+        end
+        object AutomaticBtn: TRadioButton
+          Left = 8
+          Height = 18
+          Hint = 'Compute the bounding box automatically based on the sprite images'
+          Top = 5
+          Width = 85
+          Caption = 'A&utomatic'
+          Checked = True
+          OnClick = BoundingBoxBtnClick
+          ParentShowHint = False
+          ShowHint = True
+          State = cbChecked
+          TabOrder = 0
+        end
+        object ManualBtn: TRadioButton
+          Tag = 2
+          Left = 8
+          Height = 18
+          Hint = 'Specify the bounding box yourself'
+          Top = 29
+          Width = 66
+          Caption = '&Manual'
+          OnClick = BoundingBoxBtnClick
+          ParentShowHint = False
+          ShowHint = True
+          TabOrder = 2
+          TabStop = False
+        end
+        object FullImageBtn: TRadioButton
+          Tag = 1
+          Left = 110
+          Height = 18
+          Hint = 'Use the full image as bounding box'
+          Top = 5
+          Width = 86
+          Caption = '&Full image'
+          OnClick = BoundingBoxBtnClick
+          ParentShowHint = False
+          ShowHint = True
+          TabOrder = 1
+          TabStop = False
+        end
+        object LeftValue: TSpinEdit
+          Left = 38
+          Height = 23
+          Top = 57
+          Width = 50
+          AutoSize = False
+          MaxValue = 1920
+          OnChange = LeftValueChange
+          TabOrder = 3
+        end
+        object RightValue: TSpinEdit
+          Left = 156
+          Height = 23
+          Top = 57
+          Width = 50
+          AutoSize = False
+          MaxValue = 1920
+          OnChange = RightValueChange
+          TabOrder = 4
+        end
+        object TopValue: TSpinEdit
+          Left = 38
+          Height = 23
+          Top = 89
+          Width = 50
+          AutoSize = False
+          MaxValue = 1920
+          OnChange = TopValueChange
+          TabOrder = 5
+        end
+        object BottomValue: TSpinEdit
+          Left = 156
+          Height = 23
+          Top = 89
+          Width = 50
+          AutoSize = False
+          MaxValue = 1920
+          OnChange = BottomValueChange
+          TabOrder = 6
+        end
+      end
+      object CollisionCheck: TCheckBox
+        Left = 8
+        Height = 18
+        Hint = 'Indicate whether to prepare to sprite for pixelwise collision checking'
+        Top = 10
+        Width = 181
+        Caption = 'Precise &collision checking'
+        OnClick = CollisionCheckClick
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+      end
+      object SmoothCheck: TCheckBox
+        Left = 8
+        Height = 18
+        Hint = 'Indicate whether the edges of the sprite must be smooth (only when transparent)'
+        Top = 34
+        Width = 110
+        Caption = '&Smooth edges'
+        OnClick = SmoothCheckClick
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 1
+      end
+      object PreloadCheck: TCheckBox
+        Left = 8
+        Height = 18
+        Hint = 'Indicate whether to preload the images into texture memory when the game starts'
+        Top = 58
+        Width = 117
+        Caption = '&Preload texture'
+        OnClick = PreloadCheckClick
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+      end
+    end
+    object Panel2: TPanel
+      Left = 2
+      Height = 325
+      Top = 2
+      Width = 174
+      Align = alLeft
+      ClientHeight = 325
+      ClientWidth = 174
+      TabOrder = 1
+      object NameLabel: TLabel
+        Left = 8
+        Height = 17
+        Top = 10
+        Width = 33
+        AutoSize = False
+        Caption = '&Name:'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object NumberLabel: TLabel
+        Left = 14
+        Height = 16
+        Top = 94
+        Width = 131
+        Caption = 'Number of subimages: 1'
+        ParentColor = False
+      end
+      object WidthLabel: TLabel
+        Left = 14
+        Height = 16
+        Top = 74
+        Width = 54
+        Caption = 'Width: 32'
+        ParentColor = False
+      end
+      object HeightLabel: TLabel
+        Left = 91
+        Height = 16
+        Top = 74
+        Width = 57
+        Caption = 'Height: 32'
+        ParentColor = False
+      end
+      object PreviousBtn: TSpeedButton
+        Left = 72
+        Height = 20
+        Hint = 'Show the previous subimage'
+        Top = 114
+        Width = 25
+        Color = clBtnFace
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C30009C3000FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000CB74399C
+          3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FF9C3000D58143DD88339C3000FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000D88543E69B4EE292439C
+          30009C30009C30009C30009C30009C30009C30009C3000FF00FFFF00FFFF00FF
+          9C3000D88847F7B67BECA85DE79E52E79E52E7964ADE8E39DE8629D67921D671
+          18D671109C3000FF00FFFF00FF9C3000D88543F5B376F6B477F7AE6BEFAE63E7
+          9E52E79E52E7964ADE8E31DE8629D67921D671189C3000FF00FFFF00FFFF00FF
+          9C3000DB8B47FBC082F6B477F7AE6BEFAE63EFA65AE79E52E79639DE8E31DE86
+          29D679219C3000FF00FFFF00FFFF00FFFF00FF9C3000D88847F1A967F3AD6A9C
+          38009C30009C30009C30009C30009C30009C30009C3000FF00FFFF00FFFF00FF
+          FF00FFFF00FF9C3000D88543F1AB6A9C3000FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000D281439C
+          3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C30009C3000FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        NumGlyphs = 0
+        OnClick = PreviousBtnClick
+        ShowHint = True
+        ParentShowHint = False
+      end
+      object NextBtn: TSpeedButton
+        Left = 120
+        Height = 20
+        Hint = 'Show the next subimage'
+        Top = 114
+        Width = 25
+        Color = clBtnFace
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C30009C3000FF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FF9C3000C0641F9C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000CE6908C4681FA63E08FF00
+          FFFF00FFFF00FFFF00FFFF00FF9C30009C30009C30009C30009C30009C30009C
+          30009C3000D67118CE6908C86B1F9C3000FF00FFFF00FFFF00FFFF00FF9C3000
+          F7B67BEFAE63E79E52E79E52E7964ADE8E39DE8629D67921D67118D67110C469
+          1F9C3000FF00FFFF00FFFF00FF9C3000F7B67BF7AE6BEFAE63E79E52E79E52E7
+          964ADE8E31DE8629D67921D67118D67110C4651A9C3000FF00FFFF00FF9C3000
+          FFC78CF7B67BF7AE6BEFAE63EFA65AE79E52E79639DE8E31DE8629D67921C469
+          1A9C3000FF00FFFF00FFFF00FF9C30009C30009C30009C30009C30009C30009C
+          30009C3800E79639DE8631C86F239C3000FF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000DE8E39CB70239C3000FF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FF9C3000CB77299C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C30009C3000FF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        NumGlyphs = 0
+        OnClick = NextBtnClick
+        ShowHint = True
+        ParentShowHint = False
+      end
+      object ShowLabel: TLabel
+        Left = 24
+        Height = 16
+        Top = 118
+        Width = 33
+        Caption = 'Show:'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object OKBtn: TButton
+        Left = 24
+        Height = 21
+        Top = 260
+        Width = 122
+        Caption = '&OK'
+        Default = True
+        ModalResult = 1
+        OnClick = OKBtnClick
+        ParentFont = False
+        TabOrder = 0
+      end
+      object NameEdit: TEdit
+        Left = 48
+        Height = 21
+        Hint = 'The name of the sprite'
+        Top = 10
+        Width = 97
+        AutoSize = False
+        OnChange = NameEditChange
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 1
+      end
+      object FileBtn: TButton
+        Left = 24
+        Height = 21
+        Hint = 'Load the sprite from a file'
+        Top = 42
+        Width = 121
+        Caption = '&Load Sprite'
+        OnClick = FileBtnClick
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+      end
+      object ImageLabel: TStaticText
+        Left = 96
+        Height = 20
+        Top = 114
+        Width = 25
+        Alignment = taCenter
+        BorderStyle = sbsSunken
+        Caption = '1'
+        Font.Height = -13
+        ParentFont = False
+        TabOrder = 5
+      end
+      object TransparentCheck: TCheckBox
+        Left = 8
+        Height = 18
+        Hint = 'Indicate whether the sprite has a transparent background'
+        Top = 180
+        Width = 97
+        Caption = '&Transparent'
+        OnClick = TransparentCheckClick
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 3
+      end
+      object EditBtn: TButton
+        Left = 24
+        Height = 21
+        Hint = 'Edit the sprite'
+        Top = 146
+        Width = 121
+        Caption = '&Edit Sprite'
+        OnClick = EditBtnClick
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 4
+      end
+    end
+  end
+  object ScrollBox1: TScrollBox
+    Left = 412
+    Height = 329
+    Top = 0
+    Width = 211
+    Align = alClient
+    BorderStyle = bsNone
+    ClientHeight = 314
+    ClientWidth = 196
+    TabOrder = 1
+    object SpriteImage: TImage
+      Left = 0
+      Height = 20
+      Top = 0
+      Width = 20
+      AutoSize = True
+      OnMouseDown = SpriteImageMouseDown
+      OnMouseMove = SpriteImageMouseMove
+      OnPaint = SpriteImagePaint
+      Picture.Data = {
+        07544269746D617066010000424D660100000000000076000000280000001400
+        0000140000000100040000000000F00000000000000000000000100000000000
+        0000000000000000800000800000008080008000000080008000808000008080
+        8000C0C0C0000000FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFF
+        FF00888888888888888888880000888888888888888888880000880000000000
+        0000008800008808888888888888808800008808888888888888808800008808
+        8888888888888088000088088888888888888088000088088888888888888088
+        0000880888888888888880880000880888888888888880880000880888888888
+        8888808800008808888888888888808800008808888888888888808800008808
+        8888888888888088000088088888888888888088000088088888888888888088
+        0000880888888888888880880000880000000000000000880000888888888888
+        888888880000888888888888888888880000
+      }
+    end
+  end
+  object OpenPictureDialog1: TOpenPictureDialog
+    Width = 646
+    Height = 479
+    Filter = 'Graphic (*.bmp;*.gif;*.ico;*.jpg;*.pbm;*.pgm;*.ppm;*.png;*.xpm)|*.bmp;*.gif;*.ico;*.jpg;*.pgm;*.pbm;*.png;*.ppm;*.xpm|Joint Picture Expert Group (*.jpg)|*.jpg|Icon (*.ico)|*.ico|Portable PixMap (*.ppm)|*.ppm|Portable GrayMap (*.pgm)|*.pgm|Portable BitMap '
+    left = 360
+    top = 32
+  end
+end

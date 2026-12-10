@@ -1,0 +1,15 @@
+object ResourceIconForm: TResourceIconForm
+  Left = 560
+  Height = 132
+  Top = 416
+  Width = 286
+  Caption = 'ResourceIconForm'
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  OnCreate = FormCreate
+  LCLVersion = '0.9.29'
+  object TheIcons: TImageList
+    left = 16
+    top = 48
+  end
+end

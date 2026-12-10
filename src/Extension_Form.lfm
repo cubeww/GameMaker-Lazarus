@@ -1,0 +1,293 @@
+object ExtensionForm: TExtensionForm
+  Left = 366
+  Height = 610
+  Top = 114
+  Width = 448
+  ActiveControl = ExtRemoveBtn
+  BorderIcons = [biSystemMenu]
+  Caption = 'Extension Packages'
+  ClientHeight = 610
+  ClientWidth = 448
+  Font.Height = -11
+  FormStyle = fsStayOnTop
+  Icon.Data = {
+    7E05000000000100010010100000010008006805000016000000280000001000
+    0000200000000100080000000000000000000000000000000000000000000000
+    0000000000005D000000650000006F0000007400000077000000790000006241
+    44008F2E06008C3D1E008C3C23009A452800A5573600A4583700A65836008E57
+    4E00AE7B6E00C0704F00B4816200B5827200BB887500DD8D5C00E0924100F7A6
+    4300C28F7900C8957C00E9956300DFA67B00EAB37700B5848400B3938200BAA5
+    9A00CF9C8000D5A28300D6A38400DCA98700DEAB8800CDAF9400CFB29500C2AE
+    A300C5B5AF00F5B3AA00D6C1AA00F9C8A600FAD0AE00F9D2B100FAD3B100FAD4
+    B400FAD5B500FBD5B600F8D6B700FAD6B800FBD7B800FBD7B900FAD8BB00FADA
+    BC00FBD9BE00FADABE00FADBBF00D7CEC900E6D9C900FBDBC000FADCC100FBDC
+    C200FBDDC300FBDEC400FBDEC600FBDFC600FBDFC700FFD5CC00FBE0C800FBE0
+    C900FBE1CA00FCE1CA00FCE1CB00FBE2CD00FBE3CE00FCE2CC00FCE3CE00FCE4
+    CF00EFE6DA00FCE4D000FCE4D100FCE5D100FCE5D200FCE5D300FCE6D300FCE6
+    D400FCE7D400FCE6D500FCE7D600FDE7D600FCE8D700FCE8D800FCEADA00FDEA
+    DA00FCEADB00FCEBDD00FDECDD00FDECDE00FDEEE000FDEEE100FDEFE200FDEF
+    E400FEF0E500FDF1E600FDF1E700FDF2E700FDF3EA00FDF3EB00FEF3EA00FDF3
+    EC00FDF4EC00FDF5ED00FEF5ED00FEF5EE00FEF6EE00FEF6F000FEF7F100FEF8
+    F100FEF8F200FEF8F300FEF9F400FEFAF500FFFAF700FFFBF700FFFBF800FFFD
+    FB00FFFEFB00FFFFFF0000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000828282828282828282828282828282828282101D1D1D1D1D1D1D1D1D1D1D
+    82828282134A46413F3936342F2D2C1D82828282144F4D32111A151B33302E1D
+    828282821858524E1206083D3735311D82828282195D595426030D413E38361D
+    8282828220615F5A25040C47423F3A1D82828282216462602A050E4B4843401D
+    828282822368655009020A534C49441D82828282236C693C1E1F275B554F4A1D
+    8282828223716E6B672B635E5C56511D82828282237873700F010B635F5D571D
+    82828282237C79753B0728664545291D82828282237F7D7A76726D6A1717161D
+    828282822381807E7B77746F231C1D82828282822323232323232422231D8282
+    8282FFFF0000C0030000C0030000C0030000C0030000C0030000C0030000C003
+    0000C0030000C0030000C0030000C0030000C0030000C0030000C0070000C00F
+    0000
+  }
+  Position = poScreenCenter
+  LCLVersion = '0.9.29'
+  object Label10: TLabel
+    Left = 8
+    Height = 16
+    Top = 8
+    Width = 83
+    Caption = 'Used packages:'
+    Font.Height = -11
+    Font.Style = [fsBold]
+    ParentColor = False
+    ParentFont = False
+  end
+  object Label11: TLabel
+    Left = 280
+    Height = 16
+    Top = 8
+    Width = 105
+    Caption = 'Available packages:'
+    Font.Height = -11
+    Font.Style = [fsBold]
+    ParentColor = False
+    ParentFont = False
+  end
+  object ExtUsedList: TListBox
+    Left = 8
+    Height = 241
+    Top = 24
+    Width = 161
+    ItemHeight = 0
+    OnClick = ExtUsedListClick
+    ParentFont = False
+    TabOrder = 0
+  end
+  object ExtRemoveBtn: TButton
+    Left = 168
+    Height = 21
+    Hint = 'Remove the selected package from the Used list'
+    Top = 32
+    Width = 112
+    Caption = 'Remove'
+    OnClick = ExtRemoveBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 1
+  end
+  object ExtAvailableList: TListBox
+    Left = 280
+    Height = 241
+    Top = 24
+    Width = 161
+    ItemHeight = 0
+    OnClick = ExtAvailableListClick
+    ParentFont = False
+    TabOrder = 2
+  end
+  object GroupBox1: TGroupBox
+    Left = 8
+    Height = 288
+    Top = 272
+    Width = 432
+    Caption = ' Information '
+    ClientHeight = 266
+    ClientWidth = 424
+    ParentFont = False
+    TabOrder = 3
+    object DescriptionLabel: TLabel
+      Left = 88
+      Height = 192
+      Top = 70
+      Width = 332
+      AutoSize = False
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+    end
+    object Label1: TLabel
+      Left = 24
+      Height = 13
+      Top = 6
+      Width = 57
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'Author:'
+      Font.Height = -11
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object AuthorLabel: TLabel
+      Left = 88
+      Height = 13
+      Top = 6
+      Width = 332
+      AutoSize = False
+      ParentColor = False
+      ParentFont = False
+    end
+    object DateLabel: TLabel
+      Left = 88
+      Height = 13
+      Top = 38
+      Width = 332
+      AutoSize = False
+      ParentColor = False
+      ParentFont = False
+    end
+    object Label3: TLabel
+      Left = 24
+      Height = 13
+      Top = 38
+      Width = 57
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'Date:'
+      Font.Height = -11
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object LicenseLabel: TLabel
+      Left = 88
+      Height = 13
+      Top = 54
+      Width = 332
+      AutoSize = False
+      ParentColor = False
+      ParentFont = False
+    end
+    object Label5: TLabel
+      Left = 24
+      Height = 13
+      Top = 54
+      Width = 57
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'License:'
+      Font.Height = -11
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object Label2: TLabel
+      Left = 8
+      Height = 13
+      Top = 70
+      Width = 73
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'Description:'
+      Font.Height = -11
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object VersionLabel: TLabel
+      Left = 88
+      Height = 13
+      Top = 22
+      Width = 332
+      AutoSize = False
+      ParentColor = False
+      ParentFont = False
+    end
+    object Label6: TLabel
+      Left = 24
+      Height = 13
+      Top = 22
+      Width = 57
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'Version:'
+      Font.Height = -11
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object ExtAddBtn: TButton
+    Left = 168
+    Height = 21
+    Hint = 'Add the selected package to the Used list'
+    Top = 32
+    Width = 112
+    Caption = 'Add'
+    OnClick = ExtAddBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 4
+  end
+  object InstallBtn: TButton
+    Left = 16
+    Height = 21
+    Hint = 'Install or uninstall extension packages'
+    Top = 568
+    Width = 97
+    Caption = 'Install'
+    OnClick = InstallBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 5
+  end
+  object HelpBtn: TButton
+    Left = 182
+    Height = 21
+    Hint = 'Display the help file for the selected package'
+    Top = 568
+    Width = 98
+    Caption = 'Help'
+    OnClick = HelpBtnClick
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 6
+  end
+  object OKBtn: TButton
+    Left = 343
+    Height = 21
+    Hint = 'Close the form'
+    Top = 568
+    Width = 97
+    Caption = 'OK'
+    Default = True
+    ModalResult = 1
+    ParentFont = False
+    ParentShowHint = False
+    TabOrder = 7
+  end
+  object UpdateTimer: TTimer
+    Interval = 50
+    OnTimer = UpdateTimerTimer
+    left = 192
+    top = 136
+  end
+end

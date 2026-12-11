@@ -4,6 +4,20 @@ unit Event_Name;
 
 interface
 
+const
+  EV_CREATE     = 0;
+  EV_DESTROY    = 1;
+  EV_ALARM      = 2;
+  EV_STEP       = 3;
+  EV_COLLISION  = 4;
+  EV_KEYBOARD   = 5;
+  EV_MOUSE      = 6;
+  EV_OTHER      = 7;
+  EV_DRAW       = 8;
+  EV_KEYPRESS   = 9;
+  EV_KEYRELEASE = 10;
+  EV_TRIGGER    = 11;
+
 function StepToStr(kind: Integer): string;
 function KeyToStr(key: Integer): string;
 function MouseToStr(kind: Integer): string;
@@ -14,7 +28,7 @@ function Get_Event_Name_Short(etype, kind: Integer): string;
 implementation
 
 uses
-  SysUtils, Object_Main;
+  SysUtils, Object_Main, Trigger_Main;
 
 function StepToStr(kind: Integer): string;
 begin
@@ -171,17 +185,18 @@ function Get_Event_Name(etype, kind: Integer): string;
 begin
   Result := '<Unknown Event>';
   case etype of
-    0: Result := 'Create Event';
-    1: Result := 'Destroy Event';
-    2: Result := 'Alarm Event for alarm ' + IntToStr(kind);
-    3: Result := StepToStr(kind) + ' Step Event';
-    4: Result := 'Collision Event with object ' + Object_Name(kind);
-    5: Result := 'Keyboard Event for ' + KeyToStr(kind) + ' Key';
-    6: Result := 'Mouse Event for ' + MouseToStr(kind);
-    7: Result := 'Other Event: ' + OtherToStr(kind);
-    8: Result := 'Draw Event';
-    9: Result := 'Key Press Event for ' + KeyToStr(kind) + ' Key';
-    10: Result := 'Key Release Event for ' + KeyToStr(kind) + ' Key';
+    EV_CREATE: Result := 'Create Event';
+    EV_DESTROY: Result := 'Destroy Event';
+    EV_ALARM: Result := 'Alarm Event for alarm ' + IntToStr(kind);
+    EV_STEP: Result := StepToStr(kind) + ' Step Event';
+    EV_COLLISION: Result := 'Collision Event with object ' + Object_Name(kind);
+    EV_KEYBOARD: Result := 'Keyboard Event for ' + KeyToStr(kind) + ' Key';
+    EV_MOUSE: Result := 'Mouse Event for ' + MouseToStr(kind);
+    EV_OTHER: Result := 'Other Event: ' + OtherToStr(kind);
+    EV_DRAW: Result := 'Draw Event';
+    EV_KEYPRESS: Result := 'Key Press Event for ' + KeyToStr(kind) + ' Key';
+    EV_KEYRELEASE: Result := 'Key Release Event for ' + KeyToStr(kind) + ' Key';
+    EV_TRIGGER: Result := 'Trigger Event: ' + Trigger_Name(kind);
   end;
 end;
 
@@ -189,17 +204,18 @@ function Get_Event_Name_Short(etype, kind: Integer): string;
 begin
   Result := '<Unknown Event>';
   case etype of
-    0: Result := 'Create';
-    1: Result := 'Destroy';
-    2: Result := 'Alarm ' + IntToStr(kind);
-    3: Result := StepToStr(kind) + ' Step';
-    4: Result := Object_Name(kind);
-    5: Result := KeyToStr(kind);
-    6: Result := MouseToStr(kind);
-    7: Result := OtherToStr(kind);
-    8: Result := 'Draw';
-    9: Result := 'press ' + KeyToStr(kind);
-    10: Result := 'release ' + KeyToStr(kind);
+    EV_CREATE: Result := 'Create';
+    EV_DESTROY: Result := 'Destroy';
+    EV_ALARM: Result := 'Alarm ' + IntToStr(kind);
+    EV_STEP: Result := StepToStr(kind) + ' Step';
+    EV_COLLISION: Result := Object_Name(kind);
+    EV_KEYBOARD: Result := KeyToStr(kind);
+    EV_MOUSE: Result := MouseToStr(kind);
+    EV_OTHER: Result := OtherToStr(kind);
+    EV_DRAW: Result := 'Draw';
+    EV_KEYPRESS: Result := 'press ' + KeyToStr(kind);
+    EV_KEYRELEASE: Result := 'release ' + KeyToStr(kind);
+    EV_TRIGGER: Result := Trigger_Name(kind);
   end;
 end;
 

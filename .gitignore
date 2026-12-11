@@ -3,7 +3,7 @@ References/
 
 # Build outputs
 build/
-lib/
+/lib/
 
 # Lazarus / FPC temporary files
 backup/

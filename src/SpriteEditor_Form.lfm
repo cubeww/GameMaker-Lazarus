@@ -1,0 +1,1046 @@
+object SpriteEditorForm: TSpriteEditorForm
+  Left = 397
+  Top = 186
+  Caption = 'Sprite Editor'
+  ClientHeight = 635
+  ClientWidth = 663
+  Color = clBtnFace
+  Constraints.MinHeight = 320
+  Constraints.MinWidth = 400
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Icon.Data = {
+    0000010001001010000001000800680500001600000028000000100000002000
+    0000010008000000000000000000000000000000000000000000000000000000
+    0000BD6C3C00D56F230094435F00AC464600AE7B6E0035F96B004FF05700F18B
+    0B00F99B0200FF990000F2940800E2A70E00B5827200BB887500E0924100F7A6
+    4300F6AB5200C28F7900C8957C00EAB377000E34EF000433F9000033FF007A7A
+    C60023C9DC0008D4E50001CDFA0026C6E70027C6E70028C8E90029CCF00063D7
+    EE00B5848400CF9C8000D5A28300D6A38400DCA98700DEAB8800F5B3AA0081C3
+    BF00FEC68600F9CF8700FFCE8A00F5C69C00FCCB9900FAD0AE00F9D2B100FAD3
+    B100FAD4B400FAD5B500FBD5B600FAD6B800FBD7B800FBD7B900FAD8BB00FBD9
+    BC00FBD9BE00FADABE00FBDABF00FADBBF00D4C7D300D9CCD600FBDCC200FBDC
+    C300FBDDC300FBDEC400FBDEC600FBDFC700FFD5CC00C6E3DD00FFE6C300FBE0
+    C800FBE0C900FCE1CB00FCE2CC00FCE4CF00FCE4D000FCE4D100FCE5D200FCE6
+    D300FCE6D400FCE7D400FCE6D500FCE7D600FCE8D800FDEADA00FCEBDD00FDEC
+    DE00FDEEE000FDEFE200FEF0E500FDF1E600FDF1E700FEF2E900FDF3EA00FDF3
+    EB00FDF3EC00FDF5ED00FEF4EC00FEF5ED00FEF6EE00FEF6F000FEF7F100FEF8
+    F100FEF8F200FEF8F300FEF9F400FEFAF500FFFAF700FFFBF700FFFBF800FFFD
+    FB00FFFEFB00FFFFFF0000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000007373
+    7373737373737373737373737373737305212121212121212121212173737373
+    0D4A48423F3A3735312F2E21737373730E4C4B4943403B383432302173737373
+    12524E461F1C1D1E28363321737373731355534F201B1A192C39372173737373
+    225756542A070609113F3C217373737323593D3E080B0C0A0A2D412173737373
+    255B171504020A0A0A29442173737373255F171703020A0A0A4C4A2173737373
+    2562171716010A0A2B504D217373737325691717171847585655512173737373
+    256D6A66635E5C5A454527217373737325706E6B6764605D10100F2173737373
+    2572716F6C68656125142173737373732525252525252624252173737373FFFF
+    0000C0030000C0030000C0030000C0030000C0030000C0030000C0030000C003
+    0000C0030000C0030000C0030000C0030000C0030000C0070000C00F0000
+  }
+  Menu = MainMenu1
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  object Splitter1: TSplitter
+    Left = 129
+    Top = 30
+    Height = 585
+    ResizeStyle = rsUpdate
+  end
+  object ImageView: TListView
+    Left = 132
+    Top = 30
+    Width = 531
+    Height = 585
+    Align = alClient
+    Color = clMenu
+    Columns = <>
+    IconOptions.AutoArrange = True
+    IconOptions.WrapText = False
+    LargeImages = TheImages
+    ReadOnly = True
+    TabOrder = 0
+    ViewStyle = vsIcon
+    OnDblClick = ImageViewDblClick
+    OnSelectItem = ImageViewSelectItem
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 30
+    Width = 129
+    Height = 585
+    Align = alLeft
+    BevelOuter = bvLowered
+    BevelWidth = 2
+    Constraints.MinWidth = 32
+    FullRepaint = False
+    TabOrder = 1
+    object Panel2: TPanel
+      Left = 2
+      Top = 2
+      Width = 125
+      Height = 31
+      Align = alTop
+      BevelOuter = bvNone
+      FullRepaint = False
+      TabOrder = 0
+      object PreviewCheck: TCheckBox
+        Left = 8
+        Top = 8
+        Width = 97
+        Height = 17
+        Caption = 'Show Preview'
+        TabOrder = 0
+        OnClick = PreviewCheckClick
+      end
+    end
+    object PreviewBox: TScrollBox
+      Left = 2
+      Top = 33
+      Width = 125
+      Height = 383
+      Align = alClient
+      TabOrder = 1
+      Visible = False
+      object PreviewImage: TImage
+        Left = 0
+        Top = 0
+        Width = 105
+        Height = 105
+        AutoSize = True
+      end
+    end
+    object PreviewPanel: TPanel
+      Left = 2
+      Top = 416
+      Width = 125
+      Height = 167
+      Align = alBottom
+      BevelOuter = bvNone
+      FullRepaint = False
+      TabOrder = 2
+      Visible = False
+      object Label1: TLabel
+        Left = 16
+        Top = 8
+        Width = 34
+        Height = 17
+        AutoSize = False
+        Caption = 'Speed:'
+        Layout = tlCenter
+      end
+      object Label2: TLabel
+        Left = 4
+        Top = 32
+        Width = 121
+        Height = 25
+        AutoSize = False
+        Caption = 'This is not the speed in the game! Use only for preview.'
+        Font.Color = clWindowText
+        Font.Height = -9
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        WordWrap = True
+      end
+      object BackgroundMenu: TSpeedButton
+        Left = 96
+        Top = 118
+        Width = 25
+        Height = 21
+        Flat = True
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FF946952946952FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FF946952946952FFFFFF946952FF00FFFF00FFFF00FF
+          AE7B6EB58484B58484B58484B58484B58484B58484B58484946952FFFFFFFFFF
+          FF946952FF00FFFF00FFFF00FFFF00FFB58272FBE8D7FBE8D4FBE6D3FBE4D0FB
+          E2CDFBE2CCFBE0C9946952FFFFFFFFFFFFFFFFFF946952FF00FFFF00FFFF00FF
+          BB8875FCEADABC9783BC9783BC9783BC9783BC9783BC9783946952FFFFFFFFFF
+          FF946952FF00FFFF00FFFF00FFFF00FFC28F79C56A31C56A31C56A31C56A31C5
+          6A31C56A31C56A31946952FFFFFF946952FF00FFFF00FFFF00FFFF00FFFF00FF
+          C8957CC56A31EFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEF946952946952B584
+          84FF00FFFF00FFFF00FFFF00FFFF00FFCF9C80C56A31C56A31C56A31C56A31C5
+          6A31C56A31C56A31C56A31C56A31B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+          D5A283FDF1E7BC9783BC9783BC9783BC9783BC9783BC9783FBE8D6FBE7D4B584
+          84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FDF2E9FDF1E8FDF1E5FDEFE2FC
+          EDE1FCECDEFBEADBFCE9D9FBE8D6B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+          DCA987FDF5EDBC9783BC9783BC9783BC9783BC9783FCECDFFCEBDCFCE9DAB584
+          84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEF6F0FDF5EEFDF3EBFDF2E9FD
+          F1E8FCF0E4FCEFE2FCEDDFFCEBDDB58484FF00FFFF00FFFF00FFFF00FFFF00FF
+          DCA987FEF8F2BC9783BC9783BC9783BC9783BC9783BC9783FCEFE2FCEDE0B584
+          84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEFAF6FEF9F4FEF7F1FEF5EFFD
+          F5EDFDF2E8FDF1E8FDF1E7FDF1E3B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+          DCA987DCA987DCA987DCA987DCA987DEAB88DCA987DCA987DCA987DCA987B584
+          84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        OnClick = BackgroundMenuClick
+      end
+      object Label3: TLabel
+        Left = 8
+        Top = 99
+        Width = 61
+        Height = 13
+        Caption = 'Background:'
+      end
+      object ColorBtn: TButton
+        Left = 8
+        Top = 63
+        Width = 113
+        Height = 25
+        Caption = 'Background Color'
+        TabOrder = 1
+        OnClick = ColorBtnClick
+      end
+      object SpeedValue: TValueEdit
+        Left = 56
+        Top = 8
+        Width = 57
+        Height = 21
+        Color = clWhite
+        TabOrder = 0
+        Text = '30'
+        OnChange = SpeedValueChange
+        Value = 30
+        MinValue = 1
+        MaxValue = 1000
+        NormalColor = clWhite
+        ErrorColor = clRed
+      end
+      object BackgroundName: TPanel
+        Left = 8
+        Top = 118
+        Width = 93
+        Height = 21
+        Hint = 'Background image used'
+        Alignment = taLeftJustify
+        BevelInner = bvLowered
+        BevelOuter = bvNone
+        BorderStyle = bsSingle
+        Caption = '<no image>'
+        Color = clWhite
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+        OnClick = BackgroundMenuClick
+      end
+      object PreviewStretchCheck: TCheckBox
+        Left = 8
+        Top = 146
+        Width = 113
+        Height = 17
+        Caption = 'Stretch background'
+        TabOrder = 3
+        OnClick = PreviewStretchCheckClick
+      end
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 615
+    Width = 663
+    Height = 20
+    Panels = <    
+      item
+        Text = ' Frames: 100'
+        Width = 80
+      end    
+      item
+        Text = ' Size: 32 x 32'
+        Width = 100
+      end    
+      item
+        Width = 50
+      end>
+    SimplePanel = False
+  end
+  object ToolBar1: TToolBar
+    Left = 0
+    Top = 0
+    Width = 663
+    Height = 30
+    BorderWidth = 1
+    EdgeBorders = [ebLeft, ebTop, ebRight, ebBottom]
+    Images = ImagesForm.ToolbarImages
+    Indent = 3
+    TabOrder = 3
+    Wrapable = False
+    object ToolButton4: TToolButton
+      Left = 3
+      Top = 0
+      Hint = 'OK, save changes'
+      Caption = 'ToolButton4'
+      ImageIndex = 18
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = CloseSavingChanges1Click
+    end
+    object ToolButton6: TToolButton
+      Left = 26
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton6'
+      ImageIndex = 11
+      Style = tbsSeparator
+    end
+    object ToolButton1: TToolButton
+      Left = 34
+      Top = 0
+      Hint = 'Create a new sprite'
+      Caption = 'ToolButton1'
+      ImageIndex = 0
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = New1Click
+    end
+    object ToolButton2: TToolButton
+      Left = 57
+      Top = 0
+      Hint = 'Create a sprite from a file'
+      Caption = 'ToolButton2'
+      ImageIndex = 1
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = CreateFromFile1Click
+    end
+    object ToolButton3: TToolButton
+      Left = 80
+      Top = 0
+      Hint = 'Add a sprite from a file'
+      Caption = 'ToolButton3'
+      ImageIndex = 26
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = Addfromfile1Click
+    end
+    object SaveBtn: TToolButton
+      Left = 103
+      Top = 0
+      Hint = 'Save the sprite as a PNG file'
+      Caption = 'SaveBtn'
+      ImageIndex = 2
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = Save1Click
+    end
+    object ToolButton5: TToolButton
+      Left = 126
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton5'
+      ImageIndex = 4
+      Style = tbsSeparator
+    end
+    object InsertBtn: TToolButton
+      Left = 134
+      Top = 0
+      Hint = 'Insert an empty image before the current one'
+      Caption = 'InsertBtn'
+      ImageIndex = 70
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = InsertEmpty1Click
+    end
+    object AddImageBtn: TToolButton
+      Left = 157
+      Top = 0
+      Hint = 'Add an empty image at the end'
+      Caption = 'AddImageBtn'
+      ImageIndex = 63
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = AddEmpty1Click
+    end
+    object ToolButton8: TToolButton
+      Left = 180
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton8'
+      ImageIndex = 25
+      Style = tbsSeparator
+    end
+    object UndoBtn: TToolButton
+      Left = 188
+      Top = 0
+      Hint = 'Undo the last action'
+      Caption = 'UndoBtn'
+      ImageIndex = 4
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = Undo1Click
+    end
+    object RedoBtn: TToolButton
+      Left = 211
+      Top = 0
+      Hint = 'Redo the last undone action'
+      Caption = 'RedoBtn'
+      ImageIndex = 60
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = Redo1Click
+    end
+    object ToolButton9: TToolButton
+      Left = 234
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton9'
+      ImageIndex = 25
+      Style = tbsSeparator
+    end
+    object CutBtn: TToolButton
+      Left = 242
+      Top = 0
+      Hint = 'Cut the image to the clipboard'
+      Caption = 'CutBtn'
+      ImageIndex = 5
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = Cut1Click
+    end
+    object CopyBtn: TToolButton
+      Left = 265
+      Top = 0
+      Hint = 'Copy the image to the clipboard'
+      Caption = 'CopyBtn'
+      ImageIndex = 6
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = Copy1Click
+    end
+    object PasteBtn: TToolButton
+      Left = 288
+      Top = 0
+      Hint = 'Paste the image from the clipboard'
+      Caption = 'PasteBtn'
+      ImageIndex = 7
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = Paste1Click
+    end
+    object ToolButton10: TToolButton
+      Left = 311
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton10'
+      ImageIndex = 8
+      Style = tbsSeparator
+    end
+    object LeftBtn: TToolButton
+      Left = 319
+      Top = 0
+      Hint = 'Move the image to the left'
+      Caption = 'LeftBtn'
+      ImageIndex = 20
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = MoveLeftImage1Click
+    end
+    object RightBtn: TToolButton
+      Left = 342
+      Top = 0
+      Hint = 'Move the image to the right'
+      Caption = 'RightBtn'
+      ImageIndex = 21
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = MoveRightImage1Click
+    end
+    object ToolButton7: TToolButton
+      Left = 365
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton7'
+      ImageIndex = 10
+      Style = tbsSeparator
+    end
+    object EditBtn: TToolButton
+      Left = 373
+      Top = 0
+      Hint = 'Edit the image'
+      Caption = 'EditBtn'
+      ImageIndex = 24
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = EditImage1Click
+    end
+  end
+  object MainMenu1: TMainMenu
+    Images = ImagesForm.ToolbarImages
+    Left = 288
+    Top = 40
+    object File1: TMenuItem
+      Caption = '&File'
+      OnClick = File1Click
+      object New1: TMenuItem
+        Caption = '&New...'
+        ImageIndex = 0
+        ShortCut = 16462
+        OnClick = New1Click
+      end
+      object CreateFromFile1: TMenuItem
+        Caption = '&Create from File...'
+        ImageIndex = 1
+        ShortCut = 16463
+        OnClick = CreateFromFile1Click
+      end
+      object AddFromFile1: TMenuItem
+        Caption = '&Add from File...'
+        ImageIndex = 26
+        ShortCut = 16449
+        OnClick = Addfromfile1Click
+      end
+      object N13: TMenuItem
+        Caption = '-'
+      end
+      object Save1: TMenuItem
+        Caption = '&Save as PNG File...'
+        ImageIndex = 2
+        ShortCut = 16467
+        OnClick = Save1Click
+      end
+      object N14: TMenuItem
+        Caption = '-'
+      end
+      object CreateFromStrip1: TMenuItem
+        Caption = 'Create from Str&ip...'
+        ImageIndex = 54
+        ShortCut = 16457
+        OnClick = CreateFromStrip1Click
+      end
+      object AddFromStrip1: TMenuItem
+        Caption = 'Add from Stri&p...'
+        ImageIndex = 53
+        ShortCut = 16464
+        OnClick = AddFromStrip1Click
+      end
+      object N16: TMenuItem
+        Caption = '-'
+      end
+      object CloseSavingChanges1: TMenuItem
+        Caption = '&Close Saving Changes'
+        ImageIndex = 18
+        OnClick = CloseSavingChanges1Click
+      end
+    end
+    object Edit1: TMenuItem
+      Caption = '&Edit'
+      OnClick = Edit1Click
+      object Undo1: TMenuItem
+        Caption = '&Undo'
+        ImageIndex = 4
+        ShortCut = 16474
+        OnClick = Undo1Click
+      end
+      object Redo1: TMenuItem
+        Caption = '&Redo'
+        ImageIndex = 60
+        ShortCut = 24666
+        OnClick = Redo1Click
+      end
+      object N1: TMenuItem
+        Caption = '-'
+      end
+      object Cut1: TMenuItem
+        Caption = 'Cu&t'
+        ImageIndex = 5
+        ShortCut = 16472
+        OnClick = Cut1Click
+      end
+      object Copy1: TMenuItem
+        Caption = '&Copy'
+        ImageIndex = 6
+        ShortCut = 16451
+        OnClick = Copy1Click
+      end
+      object Paste1: TMenuItem
+        Caption = '&Paste'
+        ImageIndex = 7
+        ShortCut = 16470
+        OnClick = Paste1Click
+      end
+      object N2: TMenuItem
+        Caption = '-'
+      end
+      object ClearImage1: TMenuItem
+        Caption = '&Erase...'
+        ImageIndex = 68
+        ShortCut = 8238
+        OnClick = ClearImage1Click
+      end
+      object DeleteImage1: TMenuItem
+        Caption = '&Delete'
+        ImageIndex = 65
+        ShortCut = 46
+        OnClick = DeleteImage1Click
+      end
+      object N7: TMenuItem
+        Caption = '-'
+      end
+      object MoveLeftImage1: TMenuItem
+        Caption = 'Move &Left'
+        ImageIndex = 20
+        ShortCut = 16460
+        OnClick = MoveLeftImage1Click
+      end
+      object MoveRightImage1: TMenuItem
+        Caption = 'Move &Right'
+        ImageIndex = 21
+        ShortCut = 16466
+        OnClick = MoveRightImage1Click
+      end
+      object N3: TMenuItem
+        Caption = '-'
+      end
+      object AddEmpty1: TMenuItem
+        Caption = '&Add Empty'
+        ImageIndex = 63
+        ShortCut = 8257
+        OnClick = AddEmpty1Click
+      end
+      object InsertEmpty1: TMenuItem
+        Caption = '&Insert Empty'
+        ImageIndex = 70
+        ShortCut = 8265
+        OnClick = InsertEmpty1Click
+      end
+      object N8: TMenuItem
+        Caption = '-'
+      end
+      object EditImage1: TMenuItem
+        Caption = 'Edi&t...'
+        ImageIndex = 24
+        ShortCut = 16453
+        OnClick = EditImage1Click
+      end
+      object N10: TMenuItem
+        Caption = '-'
+      end
+      object SetTransparencyBackground1: TMenuItem
+        Caption = 'Set &Transparency Background...'
+        ImageIndex = 108
+        OnClick = SetTransparencyBackground1Click
+      end
+    end
+    object Transform1: TMenuItem
+      Caption = '&Transform'
+      OnClick = Transform1Click
+      object Shift1: TMenuItem
+        Caption = '&Shift...'
+        ImageIndex = 86
+        ShortCut = 49235
+        OnClick = Shift1Click
+      end
+      object Mirror1: TMenuItem
+        Caption = '&Mirror/Flip...'
+        ImageIndex = 83
+        ShortCut = 49229
+        OnClick = Mirror1Click
+      end
+      object Rotate1: TMenuItem
+        Caption = '&Rotate...'
+        ImageIndex = 84
+        ShortCut = 49234
+        OnClick = Rotate1Click
+      end
+      object Scale1: TMenuItem
+        Caption = 'Sc&ale...'
+        ImageIndex = 85
+        ShortCut = 49217
+        OnClick = Scale1Click
+      end
+      object Skew1: TMenuItem
+        Caption = 'S&kew...'
+        ImageIndex = 109
+        ShortCut = 49227
+        OnClick = Skew1Click
+      end
+      object N11: TMenuItem
+        Caption = '-'
+      end
+      object ResizeCanvas1: TMenuItem
+        Caption = 'Resize &Canvas...'
+        ImageIndex = 81
+        ShortCut = 49219
+        OnClick = ResizeCanvas1Click
+      end
+      object Stretch2: TMenuItem
+        Caption = 'Str&etch...'
+        ImageIndex = 87
+        ShortCut = 49221
+        OnClick = Stretch2Click
+      end
+      object Crop1: TMenuItem
+        Caption = 'Cro&p...'
+        ImageIndex = 75
+        ShortCut = 49232
+        OnClick = Crop1Click
+      end
+    end
+    object Images1: TMenuItem
+      Caption = '&Images'
+      OnClick = Images1Click
+      object CycleLeft1: TMenuItem
+        Caption = 'Cycle &Left'
+        ImageIndex = 76
+        ShortCut = 24652
+        OnClick = CycleLeft1Click
+      end
+      object CycleRight1: TMenuItem
+        Caption = 'Cycle &Right'
+        ImageIndex = 77
+        ShortCut = 24658
+        OnClick = CycleRight1Click
+      end
+      object N18: TMenuItem
+        Caption = '-'
+      end
+      object BlackandWhite1: TMenuItem
+        Caption = 'Black and &White...'
+        ImageIndex = 72
+        ShortCut = 24663
+        OnClick = BlackandWhite1Click
+      end
+      object SetHue1: TMenuItem
+        Caption = '&Colorize...'
+        ImageIndex = 74
+        ShortCut = 24643
+        OnClick = SetHue1Click
+      end
+      object ColorizePartial1: TMenuItem
+        Caption = 'C&olorize Partial...'
+        ImageIndex = 74
+        ShortCut = 24655
+        OnClick = ColorizePartial1Click
+      end
+      object ChangeSaturation1: TMenuItem
+        Caption = '&Intensity...'
+        ImageIndex = 79
+        ShortCut = 24649
+        OnClick = ChangeSaturation1Click
+      end
+      object Invert1: TMenuItem
+        Caption = 'In&vert...'
+        ImageIndex = 101
+        ShortCut = 24662
+        OnClick = Invert1Click
+      end
+      object N20: TMenuItem
+        Caption = '-'
+      end
+      object MakeSolid1: TMenuItem
+        Caption = '&Make Opaque...'
+        ImageIndex = 99
+        ShortCut = 24653
+        OnClick = MakeSolid1Click
+      end
+      object EraseBackground1: TMenuItem
+        Caption = '&Erase a Color...'
+        ImageIndex = 100
+        ShortCut = 24645
+        OnClick = EraseBackground1Click
+      end
+      object SmoothEdges1: TMenuItem
+        Caption = '&Smooth Edges...'
+        ImageIndex = 98
+        ShortCut = 24659
+        OnClick = SmoothEdges1Click
+      end
+      object Transparency1: TMenuItem
+        Caption = 'O&pacity...'
+        ImageIndex = 80
+        ShortCut = 24660
+        OnClick = Transparency1Click
+      end
+      object AlphafromImage1: TMenuItem
+        Caption = 'Set &Alpha from File...'
+        ImageIndex = 112
+        ShortCut = 24641
+        OnClick = AlphafromImage1Click
+      end
+      object Fade1: TMenuItem
+        Caption = '&Fade...'
+        ImageIndex = 78
+        ShortCut = 24646
+        OnClick = Fade1Click
+      end
+      object Blur1: TMenuItem
+        Caption = '&Blur...'
+        ImageIndex = 73
+        ShortCut = 24642
+        OnClick = Blur1Click
+      end
+      object Sharpen1: TMenuItem
+        Caption = 'S&harpen...'
+        ImageIndex = 111
+        ShortCut = 24648
+        OnClick = Sharpen1Click
+      end
+      object N9: TMenuItem
+        Caption = '-'
+      end
+      object Outline1: TMenuItem
+        Caption = 'O&utline...'
+        ImageIndex = 102
+        ShortCut = 24661
+        OnClick = Outline1Click
+      end
+      object Shadow1: TMenuItem
+        Caption = 'Sha&dow...'
+        ImageIndex = 104
+        ShortCut = 24644
+        OnClick = Shadow1Click
+      end
+      object Glow1: TMenuItem
+        Caption = '&Glow...'
+        ImageIndex = 103
+        ShortCut = 24647
+        OnClick = Glow1Click
+      end
+      object Buttonize1: TMenuItem
+        Caption = 'B&uttonize...'
+        ImageIndex = 110
+        ShortCut = 24661
+        OnClick = Buttonize1Click
+      end
+      object Gradient1: TMenuItem
+        Caption = 'G&radient Fill...'
+        ImageIndex = 106
+        ShortCut = 24658
+        OnClick = Gradient1Click
+      end
+    end
+    object Create1: TMenuItem
+      Caption = '&Animation'
+      OnClick = Create1Click
+      object SetLength1: TMenuItem
+        Caption = 'Set &Length...'
+        OnClick = SetLength1Click
+      end
+      object Stretch1: TMenuItem
+        Caption = '&Stretch...'
+        OnClick = Stretch1Click
+      end
+      object N4: TMenuItem
+        Caption = '-'
+      end
+      object Reverse1: TMenuItem
+        Caption = '&Reverse'
+        OnClick = Reverse1Click
+      end
+      object AddReverse1: TMenuItem
+        Caption = '&Add Reverse'
+        OnClick = AddReverse1Click
+      end
+      object N5: TMenuItem
+        Caption = '-'
+      end
+      object TranslationSequence1: TMenuItem
+        Caption = '&Translation Sequence...'
+        OnClick = TranslationSequence1Click
+      end
+      object RotationSequence1: TMenuItem
+        Caption = 'R&otation Sequence'
+        object Clockwise1: TMenuItem
+          Tag = 1
+          Caption = '&Clockwise'
+          OnClick = RotationSequence1Click
+        end
+        object CounterClockwise1: TMenuItem
+          Caption = 'C&ounter-Clockwise'
+          OnClick = RotationSequence1Click
+        end
+      end
+      object N12: TMenuItem
+        Caption = '-'
+      end
+      object Colorize1: TMenuItem
+        Caption = '&Colorize...'
+        OnClick = Colorize1Click
+      end
+      object FadetoColor1: TMenuItem
+        Caption = '&Fade to Color...'
+        OnClick = FadetoColor1Click
+      end
+      object Disappear1: TMenuItem
+        Caption = '&Disappear'
+        OnClick = Disappear1Click
+      end
+      object N6: TMenuItem
+        Caption = '-'
+      end
+      object Shrink1: TMenuItem
+        Caption = 'S&hrink'
+        object Center1: TMenuItem
+          Tag = 5
+          Caption = '&Center'
+          OnClick = Shrink1Click
+        end
+        object Left1: TMenuItem
+          Tag = 4
+          Caption = '&Left'
+          OnClick = Shrink1Click
+        end
+        object Right1: TMenuItem
+          Tag = 6
+          Caption = '&Right'
+          OnClick = Shrink1Click
+        end
+        object Top1: TMenuItem
+          Tag = 8
+          Caption = '&Top'
+          OnClick = Shrink1Click
+        end
+        object Bottom1: TMenuItem
+          Tag = 2
+          Caption = '&Bottom'
+          OnClick = Shrink1Click
+        end
+      end
+      object Grow1: TMenuItem
+        Caption = '&Grow'
+        object Center2: TMenuItem
+          Tag = 5
+          Caption = '&Center'
+          OnClick = Grow1Click
+        end
+        object Left2: TMenuItem
+          Tag = 4
+          Caption = '&Left'
+          OnClick = Grow1Click
+        end
+        object Right2: TMenuItem
+          Tag = 6
+          Caption = '&Right'
+          OnClick = Grow1Click
+        end
+        object Top2: TMenuItem
+          Tag = 8
+          Caption = '&Top'
+          OnClick = Grow1Click
+        end
+        object Bottom2: TMenuItem
+          Tag = 2
+          Caption = '&Bottom'
+          OnClick = Grow1Click
+        end
+      end
+      object Flatten1: TMenuItem
+        Caption = 'Flatte&n...'
+        object Left3: TMenuItem
+          Tag = 4
+          Caption = '&Left'
+          OnClick = Flatten1Click
+        end
+        object Right3: TMenuItem
+          Tag = 6
+          Caption = '&Right'
+          OnClick = Flatten1Click
+        end
+        object Top3: TMenuItem
+          Tag = 8
+          Caption = '&Top'
+          OnClick = Flatten1Click
+        end
+        object Bottom3: TMenuItem
+          Tag = 2
+          Caption = '&Bottom'
+          OnClick = Flatten1Click
+        end
+      end
+      object Raise1: TMenuItem
+        Caption = 'Ra&ise...'
+        object Left4: TMenuItem
+          Tag = 4
+          Caption = '&Left'
+          OnClick = Raise1Click
+        end
+        object Right4: TMenuItem
+          Tag = 6
+          Caption = '&Right'
+          OnClick = Raise1Click
+        end
+        object Top4: TMenuItem
+          Tag = 8
+          Caption = '&Top'
+          OnClick = Raise1Click
+        end
+        object Bottom4: TMenuItem
+          Tag = 2
+          Caption = '&Bottom'
+          OnClick = Raise1Click
+        end
+      end
+      object N15: TMenuItem
+        Caption = '-'
+      end
+      object Overlay1: TMenuItem
+        Caption = '&Overlay...'
+        OnClick = Overlay1Click
+      end
+      object Morph1: TMenuItem
+        Caption = '&Morph...'
+        OnClick = Morph1Click
+      end
+    end
+  end
+  object PreviewColorDialog: TColorDialog
+    Options = [cdFullOpen]
+    Left = 408
+    Top = 40
+  end
+  object PreviewTimer: TThreadedTimer
+    Enabled = False
+    Interval = 50
+    OnTimer = PreviewTimerTimer
+    ThreadPriority = tpNormal
+    Left = 368
+    Top = 40
+  end
+  object ColorDialog1: TColorDialog
+    Options = [cdFullOpen]
+    Left = 320
+    Top = 40
+  end
+  object InterfaceTimer: TTimer
+    Enabled = False
+    Interval = 300
+    OnTimer = InterfaceTimerTimer
+    Left = 152
+    Top = 40
+  end
+  object TheImages: TImageList
+    Left = 448
+    Top = 40
+  end
+  object SaveDialog1: TSaveDialog
+    DefaultExt = 'png'
+    Filter = 'PNG files (*.png)|*.png'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    Title = 'Save Sprite as a PNG file'
+    Left = 248
+    Top = 40
+  end
+end

@@ -6,21 +6,13 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  ComCtrls, Spin, Grids, Buttons, ExtDlgs;
+  ComCtrls, Buttons, ExtDlgs, MOcomponents;
 
 type
   TOptionForm = class(TForm)
-    CancelBtn: TButton;
-    OKBtn: TButton;
+    OKBtn: TBitBtn;
+    CancelBtn: TBitBtn;
     PageControl1: TPageControl;
-    GameIdEdit: TSpinEdit;
-    ScaleValue: TSpinEdit;
-    LoadAlphaValue: TSpinEdit;
-    ConstantList: TStringGrid;
-    Value_VersionMajor: TSpinEdit;
-    Value_VersionMinor: TSpinEdit;
-    Value_VersionRelease: TSpinEdit;
-    Value_VersionBuild: TSpinEdit;
     TabSheet1: TTabSheet;
     group1: TGroupBox;
     FullscreenCheck: TCheckBox;
@@ -31,12 +23,11 @@ type
     GroupBox2: TGroupBox;
     LoadImage: TButton;
     ShowLoadImageCheck: TCheckBox;
-    LoadPictureDialog: TOpenPictureDialog;
     Label4: TLabel;
+    GameIdEdit: TValueEdit;
     Label5: TLabel;
     GameIcon: TImage;
     ChangeIconBtn: TButton;
-    OpenIconDialog: TOpenPictureDialog;
     DefaultGameIcon: TImage;
     GroupBox4: TGroupBox;
     NoBarBtn: TRadioButton;
@@ -70,6 +61,7 @@ type
     FrequencyGroup: TRadioGroup;
     NoButtonsCheck: TCheckBox;
     LoadTransparentCheck: TCheckBox;
+    LoadAlphaValue: TValueEdit;
     Label9: TLabel;
     ScaleProgressCheck: TCheckBox;
     PriorityGroup: TRadioGroup;
@@ -78,38 +70,22 @@ type
     SaveKeyCheck: TCheckBox;
     HelpkeyCheck: TCheckBox;
     ScreenkeyCheck: TCheckBox;
-    ConstantsSheet: TTabSheet;
-    GroupBox7: TGroupBox;
-    AddConstantBtn: TBitBtn;
-    DeleteConstantBtn: TBitBtn;
-    ClearConstantBtn: TBitBtn;
-    SortConstantBtn: TBitBtn;
     SizeableCheck: TCheckBox;
     StayontopCheck: TCheckBox;
     GroupBox8: TGroupBox;
     ScaleFixedBtn: TRadioButton;
+    ScaleValue: TValueEdit;
     ScaleAspectBtn: TRadioButton;
     ScaleFullBtn: TRadioButton;
     ColorDialog1: TColorDialog;
     WindowColorShape: TShape;
     Label6: TLabel;
-    IncludeSheet: TTabSheet;
-    GroupBox9: TGroupBox;
-    Label7: TLabel;
-    IncludeFileList: TListBox;
-    IncludeAddBtn: TButton;
-    IncludeDeleteBtn: TButton;
-    IncludeClearBtn: TButton;
     SyncCheck: TCheckBox;
     DefaultFrontImage: TImage;
     DefaultBackImage: TImage;
     DefaultLoadImage: TImage;
     InterpolateCheck: TCheckBox;
     CloseEscCheck: TCheckBox;
-    InsertConstantBtn: TBitBtn;
-    UpConstantBtn: TBitBtn;
-    DownConstantBtn: TBitBtn;
-    IncludeChangeBtn: TButton;
     Edit_Version: TEdit;
     ScreenshotKeyCheck: TCheckBox;
     VersionGroup: TGroupBox;
@@ -122,10 +98,18 @@ type
     Label12: TLabel;
     Label13: TLabel;
     Label14: TLabel;
+    Value_VersionMajor: TValueEdit;
     Label15: TLabel;
+    Value_VersionMinor: TValueEdit;
     Label16: TLabel;
+    Value_VersionRelease: TValueEdit;
     Label17: TLabel;
-    procedure InterpolateCheckChange(Sender: TObject);
+    Value_VersionBuild: TValueEdit;
+    NoScreenSaverCheck: TCheckBox;
+    OpenIconDialog: TOpenPictureDialog;
+    LoadPictureDialog: TOpenPictureDialog;
+    ArgumentErrorCheckBox: TCheckBox;
+    SoftwareVertex: TCheckBox;
     procedure ResolutionCheckClick(Sender: TObject);
     procedure LoadImageClick(Sender: TObject);
     procedure ChangeIconBtnClick(Sender: TObject);
@@ -136,21 +120,8 @@ type
     procedure OwnBarBtnClick(Sender: TObject);
     procedure FormCanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
       var Resize: Boolean);
-    procedure AddConstantBtnClick(Sender: TObject);
-    procedure DeleteConstantBtnClick(Sender: TObject);
-    procedure ClearConstantBtnClick(Sender: TObject);
-    procedure SortConstantBtnClick(Sender: TObject);
     procedure WindowColorShapeMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
-    procedure IncludeAddBtnClick(Sender: TObject);
-    procedure IncludeDeleteBtnClick(Sender: TObject);
-    procedure IncludeClearBtnClick(Sender: TObject);
-    procedure InsertConstantBtnClick(Sender: TObject);
-    procedure UpConstantBtnClick(Sender: TObject);
-    procedure DownConstantBtnClick(Sender: TObject);
-    procedure IncludeChangeBtnClick(Sender: TObject);
-    procedure PageControl1Changing(Sender: TObject; var AllowChange: Boolean);
-    procedure PageControl1Change(Sender: TObject);
   private
     { Private declarations }
   public
@@ -165,33 +136,45 @@ procedure Option_ShowForm;
 implementation
 
 uses
-  Support_Bitmap24,
-  Maker_Preferences, Maker_Pro,
-  DataNew_Class, DataNew_Main,
+  Support_Icon,
+  Maker_Preferences, Maker_Registration,
   Resource_Main, Option_Main;
 
 {$R *.lfm}
 
 var
-  prevPage: TTabSheet = nil;
-  loadimagefname: string;
-  frontimagefname: string;
-  backimagefname: string;
+  loadimagefname: string = '';
+  frontimagefname: string = '';
+  backimagefname: string = '';
+
+function LoadPictureToBitmap24(const fn: string): TBitmap;
+var
+  pic: TPicture;
+begin
+  Result := nil;
+  pic := TPicture.Create;
+  try
+    try
+      pic.LoadFromFile(fn);
+      Result := TBitmap.Create;
+      Result.PixelFormat := pf24bit;
+      Result.Width := pic.Width;
+      Result.Height := pic.Height;
+      Result.Canvas.Draw(0, 0, pic.Graphic);
+    except
+      FreeAndNil(Result);
+    end;
+  finally
+    pic.Free;
+  end;
+end;
 
 procedure Option_ShowForm;
-var
-  i, n: Integer;
-  pic: TPicture;
 begin
   with OptionForm do
   begin
-    {$IFNDEF DARWIN}
-    OpenIconDialog.Filter := 'Icon Files (*.ico;*.icns)|*.ico;*.icns|All Files|*.*';
-    {$ENDIF}
     ResolutionSheet.TabVisible := pref_advanced;
     ErrorSheet.TabVisible := pref_advanced;
-    ConstantsSheet.TabVisible := pref_advanced;
-    IncludeSheet.TabVisible := pref_advanced;
     PriorityGroup.Visible := pref_advanced;
     VersionGroup.Visible := pref_advanced;
 
@@ -217,7 +200,9 @@ begin
     ColorGroup.ItemIndex := option_colordepth;
     ResolutionGroup.ItemIndex := option_resolution;
     FrequencyGroup.ItemIndex := option_frequency;
-    SyncCheck.Checked := option_sync;
+    SyncCheck.Checked := (option_sync and 1) <> 0;
+    SoftwareVertex.Checked := (Cardinal(option_sync) and Cardinal($80000000)) <> 0;
+    NoScreenSaverCheck.Checked := option_noscreensaver;
 
     ScreenkeyCheck.Checked := option_screenkey;
     HelpkeyCheck.Checked := option_helpkey;
@@ -249,40 +234,19 @@ begin
     backimagefname := '';
     ScaleProgressCheck.Checked := option_scaleprogress;
     GameIdEdit.Value := Game_ID;
-    if option_icon_path <> '' then
-    begin
-      try
-        GameIcon.Picture.LoadFromFile(option_icon_path);
-      except
-      end;
-    end;
+    if option_icon <> nil then
+      GameIcon.Picture.Icon.Assign(option_icon);
 
     DisplayErrorsCheck.Checked := option_displayerrors;
     WriteErrorsCheck.Checked := option_writeerrors;
     AbortErrorsCheck.Checked := option_aborterrors;
     VariableErrorsCheck.Checked := option_variableerrors;
+    ArgumentErrorCheckBox.Checked := option_argumenterrors;
 
     Edit_Author.Text := option_author;
     Edit_Version.Text := option_version;
     Edit_LastChanged.Text := DateTimeToStr(option_lastchanged);
     Memo_Information.Text := option_information;
-
-    ConstantList.RowCount := 1;
-    ConstantList.EditorBorderStyle := bsNone;
-    ConstantList.UseXORFeatures := True;
-    ConstantList.AllowOutboundEvents := False;
-    ConstantList.FastEditing := False;
-    ConstantList.EditorMode := True;
-    for i := 0 to option_const_numb - 1 do
-    begin
-      ConstantList.InsertColRow(False, i + 1);
-      ConstantList.Cells[0, i + 1] := option_const_name[i];
-      ConstantList.Cells[1, i + 1] := option_const_val[i];
-    end;
-
-    IncludeFileList.Items.Clear;
-    for i := 0 to DataFile_Number - 1 do
-      IncludeFileList.Items.Add(DataFile_Name(i));
 
     if ShowModal = mrOk then
     begin
@@ -306,7 +270,14 @@ begin
       option_colordepth := ColorGroup.ItemIndex;
       option_resolution := ResolutionGroup.ItemIndex;
       option_frequency := FrequencyGroup.ItemIndex;
-      option_sync := SyncCheck.Checked;
+
+      option_sync := option_sync and (not 1);
+      if SyncCheck.Checked then
+        option_sync := option_sync or 1;
+      option_sync := Integer(Cardinal(option_sync) and (not Cardinal($80000000)));
+      if SoftwareVertex.Checked then
+        option_sync := Integer(Cardinal(option_sync) or Cardinal($80000000));
+      option_noscreensaver := NoScreenSaverCheck.Checked;
 
       option_screenkey := ScreenkeyCheck.Checked;
       option_helpkey := HelpkeyCheck.Checked;
@@ -328,16 +299,10 @@ begin
       option_hasloadimage := ShowLoadImageCheck.Checked;
       if option_hasloadimage and (loadimagefname <> '') then
       begin
-        pic := TPicture.Create;
-        try
-          pic.LoadFromFile(loadimagefname);
-          if option_loadimage <> nil then
-            option_loadimage.Free;
-          option_loadimage := Bitmap24_Convert(pic.Graphic, False);
-        except
+        FreeAndNil(option_loadimage);
+        option_loadimage := LoadPictureToBitmap24(loadimagefname);
+        if option_loadimage = nil then
           option_hasloadimage := False;
-        end;
-        pic.Free;
       end;
 
       option_loadtransparent := LoadTransparentCheck.Checked;
@@ -353,33 +318,13 @@ begin
       begin
         if backimagefname <> '' then
         begin
-          if option_backimage <> nil then
-            option_backimage.Free;
-          option_backimage := nil;
-          pic := TPicture.Create;
-          try
-            pic.LoadFromFile(backimagefname);
-            if option_backimage <> nil then
-              option_backimage.Free;
-            option_backimage := Bitmap24_Convert(pic.Graphic, False);
-          except
-          end;
-          pic.Free;
+          FreeAndNil(option_backimage);
+          option_backimage := LoadPictureToBitmap24(backimagefname);
         end;
         if frontimagefname <> '' then
         begin
-          if option_frontimage <> nil then
-            option_frontimage.Free;
-          option_frontimage := nil;
-          pic := TPicture.Create;
-          try
-            pic.LoadFromFile(frontimagefname);
-            if option_frontimage <> nil then
-              option_frontimage.Free;
-            option_frontimage := Bitmap24_Convert(pic.Graphic, False);
-          except
-          end;
-          pic.Free;
+          FreeAndNil(option_frontimage);
+          option_frontimage := LoadPictureToBitmap24(frontimagefname);
         end;
       end;
 
@@ -389,33 +334,21 @@ begin
         Game_ID := GameIdEdit.Value;
         CreateGUID(Game_GUID);
       end;
+      if option_icon = nil then
+        option_icon := TIcon.Create;
       option_icon.Assign(GameIcon.Picture.Icon);
 
       option_displayerrors := DisplayErrorsCheck.Checked;
       option_writeerrors := WriteErrorsCheck.Checked;
       option_aborterrors := AbortErrorsCheck.Checked;
       option_variableerrors := VariableErrorsCheck.Checked;
+      option_argumenterrors := ArgumentErrorCheckBox.Checked;
 
       option_author := Edit_Author.Text;
       option_version := Edit_Version.Text;
       option_information := Memo_Information.Text;
 
-      option_const_numb := ConstantList.RowCount;
-      SetLength(option_const_name, option_const_numb);
-      SetLength(option_const_val, option_const_numb);
-      n := 0;
-      for i := 0 to option_const_numb - 1 do
-      begin
-        if ConstantList.Cells[0, i] <> '' then
-        begin
-          Inc(n);
-          option_const_name[n - 1] := ConstantList.Cells[0, i];
-          option_const_val[n - 1] := ConstantList.Cells[1, i];
-        end;
-      end;
-      option_const_numb := n;
-
-      Option_Changed := True;
+      Option_SetChanged;
     end;
   end;
 end;
@@ -431,10 +364,6 @@ end;
 procedure TOptionForm.ResolutionCheckClick(Sender: TObject);
 begin
   ResolutionPanel.Visible := ResolutionCheck.Checked;
-end;
-
-procedure TOptionForm.InterpolateCheckChange(Sender: TObject);
-begin
 end;
 
 procedure TOptionForm.LoadImageClick(Sender: TObject);
@@ -472,11 +401,12 @@ begin
   if OpenIconDialog.Execute then
   begin
     option_icon_path := OpenIconDialog.FileName;
-    GameIcon.Picture.LoadFromFile(OpenIconDialog.FileName);
-    if option_icon <> nil then
-      option_icon.Free;
-    option_icon := TIcon.Create;
-    option_icon.Assign(GameIcon.Picture.Icon);
+    try
+      GameIcon.Picture.LoadFromFile(OpenIconDialog.FileName);
+    except
+      if option_icon <> nil then
+        Icon_LoadFromFile(option_icon, OpenIconDialog.FileName);
+    end;
   end;
 end;
 
@@ -498,110 +428,10 @@ begin
   FrontImage.Visible := True;
 end;
 
-procedure TOptionForm.InsertConstantBtnClick(Sender: TObject);
-begin
-  ConstantList.InsertColRow(False, ConstantList.Row);
-end;
-
-procedure TOptionForm.AddConstantBtnClick(Sender: TObject);
-begin
-  ConstantList.RowCount := ConstantList.RowCount + 1;
-  ActiveControl := ConstantList;
-end;
-
-procedure TOptionForm.DeleteConstantBtnClick(Sender: TObject);
-begin
-  ConstantList.DeleteColRow(False, ConstantList.Row);
-end;
-
-procedure TOptionForm.ClearConstantBtnClick(Sender: TObject);
-begin
-  ConstantList.RowCount := 1;
-end;
-
-procedure TOptionForm.UpConstantBtnClick(Sender: TObject);
-begin
-  if ConstantList.Row > 1 then
-    ConstantList.ExchangeColRow(False, ConstantList.Row, ConstantList.Row - 1);
-end;
-
-procedure TOptionForm.DownConstantBtnClick(Sender: TObject);
-begin
-  if ConstantList.Row < ConstantList.RowCount - 1 then
-    ConstantList.ExchangeColRow(False, ConstantList.Row, ConstantList.Row + 1);
-end;
-
-procedure TOptionForm.SortConstantBtnClick(Sender: TObject);
-begin
-  ConstantList.SortColRow(True, 0);
-end;
-
-procedure TOptionForm.IncludeAddBtnClick(Sender: TObject);
-var
-  ind: Integer;
-begin
-  ind := DataFile_Add;
-  DataFile_EditProperties(ind);
-  if (DataFile_Name(ind) = '') and (DataFile_Data(ind).size = 0) then
-    DataFile_Delete(ind)
-  else
-  begin
-    if DataFile_Name(ind) = '' then
-      DataFile_Data(ind).fname := 'no_name';
-    IncludeFileList.Items.Add(DataFile_Name(ind));
-    IncludeFileList.ItemIndex := ind;
-  end;
-end;
-
-procedure TOptionForm.IncludeChangeBtnClick(Sender: TObject);
-begin
-  if IncludeFileList.ItemIndex >= 0 then
-  begin
-    DataFile_EditProperties(IncludeFileList.ItemIndex);
-    if DataFile_Name(IncludeFileList.ItemIndex) = '' then
-      DataFile_Data(IncludeFileList.ItemIndex).fname := 'no_name';
-    IncludeFileList.Items[IncludeFileList.ItemIndex] := DataFile_Name(IncludeFileList.ItemIndex);
-  end;
-end;
-
-procedure TOptionForm.IncludeDeleteBtnClick(Sender: TObject);
-begin
-  if IncludeFileList.ItemIndex >= 0 then
-  begin
-    DataFile_Delete(IncludeFileList.ItemIndex);
-    IncludeFileList.Items.Delete(IncludeFileList.ItemIndex);
-  end;
-end;
-
-procedure TOptionForm.IncludeClearBtnClick(Sender: TObject);
-begin
-  DataFile_Init;
-  IncludeFileList.Items.Clear;
-end;
-
 procedure TOptionForm.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);
 begin
   Resize := False;
-end;
-
-procedure TOptionForm.PageControl1Changing(Sender: TObject;
-  var AllowChange: Boolean);
-begin
-  AllowChange := True;
-  prevPage := (Sender as TPageControl).ActivePage;
-end;
-
-procedure TOptionForm.PageControl1Change(Sender: TObject);
-begin
-  if not Pro_Check then
-  begin
-    if (Sender as TPageControl).ActivePage = IncludeSheet then
-    begin
-      ShowMessage('Files can only be included in the Pro Edition.');
-      (Sender as TPageControl).ActivePage := prevPage;
-    end;
-  end;
 end;
 
 end.

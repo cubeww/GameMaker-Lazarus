@@ -5,7 +5,7 @@ unit Library_Library;
 interface
 
 uses
-  Classes, SysUtils, Graphics, Controls, Dialogs, ImgList,
+  Classes, SysUtils, Types, Graphics, Controls, Dialogs, ImgList,
   Support_Stream, Library_Actions;
 
 type
@@ -36,7 +36,7 @@ type
 implementation
 
 uses
-  Maker_Pro, Maker_Images;
+  Maker_Registration, Maker_Images;
 
 function CActionLibrary.GetAction(n: Integer): CActionDefinition;
 begin
@@ -47,20 +47,47 @@ end;
 
 procedure CActionLibrary.CreateImageList;
 var
-  i: Integer;
-  bmp: TBitmap;
+  i, cw, ch: Integer;
+  bmp, tmp: TBitmap;
+  maskColor: TColor;
 begin
   imagelist.Clear;
   for i := 0 to actnumb - 1 do
   begin
     bmp := acts[i].image;
-    if acts[i].registered and (not Pro_Check) then
-      bmp.Canvas.Draw(0, 0, ImagesForm.RegOnlyImg.Picture.Bitmap);
-    bmp.Transparent := True;
-    if (acts[i].kind <> ACT_PLACEHOLDER) and
-       (acts[i].kind <> ACT_LABEL) and
-       (acts[i].kind <> ACT_SEPARATOR) then
-      acts[i].imageindex := imagelist.AddMasked(bmp, bmp.Canvas.Pixels[0, bmp.Height - 1]);
+    if (bmp <> nil) and (bmp.Width > 0) and (bmp.Height > 0) then
+    begin
+      if acts[i].registered and (not Pro_Check) and (ImagesForm <> nil) then
+        bmp.Canvas.Draw(0, 0, ImagesForm.RegOnlyImg.Picture.Bitmap);
+      if (acts[i].kind <> ACT_PLACEHOLDER) and
+         (acts[i].kind <> ACT_LABEL) and
+         (acts[i].kind <> ACT_SEPARATOR) then
+      begin
+        maskColor := bmp.Canvas.Pixels[0, bmp.Height - 1];
+        { GM .lib files store 32x32 bitmaps whose 24x24 icon sits at (0,0)-(23,23)
+          with magenta padding on the right/bottom. Delphi's TImageList.AddMasked
+          crops to ImageList.Width x Height (24x24), whereas Lazarus LCL stretches
+          the full 32x32 image down to 24x24 (shrinking the icon to 18x18). Also
+          converting to pf24bit drops the unused zero-alpha byte of 32bpp BMPs. }
+        tmp := TBitmap.Create;
+        try
+          tmp.PixelFormat := pf24bit;
+          tmp.SetSize(imagelist.Width, imagelist.Height);
+          tmp.Canvas.Brush.Color := maskColor;
+          tmp.Canvas.FillRect(Rect(0, 0, imagelist.Width, imagelist.Height));
+          cw := bmp.Width;
+          if cw > imagelist.Width then
+            cw := imagelist.Width;
+          ch := bmp.Height;
+          if ch > imagelist.Height then
+            ch := imagelist.Height;
+          tmp.Canvas.CopyRect(Rect(0, 0, cw, ch), bmp.Canvas, Rect(0, 0, cw, ch));
+          acts[i].imageindex := imagelist.AddMasked(tmp, maskColor);
+        finally
+          tmp.Free;
+        end;
+      end;
+    end;
     acts[i].imagelist := imagelist;
     acts[i].FreeImage;
   end;
@@ -68,6 +95,7 @@ end;
 
 constructor CActionLibrary.Create;
 begin
+  inherited Create;
   SetLength(acts, 0);
   actnumb := 0;
   imagelist := TImageList.Create(nil);
@@ -134,23 +162,24 @@ begin
   Result := False;
   if FileExists(fn) then
   begin
+    str := CStream.Create;
     try
-      str := CStream.Create;
       try
         str.LoadFromFile(fn);
         Result := LoadFromStream(str);
-      finally
-        str.Free;
+      except
+        Result := False;
       end;
-    except
-      on E: Exception do
-        ShowMessage('Exception : ' + E.Message);
+    finally
+      str.Free;
     end;
   end;
 end;
 
 destructor CActionLibrary.Destroy;
 begin
+  Clear;
+  FreeAndNil(imagelist);
   inherited Destroy;
 end;
 

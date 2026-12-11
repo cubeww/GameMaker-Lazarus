@@ -5,7 +5,8 @@ unit Room_Class;
 interface
 
 uses
-  Classes, SysUtils, Graphics, Types, Support_Stream;
+  Classes, SysUtils, Types, Math, Graphics,
+  Support_Stream, Action_Class;
 
 type
   RBackground = record
@@ -75,6 +76,7 @@ type
     tab: Integer;
     xscroll: Integer;
     yscroll: Integer;
+    maximized: Boolean;
   end;
 
   CRoom = class(TObject)
@@ -83,8 +85,8 @@ type
     speed: Integer;
     width: Integer;
     height: Integer;
-    snapx: Integer;
     snapy: Integer;
+    snapx: Integer;
     isometric: Boolean;
     persistent: Boolean;
     color: TColor;
@@ -93,6 +95,7 @@ type
     fbackgrounds: array[0..7] of RBackground;
   public
     enableviews: Boolean;
+    clearviewbackground: Boolean;
   private
     fviews: array[0..7] of RView;
   public
@@ -113,6 +116,7 @@ type
     procedure CleanUp;
   public
     editor: REditInfo;
+    extents: TRect;
     property backgrounds[n: Integer]: RBackground read GetBackground write SetBackground;
     property views[n: Integer]: RView read GetView write SetView;
     property instnumb: Integer read finstnumb;
@@ -123,6 +127,7 @@ type
     destructor Destroy; override;
     procedure Clear;
     procedure Assign(rm: CRoom);
+    procedure CalcExtents;
     function LoadFromStream(str: CStream): Boolean;
     function SaveToStream(str: CStream; exe: Boolean): Boolean;
     function BottomInstanceAt(ax, ay: Integer): Integer;
@@ -139,17 +144,21 @@ type
     function AddTile(tile: RTile): Integer;
     procedure DeleteTile(n: Integer);
     function TopTileAt(ax, ay, layer: Integer): Integer;
+    procedure DeleteTilesAt(ax, ay, layer: Integer);
     procedure DeleteAllTiles(layer: Integer);
     procedure ShiftTiles(dx, dy, layer: Integer);
     procedure LockTiles(val: Boolean; layer: Integer);
     procedure SortTiles(kind, layer: Integer);
     function FindTile(aid: Integer): Integer;
-    procedure Adjust(dbgr, dobj, drm: Integer);
+    procedure Adjust(dbgr, dobj, drm: Integer); overload;
+    procedure Adjust(mapBgr, mapObj: TActionMapFunc); overload;
     function CheckOutside: Boolean;
     procedure RemoveOutside;
     function CheckTileOutside: Boolean;
     procedure RemoveTileOutside;
-    procedure Draw(can: TCanvas; xoff, yoff: Integer);
+    procedure DrawBackgrounds(bmp: TBitmap; fore: Boolean; scale: Single; xoff, yoff: Integer);
+    procedure Draw(bmp: TBitmap; xoff, yoff: Integer; scale: Single = 1.0); overload;
+    procedure Draw(can: TCanvas; xoff, yoff: Integer); overload;
   end;
 
 var
@@ -160,10 +169,12 @@ implementation
 
 uses
   Sprite_Class, Sprite_Main, Background_Class, Background_Main,
-  Object_Class, Object_Main;
+  Object_Class, Object_Main, Maker_Preferences;
 
 function CRoom.GetBackground(n: Integer): RBackground;
 begin
+  FillChar(Result, SizeOf(Result), 0);
+  Result.back_index := -1;
   if (n >= 0) and (n < 8) then
     Result := fbackgrounds[n];
 end;
@@ -176,6 +187,8 @@ end;
 
 function CRoom.GetView(n: Integer): RView;
 begin
+  FillChar(Result, SizeOf(Result), 0);
+  Result.obj_index := -1;
   if (n >= 0) and (n < 8) then
     Result := fviews[n];
 end;
@@ -188,6 +201,12 @@ end;
 
 function CRoom.GetInstance(n: Integer): RInstance;
 begin
+  Result.x := 0;
+  Result.y := 0;
+  Result.obj_index := -1;
+  Result.id := 0;
+  Result.code := '';
+  Result.locked := False;
   if (n >= 0) and (n < finstnumb) then
     Result := finstances[n];
 end;
@@ -200,6 +219,8 @@ end;
 
 function CRoom.GetTile(n: Integer): RTile;
 begin
+  FillChar(Result, SizeOf(Result), 0);
+  Result.back_index := -1;
   if (n >= 0) and (n < ftilenumb) then
     Result := ftiles[n];
 end;
@@ -239,11 +260,18 @@ end;
 
 constructor CRoom.Create;
 begin
+  inherited Create;
   finstances := nil;
   finstnumb := 0;
   ftiles := nil;
   ftilenumb := 0;
   Clear;
+end;
+
+destructor CRoom.Destroy;
+begin
+  Clear;
+  inherited Destroy;
 end;
 
 procedure CRoom.Clear;
@@ -253,13 +281,14 @@ begin
   caption := '';
   width := 640;
   height := 480;
-  snapx := 16;
-  snapy := 16;
+  snapy := 32;
+  snapx := 32;
   isometric := False;
   speed := 30;
   persistent := False;
   color := $C0C0C0;
   showcolor := True;
+  extents := Rect(0, 0, width, height);
   code := '';
   for i := 0 to 7 do
   begin
@@ -275,6 +304,7 @@ begin
     fbackgrounds[i].stretch := False;
   end;
   enableviews := False;
+  clearviewbackground := True;
   for i := 0 to 7 do
   begin
     fviews[i].visible := False;
@@ -292,8 +322,11 @@ begin
     fviews[i].vspeed := -1;
     fviews[i].obj_index := -1;
   end;
+  finstances := nil;
+  ftiles := nil;
   finstnumb := 0;
   ftilenumb := 0;
+  FillChar(editor, SizeOf(editor), 0);
   editor.remember := False;
 end;
 
@@ -307,8 +340,8 @@ begin
   caption := rm.caption;
   width := rm.width;
   height := rm.height;
-  snapx := rm.snapx;
   snapy := rm.snapy;
+  snapx := rm.snapx;
   isometric := rm.isometric;
   speed := rm.speed;
   persistent := rm.persistent;
@@ -318,6 +351,7 @@ begin
   for i := 0 to 7 do
     fbackgrounds[i] := rm.fbackgrounds[i];
   enableviews := rm.enableviews;
+  clearviewbackground := rm.clearviewbackground;
   for i := 0 to 7 do
     fviews[i] := rm.fviews[i];
   finstnumb := rm.finstnumb;
@@ -329,11 +363,52 @@ begin
   for i := 0 to ftilenumb - 1 do
     ftiles[i] := rm.ftiles[i];
   editor := rm.editor;
+  CalcExtents;
+end;
+
+procedure CRoom.CalcExtents;
+var
+  i: Integer;
+  obj: CObject;
+  spr: CSprite;
+  r: TRect;
+begin
+  extents := Rect(0, 0, width, height);
+  for i := 0 to finstnumb - 1 do
+  begin
+    obj := Object_Data(finstances[i].obj_index);
+    if obj <> nil then
+    begin
+      spr := Sprite_Data(obj.sprite_index);
+      if spr <> nil then
+        r := Rect(
+          finstances[i].x - spr.xorigin,
+          finstances[i].y - spr.yorigin,
+          finstances[i].x - spr.xorigin + spr.width,
+          finstances[i].y - spr.yorigin + spr.height)
+      else
+        r := Rect(
+          finstances[i].x,
+          finstances[i].y,
+          finstances[i].x + 32,
+          finstances[i].y + 32);
+      UnionRect(extents, extents, r);
+    end;
+  end;
+  for i := 0 to ftilenumb - 1 do
+  begin
+    r := Rect(
+      ftiles[i].x,
+      ftiles[i].y,
+      ftiles[i].x + ftiles[i].w,
+      ftiles[i].y + ftiles[i].h);
+    UnionRect(extents, extents, r);
+  end;
 end;
 
 function CRoom.LoadFromStream(str: CStream): Boolean;
 var
-  ver, i, n: Integer;
+  ver, flags, i, n: Integer;
 begin
   Result := False;
   Clear;
@@ -343,54 +418,96 @@ begin
   caption := str.ReadString;
   width := str.ReadInteger;
   height := str.ReadInteger;
-  snapx := str.ReadInteger;
   snapy := str.ReadInteger;
+  snapx := str.ReadInteger;
   if ver >= 520 then
     isometric := str.ReadBoolean;
   speed := str.ReadInteger;
   persistent := str.ReadBoolean;
-  color := str.ReadInteger;
-  showcolor := str.ReadBoolean;
-  code := str.ReadString;
+  color := TColor(str.ReadInteger);
+  flags := str.ReadInteger;
+  showcolor := (flags and 1) <> 0;
+  clearviewbackground := (flags and 2) = 0;
+  code := Trim(str.ReadString);
   n := str.ReadInteger;
   for i := 0 to n - 1 do
   begin
-    fbackgrounds[i].visible := str.ReadBoolean;
-    fbackgrounds[i].foreground := str.ReadBoolean;
-    fbackgrounds[i].back_index := str.ReadInteger;
-    fbackgrounds[i].x := str.ReadInteger;
-    fbackgrounds[i].y := str.ReadInteger;
-    fbackgrounds[i].htiled := str.ReadBoolean;
-    fbackgrounds[i].vtiled := str.ReadBoolean;
-    fbackgrounds[i].hspeed := str.ReadInteger;
-    fbackgrounds[i].vspeed := str.ReadInteger;
-    if ver >= 520 then
-      fbackgrounds[i].stretch := str.ReadBoolean;
+    if i < 8 then
+    begin
+      fbackgrounds[i].visible := str.ReadBoolean;
+      fbackgrounds[i].foreground := str.ReadBoolean;
+      fbackgrounds[i].back_index := str.ReadInteger;
+      fbackgrounds[i].x := str.ReadInteger;
+      fbackgrounds[i].y := str.ReadInteger;
+      fbackgrounds[i].htiled := str.ReadBoolean;
+      fbackgrounds[i].vtiled := str.ReadBoolean;
+      fbackgrounds[i].hspeed := str.ReadInteger;
+      fbackgrounds[i].vspeed := str.ReadInteger;
+      if ver >= 520 then
+        fbackgrounds[i].stretch := str.ReadBoolean;
+    end
+    else
+    begin
+      str.ReadBoolean;
+      str.ReadBoolean;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadBoolean;
+      str.ReadBoolean;
+      str.ReadInteger;
+      str.ReadInteger;
+      if ver >= 520 then
+        str.ReadBoolean;
+    end;
   end;
   enableviews := str.ReadBoolean;
   n := str.ReadInteger;
   for i := 0 to n - 1 do
   begin
-    fviews[i].visible := str.ReadBoolean;
-    fviews[i].view_x := str.ReadInteger;
-    fviews[i].view_y := str.ReadInteger;
-    fviews[i].view_w := str.ReadInteger;
-    fviews[i].view_h := str.ReadInteger;
-    fviews[i].port_x := str.ReadInteger;
-    fviews[i].port_y := str.ReadInteger;
-    if ver < 540 then
-      fviews[i].port_w := fviews[i].view_w
+    if i < 8 then
+    begin
+      fviews[i].visible := str.ReadBoolean;
+      fviews[i].view_x := str.ReadInteger;
+      fviews[i].view_y := str.ReadInteger;
+      fviews[i].view_w := str.ReadInteger;
+      fviews[i].view_h := str.ReadInteger;
+      fviews[i].port_x := str.ReadInteger;
+      fviews[i].port_y := str.ReadInteger;
+      if ver < 540 then
+        fviews[i].port_w := fviews[i].view_w
+      else
+        fviews[i].port_w := str.ReadInteger;
+      if ver < 540 then
+        fviews[i].port_h := fviews[i].view_h
+      else
+        fviews[i].port_h := str.ReadInteger;
+      fviews[i].hborder := str.ReadInteger;
+      fviews[i].vborder := str.ReadInteger;
+      fviews[i].hspeed := str.ReadInteger;
+      fviews[i].vspeed := str.ReadInteger;
+      fviews[i].obj_index := str.ReadInteger;
+    end
     else
-      fviews[i].port_w := str.ReadInteger;
-    if ver < 540 then
-      fviews[i].port_h := fviews[i].view_h
-    else
-      fviews[i].port_h := str.ReadInteger;
-    fviews[i].hborder := str.ReadInteger;
-    fviews[i].vborder := str.ReadInteger;
-    fviews[i].hspeed := str.ReadInteger;
-    fviews[i].vspeed := str.ReadInteger;
-    fviews[i].obj_index := str.ReadInteger;
+    begin
+      str.ReadBoolean;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadInteger;
+      if ver >= 540 then
+      begin
+        str.ReadInteger;
+        str.ReadInteger;
+      end;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadInteger;
+      str.ReadInteger;
+    end;
   end;
   finstnumb := str.ReadInteger;
   SetLength(finstances, finstnumb);
@@ -450,12 +567,14 @@ begin
   editor.tab := str.ReadInteger;
   editor.xscroll := str.ReadInteger;
   editor.yscroll := str.ReadInteger;
+  editor.maximized := False;
+  CalcExtents;
   Result := True;
 end;
 
 function CRoom.SaveToStream(str: CStream; exe: Boolean): Boolean;
 var
-  i: Integer;
+  i, flags: Integer;
 begin
   CleanUp;
   str.WriteInteger(541);
@@ -464,14 +583,19 @@ begin
   str.WriteInteger(height);
   if not exe then
   begin
-    str.WriteInteger(snapx);
     str.WriteInteger(snapy);
+    str.WriteInteger(snapx);
     str.WriteBoolean(isometric);
   end;
   str.WriteInteger(speed);
   str.WriteBoolean(persistent);
-  str.WriteInteger(color);
-  str.WriteBoolean(showcolor);
+  str.WriteInteger(Integer(color));
+  flags := 0;
+  if showcolor then
+    flags := 1;
+  if not clearviewbackground then
+    flags := flags + 2;
+  str.WriteInteger(flags);
   str.WriteString(code);
   str.WriteInteger(8);
   for i := 0 to 7 do
@@ -643,6 +767,7 @@ begin
   finstances[finstnumb - 1].code := '';
   finstances[finstnumb - 1].locked := False;
   Result := finstnumb - 1;
+  CalcExtents;
 end;
 
 procedure CRoom.Delete(n: Integer);
@@ -654,12 +779,14 @@ begin
     for i := n to finstnumb - 2 do
       finstances[i] := finstances[i + 1];
     Dec(finstnumb);
+    CalcExtents;
   end;
 end;
 
 procedure CRoom.DeleteAll;
 begin
   finstnumb := 0;
+  CalcExtents;
 end;
 
 procedure CRoom.BringToFront(n: Integer);
@@ -699,6 +826,7 @@ begin
     finstances[i].x := finstances[i].x + dx;
     finstances[i].y := finstances[i].y + dy;
   end;
+  CalcExtents;
 end;
 
 procedure CRoom.Lock(val: Boolean);
@@ -721,9 +849,9 @@ begin
     for j := i downto 1 do
     begin
       if kind = 1 then
-        doswap := finstances[j - 1].x > finstances[j].x
+        doswap := finstances[j].x < finstances[j - 1].x
       else if kind = 2 then
-        doswap := finstances[j - 1].y > finstances[j].y
+        doswap := finstances[j].y < finstances[j - 1].y
       else
       begin
         obj1 := Object_Data(finstances[j].obj_index);
@@ -761,6 +889,7 @@ begin
   Inc(Room_MaxTileId);
   ftiles[ftilenumb - 1].id := Room_MaxTileId;
   Result := ftilenumb - 1;
+  CalcExtents;
 end;
 
 procedure CRoom.DeleteTile(n: Integer);
@@ -772,6 +901,7 @@ begin
     for i := n to ftilenumb - 2 do
       ftiles[i] := ftiles[i + 1];
     Dec(ftilenumb);
+    CalcExtents;
   end;
 end;
 
@@ -792,6 +922,25 @@ begin
   end;
 end;
 
+procedure CRoom.DeleteTilesAt(ax, ay, layer: Integer);
+var
+  i, j: Integer;
+begin
+  j := 0;
+  for i := 0 to ftilenumb - 1 do
+  begin
+    if (ftiles[i].x > ax) or (ftiles[i].x + ftiles[i].w <= ax) or
+       (ftiles[i].y > ay) or (ftiles[i].y + ftiles[i].h <= ay) or
+       (ftiles[i].depth <> layer) then
+    begin
+      ftiles[j] := ftiles[i];
+      Inc(j);
+    end;
+  end;
+  ftilenumb := j;
+  CalcExtents;
+end;
+
 procedure CRoom.DeleteAllTiles(layer: Integer);
 var
   i, j: Integer;
@@ -806,6 +955,7 @@ begin
     end;
   end;
   ftilenumb := j;
+  CalcExtents;
 end;
 
 procedure CRoom.ShiftTiles(dx, dy, layer: Integer);
@@ -820,6 +970,7 @@ begin
       ftiles[i].y := ftiles[i].y + dy;
     end;
   end;
+  CalcExtents;
 end;
 
 procedure CRoom.LockTiles(val: Boolean; layer: Integer);
@@ -845,9 +996,9 @@ begin
       begin
         doswap := False;
         case kind of
-          0: doswap := ftiles[j - 1].depth < ftiles[j].depth;
-          1: doswap := ftiles[j - 1].x > ftiles[j].x;
-          2: doswap := ftiles[j - 1].y > ftiles[j].y;
+          0: doswap := ftiles[j].depth > ftiles[j - 1].depth;
+          1: doswap := ftiles[j].x < ftiles[j - 1].x;
+          2: doswap := ftiles[j].y < ftiles[j - 1].y;
         end;
         if not doswap then
           Break;
@@ -894,6 +1045,32 @@ begin
   for i := 0 to 7 do
     if fviews[i].obj_index >= 0 then
       fviews[i].obj_index := fviews[i].obj_index + dobj;
+end;
+
+procedure CRoom.Adjust(mapBgr, mapObj: TActionMapFunc);
+var
+  i: Integer;
+begin
+  for i := 0 to 7 do
+    if (fbackgrounds[i].back_index >= 0) and Assigned(mapBgr) then
+      fbackgrounds[i].back_index := mapBgr(fbackgrounds[i].back_index);
+  for i := 0 to finstnumb - 1 do
+  begin
+    if Assigned(mapObj) then
+      finstances[i].obj_index := mapObj(finstances[i].obj_index);
+    Inc(Room_MaxId);
+    finstances[i].id := Room_MaxId;
+  end;
+  for i := 0 to ftilenumb - 1 do
+  begin
+    if Assigned(mapBgr) then
+      ftiles[i].back_index := mapBgr(ftiles[i].back_index);
+    Inc(Room_MaxTileId);
+    ftiles[i].id := Room_MaxTileId;
+  end;
+  for i := 0 to 7 do
+    if (fviews[i].obj_index >= 0) and Assigned(mapObj) then
+      fviews[i].obj_index := mapObj(fviews[i].obj_index);
 end;
 
 function CRoom.CheckOutside: Boolean;
@@ -968,6 +1145,7 @@ begin
     end;
   end;
   finstnumb := j;
+  CalcExtents;
 end;
 
 function CRoom.CheckTileOutside: Boolean;
@@ -1002,20 +1180,120 @@ begin
     end;
   end;
   ftilenumb := j;
+  CalcExtents;
+end;
+
+procedure CRoom.DrawBackgrounds(bmp: TBitmap; fore: Boolean; scale: Single;
+  xoff, yoff: Integer);
+var
+  i: Integer;
+  bg: RBackground;
+  b: CBackground;
+  xscale, yscale: Double;
+begin
+  if bmp = nil then
+    Exit;
+  if (not fore) and (showcolor or pref_fillroomwithbackground) then
+  begin
+    bmp.Canvas.Brush.Color := color;
+    bmp.Canvas.Brush.Style := bsSolid;
+    bmp.Canvas.FillRect(Rect(-xoff, -yoff,
+      Floor(width * scale) - xoff, Floor(height * scale) - yoff));
+  end;
+  for i := 0 to 7 do
+  begin
+    bg := fbackgrounds[i];
+    if (bg.foreground = fore) and bg.visible and Background_Exists(bg.back_index) then
+    begin
+      b := Background_Data(bg.back_index);
+      if (b <> nil) and (b.width > 0) and (b.height > 0) then
+      begin
+        if bg.stretch then
+        begin
+          xscale := (width / b.width) * scale;
+          yscale := (height / b.height) * scale;
+        end
+        else
+        begin
+          xscale := scale;
+          yscale := scale;
+        end;
+        b.DrawTiled(bmp, Floor(bg.x * scale) - xoff, Floor(bg.y * scale) - yoff,
+          bmp.Width, bmp.Height, 0, 0, bg.htiled, bg.vtiled, xscale, yscale, scale);
+      end;
+    end;
+  end;
+end;
+
+procedure CRoom.Draw(bmp: TBitmap; xoff, yoff: Integer; scale: Single);
+var
+  i, j: Integer;
+  inst: RInstance;
+  tile: RTile;
+  obj: CObject;
+  spr: CSprite;
+  bg: CBackground;
+begin
+  if bmp = nil then
+    Exit;
+  DrawBackgrounds(bmp, False, scale, xoff, yoff);
+  SortInstances(0);
+  SortTiles(0, 0);
+  i := 0;
+  if i < finstnumb then
+    obj := Object_Data(instances[i].obj_index)
+  else
+    obj := nil;
+  j := 0;
+  while (i < finstnumb) or (j < ftilenumb) do
+  begin
+    if (i < finstnumb) and (obj = nil) then
+    begin
+      Inc(i);
+      if i < finstnumb then
+        obj := Object_Data(instances[i].obj_index)
+      else
+        obj := nil;
+    end
+    else if (j = ftilenumb) or ((i < finstnumb) and (obj.depth > tiles[j].depth)) then
+    begin
+      inst := instances[i];
+      spr := Sprite_Data(obj.sprite_index);
+      if spr <> nil then
+        spr.Draw(bmp, Floor(inst.x * scale) - xoff, Floor(inst.y * scale) - yoff, 0, 0, scale);
+      Inc(i);
+      if i < finstnumb then
+        obj := Object_Data(instances[i].obj_index)
+      else
+        obj := nil;
+    end
+    else
+    begin
+      tile := tiles[j];
+      bg := Background_Data(tile.back_index);
+      if bg <> nil then
+        bg.DrawPart(bmp, 0, 0,
+          Rect(tile.xoff, tile.yoff, tile.xoff + tile.w, tile.yoff + tile.h),
+          scale, tile.x * scale - xoff, tile.y * scale - yoff);
+      Inc(j);
+    end;
+  end;
+  DrawBackgrounds(bmp, True, scale, xoff, yoff);
 end;
 
 procedure CRoom.Draw(can: TCanvas; xoff, yoff: Integer);
 
-  procedure DrawBackgrounds(fore: Boolean);
+  procedure DrawBackgroundsCanvas(fore: Boolean);
   var
     i: Integer;
     bg: RBackground;
     b: CBackground;
-    xscale, yscale: Real;
+    xscale, yscale: Double;
   begin
-    if (not fore) and showcolor then
+    if (not fore) and (showcolor or pref_fillroomwithbackground) then
     begin
       can.Brush.Color := color;
+      can.Brush.Style := bsSolid;
       can.FillRect(can.ClipRect);
     end;
     for i := 0 to 7 do
@@ -1024,7 +1302,7 @@ procedure CRoom.Draw(can: TCanvas; xoff, yoff: Integer);
       if (bg.foreground = fore) and bg.visible and Background_Exists(bg.back_index) then
       begin
         b := Background_Data(bg.back_index);
-        if (b.width > 0) and (b.height > 0) then
+        if (b <> nil) and (b.width > 0) and (b.height > 0) then
         begin
           if bg.stretch then
           begin
@@ -1050,7 +1328,9 @@ var
   spr: CSprite;
   bg: CBackground;
 begin
-  DrawBackgrounds(False);
+  if can = nil then
+    Exit;
+  DrawBackgroundsCanvas(False);
   SortInstances(0);
   SortTiles(0, 0);
   i := 0;
@@ -1091,13 +1371,7 @@ begin
       Inc(j);
     end;
   end;
-  DrawBackgrounds(True);
-end;
-
-destructor CRoom.Destroy;
-begin
-  Clear;
-  inherited Destroy;
+  DrawBackgroundsCanvas(True);
 end;
 
 end.

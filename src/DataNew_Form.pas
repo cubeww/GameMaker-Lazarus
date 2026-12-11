@@ -5,18 +5,18 @@ unit DataNew_Form;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Buttons,
   DataNew_Class;
 
 type
   TDataFileForm = class(TForm)
-    OKBtn: TButton;
+    OKBtn: TBitBtn;
     RemoveEndCheck: TCheckBox;
     FileNameEdit: TEdit;
     Label1: TLabel;
     OverWriteCheck: TCheckBox;
     FreeMemoryCheck: TCheckBox;
-    LoadFileBtn: TButton;
+    LoadFileBtn: TBitBtn;
     OpenDialog1: TOpenDialog;
     SizeLabel: TLabel;
     OrigNameLabel: TLabel;
@@ -27,7 +27,7 @@ type
     ExpBut2: TRadioButton;
     ExpBut3: TRadioButton;
     ExportFolderEdit: TEdit;
-    CancelBtn: TButton;
+    CancelBtn: TBitBtn;
     procedure RemoveEndCheckClick(Sender: TObject);
     procedure FreeMemoryCheckClick(Sender: TObject);
     procedure OverWriteCheckClick(Sender: TObject);
@@ -65,11 +65,11 @@ begin
   DataFileForm.ExpBut2.Checked := df.export_kind = 2;
   DataFileForm.ExpBut3.Checked := df.export_kind = 3;
   DataFileForm.ExportFolderEdit.Text := df.export_folder;
-  DataFileForm.ExportFolderEdit.Enabled := df.export_kind = 3;
+  DataFileForm.ExportFolderEdit.Visible := df.export_kind = 3;
   DataFileForm.RemoveEndCheck.Checked := df.remove_end;
   DataFileForm.FreeMemoryCheck.Checked := df.free_memory;
   DataFileForm.OverWriteCheck.Checked := df.overwrite;
-  if DataFileForm.ShowModal = mrOK then
+  if DataFileForm.ShowModal = mrOk then
   begin
     Result := True;
   end
@@ -96,7 +96,7 @@ begin
     end
     else
     begin
-      ShowMessage('File ' + OpenDialog1.FileName + ' does not exist.');
+      ShowMessage('File does not exist.');
     end;
   end;
 end;
@@ -152,7 +152,7 @@ begin
   if thefile.export_kind <> TComponent(Sender).Tag then
   begin
     thefile.export_kind := TComponent(Sender).Tag;
-    ExportFolderEdit.Enabled := thefile.export_kind = 3;
+    ExportFolderEdit.Visible := thefile.export_kind = 3;
   end;
 end;
 

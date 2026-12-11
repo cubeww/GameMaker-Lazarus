@@ -1,6 +1,6 @@
-{$mode delphi}{$H+}
-
 unit Support_ButtonDialog;
+
+{$mode delphi}{$H+}
 
 interface
 
@@ -21,23 +21,24 @@ type
 var
   ButtonDialogForm: TButtonDialogForm;
 
-function ShowButtonDialog(capt, mess: string; numb: integer;
-  but1: string; but2: string = ''; but3: string = ''): integer;
+function ShowButtonDialog(capt, mess: string; numb: Integer;
+  but1: string; but2: string = ''; but3: string = ''): Integer;
 
 implementation
 
 {$R *.lfm}
 
 var
-  res: integer;
+  res: Integer;
 
 procedure TButtonDialogForm.But3Click(Sender: TObject);
 begin
-  res := (Sender as TButton).Tag;
+  res := TComponent(Sender).Tag;
+  Close;
 end;
 
-function ShowButtonDialog(capt, mess: string; numb: integer;
-  but1: string; but2: string = ''; but3: string = ''): integer;
+function ShowButtonDialog(capt, mess: string; numb: Integer;
+  but1: string; but2: string = ''; but3: string = ''): Integer;
 begin
   Result := 0;
   if ButtonDialogForm = nil then
@@ -50,9 +51,9 @@ begin
       begin
         ButtonDialogForm.But2.Tag := 1;
         ButtonDialogForm.But2.Caption := but1;
-        ButtonDialogForm.But1.Visible := false;
-        ButtonDialogForm.But2.Visible := true;
-        ButtonDialogForm.But3.Visible := false;
+        ButtonDialogForm.But1.Visible := False;
+        ButtonDialogForm.But2.Visible := True;
+        ButtonDialogForm.But3.Visible := False;
       end;
     2:
       begin
@@ -60,9 +61,9 @@ begin
         ButtonDialogForm.But1.Caption := but1;
         ButtonDialogForm.But3.Tag := 2;
         ButtonDialogForm.But3.Caption := but2;
-        ButtonDialogForm.But1.Visible := true;
-        ButtonDialogForm.But2.Visible := false;
-        ButtonDialogForm.But3.Visible := true;
+        ButtonDialogForm.But1.Visible := True;
+        ButtonDialogForm.But2.Visible := False;
+        ButtonDialogForm.But3.Visible := True;
       end;
     3:
       begin
@@ -72,9 +73,9 @@ begin
         ButtonDialogForm.But2.Caption := but2;
         ButtonDialogForm.But3.Tag := 3;
         ButtonDialogForm.But3.Caption := but3;
-        ButtonDialogForm.But1.Visible := true;
-        ButtonDialogForm.But2.Visible := true;
-        ButtonDialogForm.But3.Visible := true;
+        ButtonDialogForm.But1.Visible := True;
+        ButtonDialogForm.But2.Visible := True;
+        ButtonDialogForm.But3.Visible := True;
       end;
   else
     Exit;

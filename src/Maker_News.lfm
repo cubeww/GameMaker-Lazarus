@@ -1,0 +1,41 @@
+object NewsForm: TNewsForm
+  Left = 4
+  Top = 4
+  Caption = 'Game Maker News'
+  ClientHeight = 473
+  ClientWidth = 487
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  FormStyle = fsMDIChild
+  Position = poDefaultPosOnly
+  Visible = True
+  WindowState = wsMaximized
+  OnClose = FormClose
+  OnShow = FormShow
+  object NewsPanel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 487
+    Height = 450
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    TabOrder = 0
+    object NewsBrowser: TWebBrowser
+      Left = 0
+      Top = 0
+      Width = 249
+      Height = 137
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      TabOrder = 0
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 454
+    Width = 487
+    Height = 19
+    Panels = <>
+  end
+end

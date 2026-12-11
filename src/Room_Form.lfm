@@ -1,44 +1,93 @@
 object RoomForm: TRoomForm
-  Left = 528
-  Height = 553
-  Top = 498
-  Width = 869
-  ActiveControl = HSnapValue
+  Left = 432
+  Top = 378
   Caption = 'Room Properties'
-  ClientHeight = 553
-  ClientWidth = 869
+  ClientHeight = 534
+  ClientWidth = 972
+  Color = clBtnFace
   Constraints.MinHeight = 368
   Constraints.MinWidth = 400
+  Font.Color = clWindowText
   Font.Height = -11
-  FormStyle = fsStayOnTop
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  FormStyle = fsMDIChild
+  Position = poDefaultPosOnly
+  Icon.Data = {
+    0000010001001010000001000800680500001600000028000000100000002000
+    0000010008000000000000000000000000000000000000000000000000000000
+    0000D0690A00D06A0B00D06A0C00AE7B6E00B5827200BB887500E0924100F7A6
+    4300C28F7900C8957C00EAB37700B5848400CF9C8000D5A28300D6A38400DCA9
+    8700DEAB8800F5B3AA00FAD0AE00FFD6AE00F9D2B100FAD3B100FAD4B400FAD5
+    B500FBD5B600FAD6B800FBD7B800FAD8BB00FFDEBA00FBD9BC00FADABE00FBDA
+    BF00FADBBF00FFE0BC00FBDCC200FBDCC300FBDDC300FBDEC400FBDEC600FBDF
+    C700FFD5CC00FBE0C800FBE0C900FCE1CB00FCE2CC00FCE4CF00FCE4D000FCE6
+    D400FCE7D400FFECD200FCE8D800FDEADA00FCEBDD00FDECDE00FFF0D900FDEE
+    E000FDEEE200FDEFE200FDF0E500FEF0E500FDF1E600FDF1E700FFF6E500FDF2
+    E800FEF2E900FDF3EA00FDF3EB00FDF3EC00FDF4EC00FDF5ED00FEF4EC00FEF5
+    ED00FEF5EE00FEF6EE00FFFAED00FEF6F000FEF7F100FEF8F100FEF8F200FEF8
+    F300FFFCF300FEF9F400FEFAF500FFFAF700FFFBF700FFFEF700FFFBF800FFFE
+    F900FFFDFB00FFFEFB00FFFEFD00FFFFFF000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000005D5D
+    5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D040C0C0C0C0C0C0C0C0C0C0C5D5D5D5D
+    052C2A26231F1C1B1715130C5D5D5D5D062E2D2B2724201E1A18160C5D5D5D5D
+    09310202020101010101190C5D5D5D5D0A33025B513F321D14011C0C5D5D5D5D
+    0D35025B5B564B322201210C5D5D5D5D0E38025B5B5B584B3701250C5D5D5D5D
+    103C025B5B5B5B563F01280C5D5D5D5D104203030202020202022C0C5D5D5D5D
+    104603030302020202022F0C5D5D5D5D104F4945403B39363433300C5D5D5D5D
+    1054504C47413D3A2929120C5D5D5D5D105955524D48433E0808070C5D5D5D5D
+    105C5A57534E4A44100B0C5D5D5D5D5D101010101010110F100C5D5D5D5DFFFF
+    0000C0030000C0030000C0030000C0030000C0030000C0030000C0030000C003
+    0000C0030000C0030000C0030000C0030000C0030000C0070000C00F0000
+  }
+  KeyPreview = True
+  Visible = True
   OnActivate = FormActivate
   OnClose = FormClose
-  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
-  LCLVersion = '0.9.29'
-  Visible = True
+  OnKeyUp = FormKeyUp
+  OnMouseMove = RoomFormMouseMove
+  OnMouseUp = RoomFormMouseUp
   object Splitter1: TSplitter
-    Left = 280
-    Height = 524
-    Top = 29
-    Width = 5
+    Left = 250
+    Top = 26
+    Height = 508
+    OnMoved = Splitter3Moved
   end
   object Panel4: TPanel
-    Left = 285
-    Height = 524
-    Top = 29
-    Width = 584
+    Left = 253
+    Top = 26
+    Width = 719
+    Height = 508
     Align = alClient
     BevelOuter = bvNone
-    ClientHeight = 524
-    ClientWidth = 584
-    ParentFont = False
+    FullRepaint = False
     TabOrder = 1
     object StatusBar1: TStatusBar
       Left = 0
-      Height = 15
-      Top = 509
-      Width = 584
+      Top = 489
+      Width = 719
+      Height = 19
       Panels = <      
         item
           Text = ' x: '
@@ -57,36 +106,37 @@ object RoomForm: TRoomForm
           Width = 100
         end>
       SimplePanel = False
+      SizeGrip = False
     end
     object ImagePanel: TPanel
       Left = 0
-      Height = 509
       Top = 0
-      Width = 584
+      Width = 719
+      Height = 489
       Align = alClient
       BevelInner = bvLowered
       BevelOuter = bvNone
-      ClientHeight = 509
-      ClientWidth = 584
-      ParentFont = False
-      TabOrder = 0
+      FullRepaint = False
+      TabOrder = 1
       OnResize = ImagePanelResize
       object RoomImg: TImage
         Left = 1
-        Height = 161
-        Hint = ' '
         Top = 1
         Width = 177
+        Height = 161
+        Hint = ' '
+        ParentShowHint = False
+        ShowHint = False
         OnMouseDown = RoomImgMouseDown
         OnMouseMove = RoomImgMouseMove
         OnMouseUp = RoomImgMouseUp
-        ParentShowHint = False
       end
       object DefaultImage: TImage
         Left = 64
-        Height = 16
         Top = 272
         Width = 16
+        Height = 16
+        AutoSize = True
         Picture.Data = {
           07544269746D617036030000424D360300000000000036000000280000001000
           0000100000000100180000000000000300000000000000000000000000000000
@@ -119,389 +169,99 @@ object RoomForm: TRoomForm
         Transparent = True
         Visible = False
       end
-      object HScrollBar: TScrollBar
-        Left = 1
-        Height = 18
-        Top = 490
-        Width = 582
-        Align = alBottom
-        PageSize = 20
-        SmallChange = 16
-        TabOrder = 0
-        TabStop = False
-        OnChange = HScrollBarChange
-      end
-      object VScrollBar: TScrollBar
-        Left = 565
-        Height = 489
-        Top = 1
-        Width = 18
-        Align = alRight
-        Kind = sbVertical
-        PageSize = 0
-        SmallChange = 16
-        TabOrder = 1
-        TabStop = False
-        OnChange = VScrollBarChange
-      end
       object HiddenPages: TPageControl
-        Left = 24
-        Height = 41
-        Top = 192
-        Width = 65
-        ParentFont = False
-        TabOrder = 2
+        Left = 176
+        Top = 128
+        Width = 289
+        Height = 193
+        TabOrder = 0
         Visible = False
       end
     end
   end
   object Panel1: TPanel
     Left = 0
-    Height = 524
-    Top = 29
-    Width = 280
+    Top = 26
+    Width = 250
+    Height = 508
     Align = alLeft
     BevelOuter = bvNone
     BorderStyle = bsSingle
-    ClientHeight = 524
-    ClientWidth = 280
-    Constraints.MinHeight = 426
+    Constraints.MinHeight = 424
     Constraints.MinWidth = 164
-    ParentFont = False
+    FullRepaint = False
     TabOrder = 0
-    object TabPages: TPageControl
+    object Splitter3: TSplitter
       Left = 0
-      Height = 524
-      Top = 0
-      Width = 280
-      ActivePage = TabObjects
-      Align = alClient
-      ParentFont = False
-      TabIndex = 0
+      Top = 301
+      Width = 246
+      Height = 3
+      Cursor = crVSplit
+      Align = alBottom
+      OnMoved = Splitter3Moved
+    end
+    object Panel2: TPanel
+      Left = 0
+      Top = 304
+      Width = 246
+      Height = 200
+      Align = alBottom
+      BevelOuter = bvNone
+      UseDockManager = False
+      FullRepaint = False
       TabOrder = 0
-      OnChange = TabPagesChange
-      OnPageChanged = TabPagesChange
-      object TabObjects: TTabSheet
-        Caption = '&objects'
-        ClientHeight = 485
-        ClientWidth = 274
-        ImageIndex = 2
-        ParentFont = False
-        object Panel3: TPanel
-          Left = 0
-          Height = 185
-          Top = 300
-          Width = 274
-          Align = alBottom
-          BevelInner = bvLowered
-          BevelOuter = bvLowered
-          ClientHeight = 185
-          ClientWidth = 274
-          ParentFont = False
-          TabOrder = 0
-          object ObjectMenu: TSpeedButton
-            Left = 146
-            Height = 21
-            Top = 32
-            Width = 25
-            Color = clBtnFace
-            Glyph.Data = {
-              36030000424D3603000000000000360000002800000010000000100000000100
-              18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
-              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-              FF946952946952FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-              00FFFF00FFFF00FFFF00FF946952946952FFFFFF946952FF00FFFF00FFFF00FF
-              AE7B6EB58484B58484B58484B58484B58484B58484B58484946952FFFFFFFFFF
-              FF946952FF00FFFF00FFFF00FFFF00FFB58272FBE8D7FBE8D4FBE6D3FBE4D0FB
-              E2CDFBE2CCFBE0C9946952FFFFFFFFFFFFFFFFFF946952FF00FFFF00FFFF00FF
-              BB8875FCEADABC9783BC9783BC9783BC9783BC9783BC9783946952FFFFFFFFFF
-              FF946952FF00FFFF00FFFF00FFFF00FFC28F79C56A31C56A31C56A31C56A31C5
-              6A31C56A31C56A31946952FFFFFF946952FF00FFFF00FFFF00FFFF00FFFF00FF
-              C8957CC56A31EFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEF946952946952B584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFCF9C80C56A31C56A31C56A31C56A31C5
-              6A31C56A31C56A31C56A31C56A31B58484FF00FFFF00FFFF00FFFF00FFFF00FF
-              D5A283FDF1E7BC9783BC9783BC9783BC9783BC9783BC9783FBE8D6FBE7D4B584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FDF2E9FDF1E8FDF1E5FDEFE2FC
-              EDE1FCECDEFBEADBFCE9D9FBE8D6B58484FF00FFFF00FFFF00FFFF00FFFF00FF
-              DCA987FDF5EDBC9783BC9783BC9783BC9783BC9783FCECDFFCEBDCFCE9DAB584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEF6F0FDF5EEFDF3EBFDF2E9FD
-              F1E8FCF0E4FCEFE2FCEDDFFCEBDDB58484FF00FFFF00FFFF00FFFF00FFFF00FF
-              DCA987FEF8F2BC9783BC9783BC9783BC9783BC9783BC9783FCEFE2FCEDE0B584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEFAF6FEF9F4FEF7F1FEF5EFFD
-              F5EDFDF2E8FDF1E8FDF1E7FDF1E3B58484FF00FFFF00FFFF00FFFF00FFFF00FF
-              DCA987DCA987DCA987DCA987DCA987DEAB88DCA987DCA987DCA987DCA987B584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-            }
-            NumGlyphs = 0
-            OnClick = ObjectNameClick
-            ParentFont = False
-          end
-          object Label3: TLabel
-            Left = 8
-            Height = 18
-            Top = 8
-            Width = 194
-            Caption = 'Object to add with left mouse:'
-            ParentColor = False
-            ParentFont = False
-          end
-          object Label10: TLabel
-            Left = 16
-            Height = 92
-            Top = 60
-            Width = 126
-            Caption = 'Left mouse button = add'#13#10'   + <Opt> = no snap'#13#10'   + <Shift> = multiple'#13#10'   + <Ctrl> = move'#13#10'Right mouse button = delete'#13#10'   + <Shift> = delete all'#13#10'   + <Ctrl> = popup menu'
-            Font.CharSet = ANSI_CHARSET
-            Font.Height = -11
-            Font.Name = 'Times New Roman'
-            Font.Style = [fsItalic]
-            ParentColor = False
-            ParentFont = False
-          end
-          object ObjectName: TPanel
-            Left = 16
-            Height = 21
-            Hint = 'Current object to be added to the room'
-            Top = 32
-            Width = 123
-            Alignment = taLeftJustify
-            BevelInner = bvLowered
-            BevelOuter = bvNone
-            BorderStyle = bsSingle
-            Caption = '<select and move>'
-            Color = clWhite
-            ParentColor = False
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 0
-            OnClick = ObjectNameClick
-          end
-          object UnderlyingObjCheck: TCheckBox
-            Left = 16
-            Height = 18
-            Hint = 'When adding an instance, delete the current instance at the same position'
-            Top = 160
-            Width = 132
-            Caption = 'Delete underlying'
-            Checked = True
-            OnClick = UnderlyingObjCheckClick
-            ParentFont = False
-            ParentShowHint = False
-            State = cbChecked
-            TabOrder = 1
-          end
-        end
-        object ScrollBox1: TScrollBox
-          Left = 0
-          Height = 300
-          Top = 0
-          Width = 274
-          Align = alClient
-          ClientHeight = 285
-          ClientWidth = 259
-          ParentFont = False
-          TabOrder = 1
-          OnClick = ObjectNameClick
-          object ObjectImage: TImage
-            Left = 0
-            Height = 105
-            Top = 0
-            Width = 105
-            OnClick = ObjectNameClick
-          end
-        end
+      VerticalAlignment = taAlignBottom
+      object MiniMapImage: TImage
+        Left = 0
+        Top = 0
+        Width = 246
+        Height = 200
+        Align = alClient
+        OnMouseDown = MiniMapImageMouseDown
+        OnMouseMove = MiniMapImageMouseMove
+        OnMouseUp = MiniMapImageMouseUp
       end
-      object TabSettings: TTabSheet
-        Caption = '&settings'
-        ClientHeight = 485
-        ClientWidth = 274
-        ParentFont = False
-        object Panel8: TPanel
-          Left = 0
-          Height = 485
-          Top = 0
-          Width = 274
-          Align = alClient
-          BevelInner = bvLowered
-          BevelOuter = bvLowered
-          ClientHeight = 485
-          ClientWidth = 274
-          ParentFont = False
-          TabOrder = 0
-          object Label8: TLabel
-            Left = 10
-            Height = 17
-            Top = 8
-            Width = 60
-            AutoSize = False
-            Caption = '&Name:'
-            FocusControl = NameEdit
-            Layout = tlCenter
-            ParentColor = False
-            ParentFont = False
-          end
-          object RoomCaption: TEdit
-            Left = 18
-            Height = 21
-            Hint = 'Caption of the room'
-            Top = 80
-            Width = 165
-            OnChange = RoomCaptionChange
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 2
-            Text = 'RoomCaption'
-          end
-          object Value1Text: TStaticText
-            Left = 10
-            Height = 17
-            Top = 112
-            Width = 41
-            Alignment = taRightJustify
-            Caption = '&Width:'
-            ParentFont = False
-            TabOrder = 3
-          end
-          object StaticText1: TStaticText
-            Left = 10
-            Height = 17
-            Top = 136
-            Width = 42
-            Alignment = taRightJustify
-            Caption = '&Height:'
-            ParentFont = False
-            TabOrder = 5
-          end
-          object StaticText2: TStaticText
-            Left = 10
-            Height = 17
-            Top = 168
-            Width = 42
-            Alignment = taRightJustify
-            Caption = 'S&peed:'
-            ParentFont = False
-            TabOrder = 7
-          end
-          object StaticText4: TStaticText
-            Left = 10
-            Height = 16
-            Top = 60
-            Width = 156
-            Caption = '&Caption for the room :'
-            FocusControl = RoomCaption
-            ParentFont = False
-            TabOrder = 1
-          end
-          object NameEdit: TEdit
-            Left = 18
-            Height = 21
-            Hint = 'The name of the room'
-            Top = 32
-            Width = 165
-            OnChange = NameEditChange
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 0
-          end
-          object PersistentCheck: TCheckBox
-            Left = 26
-            Height = 18
-            Hint = 'Whether the instances will be persistent when returning to the room'
-            Top = 200
-            Width = 82
-            Caption = 'P&ersistent'
-            OnClick = PersistentCheckClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 4
-          end
-          object CodeBtn: TButton
-            Left = 18
-            Height = 21
-            Hint = 'Specify code to be executed when the room is created'
-            Top = 232
-            Width = 165
-            Caption = 'C&reation code'
-            OnClick = CodeBtnClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 6
-          end
-          object WidthValue: TSpinEdit
-            Left = 60
-            Height = 15
-            Top = 113
-            Width = 121
-            MaxValue = 999999
-            OnChange = WidthValueChange
-            OnKeyPress = HeightValueKeyPress
-            OnKeyUp = HeightValueKeyUp
-            ParentFont = False
-            TabOrder = 8
-          end
-          object HeightValue: TSpinEdit
-            Left = 60
-            Height = 15
-            Top = 137
-            Width = 121
-            MaxValue = 999999
-            OnChange = HeightValueChange
-            OnKeyPress = HeightValueKeyPress
-            OnKeyUp = HeightValueKeyUp
-            ParentFont = False
-            TabOrder = 9
-          end
-          object SpeedValue: TSpinEdit
-            Left = 60
-            Height = 15
-            Top = 165
-            Width = 121
-            MaxValue = 999999
-            MinValue = -999999
-            OnChange = SpeedValueChange
-            OnKeyPress = HeightValueKeyPress
-            OnKeyUp = HeightValueKeyUp
-            ParentFont = False
-            TabOrder = 10
-          end
-        end
-      end
-      object TabTiles: TTabSheet
-        Caption = '&tiles'
-        ClientHeight = 485
-        ClientWidth = 274
-        ImageIndex = 5
-        ParentFont = False
-        object Panel7: TPanel
-          Left = 0
-          Height = 485
-          Top = 0
-          Width = 274
-          Align = alClient
-          BevelOuter = bvNone
-          ClientHeight = 485
-          ClientWidth = 274
-          ParentFont = False
-          TabOrder = 0
-          object Panel9: TPanel
+    end
+    object ScrollBox3: TScrollBox
+      Left = 0
+      Top = 0
+      Width = 246
+      Height = 301
+      VertScrollBar.Range = 450
+      Align = alClient
+      AutoScroll = False
+      AutoSize = True
+      BorderStyle = bsNone
+      TabOrder = 1
+      object TabPages: TPageControl
+        Left = 0
+        Top = 0
+        Width = 229
+        Height = 450
+        ActivePage = TabObjects
+        Align = alClient
+        MultiLine = True
+        TabOrder = 0
+        OnChange = TabPagesChange
+        object TabObjects: TTabSheet
+          Caption = '&objects'
+          ImageIndex = 2
+          object Panel3: TPanel
             Left = 0
-            Height = 184
-            Top = 301
-            Width = 274
+            Top = 181
+            Width = 221
+            Height = 223
             Align = alBottom
             BevelInner = bvLowered
             BevelOuter = bvLowered
-            ClientHeight = 184
-            ClientWidth = 274
-            ParentFont = False
+            FullRepaint = False
             TabOrder = 0
-            object TileSetMenu: TSpeedButton
-              Left = 152
-              Height = 21
-              Top = 8
+            object ObjectMenu: TSpeedButton
+              Left = 122
+              Top = 32
               Width = 25
-              Color = clBtnFace
+              Height = 21
+              Flat = True
               Glyph.Data = {
                 36030000424D3603000000000000360000002800000010000000100000000100
                 18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
@@ -530,660 +290,571 @@ object RoomForm: TRoomForm
                 84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
                 00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
               }
-              NumGlyphs = 0
-              OnClick = TileSetNameClick
-              ParentFont = False
+              OnClick = ObjectNameClick
             end
-            object Label19: TLabel
-              Left = 16
-              Height = 18
-              Top = 72
-              Width = 117
-              Caption = 'Current Tile Layer:'
-              ParentColor = False
-              ParentFont = False
-            end
-            object TileSetName: TPanel
-              Left = 16
-              Height = 21
-              Hint = 'Currently choosen tile set'
+            object Label3: TLabel
+              Left = 8
               Top = 8
-              Width = 130
+              Width = 140
+              Height = 13
+              Caption = 'Object to add with left mouse:'
+            end
+            object Label10: TLabel
+              Left = 8
+              Top = 59
+              Width = 136
+              Height = 126
+              Caption = 'Left mouse button = add'#13#10'   + <Alt> = no snap'#13#10'   + <Shift> = multiple'#13#10'   + <Ctrl> = move'#13#10'   + <Space> = scroll room'#13#10'Right mouse button = menu'#13#10'   + <Shift> = delete all'#13#10'   + <Ctrl> = delete'#13#10'Middle mouse button = scroll'
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Times New Roman'
+              Font.Style = [fsItalic]
+              ParentFont = False
+            end
+            object ObjectName: TPanel
+              Left = 16
+              Top = 32
+              Width = 105
+              Height = 21
+              Hint = 'Current object to be added to the room'
               Alignment = taLeftJustify
               BevelInner = bvLowered
               BevelOuter = bvNone
               BorderStyle = bsSingle
               Caption = '<select and move>'
               Color = clWhite
-              ParentColor = False
-              ParentFont = False
               ParentShowHint = False
+              ShowHint = True
               TabOrder = 0
-              OnClick = TileSetNameClick
+              OnClick = ObjectNameClick
             end
-            object DeleteUnderlyingTileCheck: TCheckBox
+            object UnderlyingObjCheck: TCheckBox
               Left = 16
-              Height = 18
+              Top = 204
+              Width = 113
+              Height = 17
               Hint = 'When adding an instance, delete the current instance at the same position'
-              Top = 40
-              Width = 132
-              Caption = 'Delete &underlying'
-              Checked = True
-              OnClick = DeleteUnderlyingTileCheckClick
-              ParentFont = False
+              Caption = 'Delete underlying'
               ParentShowHint = False
-              State = cbChecked
+              ShowHint = True
               TabOrder = 1
-            end
-            object LayerList: TComboBox
-              Left = 16
-              Height = 20
-              Top = 88
-              Width = 161
-              ItemHeight = 0
-              MaxLength = 65535
-              OnChange = LayerListChange
-              ParentFont = False
-              Style = csDropDownList
-              TabOrder = 2
-            end
-            object AddLayerBtn: TButton
-              Left = 16
-              Height = 21
-              Hint = 'Add a tile layer at a particular depth'
-              Top = 119
-              Width = 65
-              Caption = 'Add'
-              OnClick = AddLayerBtnClick
-              ParentFont = False
-              ParentShowHint = False
-              TabOrder = 3
-            end
-            object DeleteLayerBtn: TButton
-              Left = 112
-              Height = 21
-              Hint = 'Delete the currently selected layer'
-              Top = 119
-              Width = 65
-              Caption = 'Delete'
-              OnClick = DeleteLayerBtnClick
-              ParentFont = False
-              ParentShowHint = False
-              TabOrder = 4
-            end
-            object ChangeLayerBtn: TButton
-              Left = 62
-              Height = 21
-              Hint = 'Change the depth of the currently selected layer'
-              Top = 151
-              Width = 70
-              Caption = 'Change'
-              ParentFont = False
-              ParentShowHint = False
-              TabOrder = 5
+              OnClick = UnderlyingObjCheckClick
             end
           end
-          object ScrollBox2: TScrollBox
+          object ScrollBox1: TScrollBox
             Left = 0
-            Height = 301
             Top = 0
-            Width = 274
+            Width = 221
+            Height = 181
             Align = alClient
-            ClientHeight = 301
-            ClientWidth = 274
-            ParentFont = False
             TabOrder = 1
-            object TileImage: TImage
+            OnClick = ObjectNameClick
+            object ObjectImage: TImage
               Left = 0
-              Height = 105
               Top = 0
               Width = 105
-              OnMouseDown = TileImageMouseDown
-              OnMouseMove = TileImageMouseMove
+              Height = 105
+              AutoSize = True
+              OnClick = ObjectNameClick
+            end
+            object Splitter2: TSplitter
+              Left = 0
+              Top = 0
+              Height = 177
             end
           end
         end
-      end
-      object TabBackgrounds: TTabSheet
-        Caption = '&backgrounds'
-        ClientHeight = 485
-        ClientWidth = 274
-        ImageIndex = 3
-        ParentFont = False
-        object Panel5: TPanel
-          Left = 0
-          Height = 485
-          Top = 0
-          Width = 274
-          Align = alClient
-          BevelInner = bvLowered
-          BevelOuter = bvLowered
-          ClientHeight = 485
-          ClientWidth = 274
-          ParentFont = False
-          TabOrder = 0
-          object BackgroundMenu: TSpeedButton
-            Left = 163
-            Height = 21
-            Top = 220
-            Width = 25
-            Color = clBtnFace
-            Glyph.Data = {
-              36030000424D3603000000000000360000002800000010000000100000000100
-              18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
-              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-              FF946952946952FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-              00FFFF00FFFF00FFFF00FF946952946952FFFFFF946952FF00FFFF00FFFF00FF
-              AE7B6EB58484B58484B58484B58484B58484B58484B58484946952FFFFFFFFFF
-              FF946952FF00FFFF00FFFF00FFFF00FFB58272FBE8D7FBE8D4FBE6D3FBE4D0FB
-              E2CDFBE2CCFBE0C9946952FFFFFFFFFFFFFFFFFF946952FF00FFFF00FFFF00FF
-              BB8875FCEADABC9783BC9783BC9783BC9783BC9783BC9783946952FFFFFFFFFF
-              FF946952FF00FFFF00FFFF00FFFF00FFC28F79C56A31C56A31C56A31C56A31C5
-              6A31C56A31C56A31946952FFFFFF946952FF00FFFF00FFFF00FFFF00FFFF00FF
-              C8957CC56A31EFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEF946952946952B584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFCF9C80C56A31C56A31C56A31C56A31C5
-              6A31C56A31C56A31C56A31C56A31B58484FF00FFFF00FFFF00FFFF00FFFF00FF
-              D5A283FDF1E7BC9783BC9783BC9783BC9783BC9783BC9783FBE8D6FBE7D4B584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FDF2E9FDF1E8FDF1E5FDEFE2FC
-              EDE1FCECDEFBEADBFCE9D9FBE8D6B58484FF00FFFF00FFFF00FFFF00FFFF00FF
-              DCA987FDF5EDBC9783BC9783BC9783BC9783BC9783FCECDFFCEBDCFCE9DAB584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEF6F0FDF5EEFDF3EBFDF2E9FD
-              F1E8FCF0E4FCEFE2FCEDDFFCEBDDB58484FF00FFFF00FFFF00FFFF00FFFF00FF
-              DCA987FEF8F2BC9783BC9783BC9783BC9783BC9783BC9783FCEFE2FCEDE0B584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEFAF6FEF9F4FEF7F1FEF5EFFD
-              F5EDFDF2E8FDF1E8FDF1E7FDF1E3B58484FF00FFFF00FFFF00FFFF00FFFF00FF
-              DCA987DCA987DCA987DCA987DCA987DEAB88DCA987DCA987DCA987DCA987B584
-              84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-            }
-            NumGlyphs = 0
-            OnClick = BackgroundNameClick
-            ParentFont = False
-          end
-          object Label9: TLabel
-            Left = 74
-            Height = 18
-            Top = 32
-            Width = 37
-            Caption = 'Color:'
-            ParentColor = False
-            ParentFont = False
-          end
-          object BackgroundColor: TShape
-            Left = 115
-            Height = 17
-            Hint = 'Click to change the background color used'
-            Top = 32
-            Width = 73
-            ParentShowHint = False
-            OnMouseDown = BackgroundColorMouseDown
-          end
-          object DrawBackgroundColorCheck: TCheckBox
-            Left = 8
-            Height = 18
-            Hint = 'Indicates whether in each step the window should be cleared with the background color'
-            Top = 8
-            Width = 168
-            Caption = '&Draw background color'
-            OnClick = DrawBackgroundColorCheckClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 0
-          end
-          object BackgroundList: TListBox
-            Left = 10
-            Height = 113
-            Top = 54
-            Width = 178
-            ItemHeight = 0
-            OnClick = BackgroundListClick
-            OnDrawItem = BackgroundListDrawItem
-            ParentFont = False
-            Style = lbOwnerDrawFixed
-            TabOrder = 1
-          end
-          object BackgroundName: TPanel
-            Left = 8
-            Height = 21
-            Hint = 'Background image used'
-            Top = 220
-            Width = 155
-            Alignment = taLeftJustify
+        object TabSettings: TTabSheet
+          Caption = '&settings'
+          object Panel8: TPanel
+            Left = 0
+            Top = 0
+            Width = 221
+            Height = 404
+            Align = alClient
             BevelInner = bvLowered
-            BevelOuter = bvNone
-            BorderStyle = bsSingle
-            Caption = '<no image>'
-            Color = clWhite
-            ParentColor = False
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 4
-            OnClick = BackgroundNameClick
-          end
-          object StaticText3: TStaticText
-            Left = 10
-            Height = 17
-            Top = 339
-            Width = 97
-            Alignment = taRightJustify
-            Caption = 'Hor. S&peed:'
-            ParentFont = False
-            TabOrder = 8
-          end
-          object StaticText5: TStaticText
-            Left = 10
-            Height = 17
-            Top = 363
-            Width = 97
-            Alignment = taRightJustify
-            Caption = 'Vert. Sp&eed:'
-            ParentFont = False
-            TabOrder = 11
-          end
-          object StaticText6: TStaticText
-            Left = 90
-            Height = 17
-            Top = 253
-            Width = 17
-            Alignment = taRightJustify
-            Caption = '&X:'
-            ParentFont = False
-            TabOrder = 12
-          end
-          object StaticText7: TStaticText
-            Left = 82
-            Height = 17
-            Top = 281
-            Width = 25
-            Alignment = taRightJustify
-            Caption = '&Y:'
-            ParentFont = False
-            TabOrder = 13
-          end
-          object HTiledBtn: TCheckBox
-            Left = 10
-            Height = 18
-            Hint = 'Tile the image horizontally'
-            Top = 253
-            Width = 75
-            Caption = 'Tile &Hor.'
-            OnClick = HTiledBtnClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 5
-          end
-          object VTiledBtn: TCheckBox
-            Left = 10
-            Height = 18
-            Hint = 'Tile the image vertically'
-            Top = 281
-            Width = 78
-            Caption = 'Tile &Vert.'
-            OnClick = VTiledBtnClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 6
-          end
-          object ForegroundCheck: TCheckBox
-            Left = 8
-            Height = 18
-            Hint = 'Indicates whether the background is actually a foreground'
-            Top = 200
-            Width = 136
-            Caption = '&Foreground image'
-            OnClick = ForegroundCheckClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 3
-          end
-          object VisibleCheck: TCheckBox
-            Left = 8
-            Height = 18
-            Hint = 'Indicates whether the background is visible when the room starts'
-            Top = 176
-            Width = 177
-            Caption = 'V&isible when room starts'
-            OnClick = VisibleCheckClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 2
-          end
-          object StretchBtn: TCheckBox
-            Left = 10
-            Height = 18
-            Hint = 'Stretch the background to fill the whole room'
-            Top = 308
-            Width = 65
-            Caption = 'Stretch'
-            OnClick = StretchBtnClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 7
-          end
-          object HSpeedEdit: TSpinEdit
-            Left = 114
-            Height = 15
-            Top = 339
-            Width = 50
-            MaxValue = 9999999
-            MinValue = -9999999
-            OnChange = HSpeedEditChange
-            ParentFont = False
-            TabOrder = 9
-          end
-          object VSpeedEdit: TSpinEdit
-            Left = 114
-            Height = 15
-            Top = 363
-            Width = 50
-            MaxValue = 9999999
-            MinValue = -9999999
-            OnChange = VSpeedEditChange
-            ParentFont = False
-            TabOrder = 10
-          end
-          object XValueEdit: TSpinEdit
-            Left = 114
-            Height = 15
-            Top = 255
-            Width = 50
-            MaxValue = 9999999
-            OnChange = XValueEditChange
-            ParentFont = False
-            TabOrder = 14
-          end
-          object YValueEdit: TSpinEdit
-            Left = 114
-            Height = 15
-            Top = 285
-            Width = 50
-            MaxValue = 9999999
-            OnChange = YValueEditChange
-            ParentFont = False
-            TabOrder = 15
+            BevelOuter = bvLowered
+            FullRepaint = False
+            TabOrder = 0
+            object Label8: TLabel
+              Left = 8
+              Top = 8
+              Width = 33
+              Height = 17
+              AutoSize = False
+              Caption = '&Name:'
+              FocusControl = NameEdit
+              Layout = tlCenter
+            end
+            object RoomCaption: TEdit
+              Left = 16
+              Top = 48
+              Width = 137
+              Height = 21
+              Hint = 'Caption of the room'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 2
+              Text = 'RoomCaption'
+              OnChange = RoomCaptionChange
+            end
+            object Value1Text: TStaticText
+              Left = 8
+              Top = 80
+              Width = 33
+              Height = 17
+              Alignment = taRightJustify
+              AutoSize = False
+              Caption = '&Width:'
+              FocusControl = WidthValue
+              TabOrder = 3
+            end
+            object StaticText1: TStaticText
+              Left = 8
+              Top = 104
+              Width = 33
+              Height = 17
+              Alignment = taRightJustify
+              AutoSize = False
+              Caption = '&Height:'
+              FocusControl = HeightValue
+              TabOrder = 5
+            end
+            object StaticText2: TStaticText
+              Left = 8
+              Top = 136
+              Width = 33
+              Height = 17
+              Alignment = taRightJustify
+              AutoSize = False
+              Caption = 'S&peed:'
+              FocusControl = SpeedValue
+              TabOrder = 7
+            end
+            object WidthValue: TValueEdit
+              Left = 48
+              Top = 78
+              Width = 105
+              Height = 21
+              Hint = 'Width of the room in pixels'
+              Color = clWhite
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 4
+              Text = '640'
+              OnChange = WidthValueChange
+              Value = 640
+              MinValue = 1
+              MaxValue = 999999
+              NormalColor = clWhite
+              ErrorColor = clRed
+            end
+            object HeightValue: TValueEdit
+              Left = 48
+              Top = 102
+              Width = 105
+              Height = 21
+              Hint = 'Height of the room in pixels'
+              Color = clWhite
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 6
+              Text = '480'
+              OnChange = HeightValueChange
+              Value = 480
+              MinValue = 1
+              MaxValue = 999999
+              NormalColor = clWhite
+              ErrorColor = clRed
+            end
+            object SpeedValue: TValueEdit
+              Left = 48
+              Top = 134
+              Width = 65
+              Height = 21
+              Hint = 'The number of steps per second'
+              Color = clWhite
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 8
+              Text = '20'
+              OnChange = SpeedValueChange
+              Value = 20
+              MinValue = 1
+              MaxValue = 9999
+              NormalColor = clWhite
+              ErrorColor = clRed
+            end
+            object StaticText4: TStaticText
+              Left = 8
+              Top = 32
+              Width = 113
+              Height = 16
+              AutoSize = False
+              Caption = '&Caption for the room:'
+              FocusControl = RoomCaption
+              TabOrder = 1
+            end
+            object NameEdit: TEdit
+              Left = 48
+              Top = 8
+              Width = 105
+              Height = 21
+              Hint = 'The name of the room'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 0
+              OnChange = NameEditChange
+            end
+            object PersistentCheck: TCheckBox
+              Left = 24
+              Top = 168
+              Width = 97
+              Height = 17
+              Hint = 'Whether the instances will be persistent when returning to the room'
+              Caption = 'P&ersistent'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 9
+              OnClick = PersistentCheckClick
+            end
+            object CodeBtn: TBitBtn
+              Left = 24
+              Top = 196
+              Width = 113
+              Height = 25
+              Hint = 'Specify code to be executed when the room is created'
+              Caption = 'C&reation code'
+              Glyph.Data = {
+                36040000424D3604000000000000360000002800000010000000100000000100
+                2000000000000004000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000AE7B6EFFB58484FFB58484FFB58484FFB58484FFB58484FFB58484FFB584
+                84FFB58484FFB58484FFB58484FFB58484FF0000000000000000000000000000
+                0000BB8875FFFCE4CFFFFCE2CCFFFBE0C9FFFBDEC6FFFBDCC3FFFBDABFFFFBD9
+                BCFFFAD6B8FFFAD5B5FFFAD3B1FFB58484FF0000000000000000000000000000
+                0000C28F79FFFCE7D4FFFCE4D1FFFCE3CEFFFCE1CAFFFBDFC7FFFBDCC4FFFBDB
+                C0FFFADABCFFFBD7B9FFFBD5B6FFB58484FF0000000000000000000000000000
+                0000C8957CFFFCE8D8FFC6A594FFC6A594FFC6A594FFC6A594FFC6A594FFC6A5
+                94FFFADCC1FFFBD9BEFFFAD8BBFFB58484FF0000000000000000000000000000
+                0000CF9C80FFFCEBDDFFFDEADAFFFCE7D6FFFCE6D3FFFCE4CFFFFCE2CCFFFBE0
+                C9FFFBDEC6FFFBDCC2FFFADBBFFFB58484FF0000000000000000000000000000
+                0000D5A283FFFDEEE0FFC6A594FFC6A594FFC6A594FFC6A594FFC6A594FFFBE2
+                CDFFFBE1CAFFFBDFC6FFFBDDC3FFB58484FF0000000000000000000000000000
+                0000D5A283FFFDEEE0FFFDECDDFFFCEADBFFFCE8D7FFFCE6D3FFFCE4D1FFFBE2
+                CDFFFBE1CAFFFBDFC6FFFBDDC3FFB58484FF0000000000000000000000000000
+                0000DCA987FFFEF0E5FFC6A594FFC6A594FFC6A594FFC6A594FFC6A594FFC6A5
+                94FFC6A594FFFCE1CAFFFBDFC7FFB58484FF0000000000000000000000000000
+                0000DCA987FFFDF3EAFFFDF1E6FFFDEFE3FFFDEDDFFFFCEBDCFFFDE9D9FFFDE7
+                D6FFFCE5D3FFFCE4CFFFFCE1CBFFB58484FF0000000000000000000000000000
+                0000DCA987FFFDF5EDFFC6A594FFC6A594FFC6A594FFC6A594FFC6A594FFFCEA
+                DAFFFCE8D7FFFCE6D3FFFCE4D0FFB58484FF0000000000000000000000000000
+                0000DCA987FFFEF8F2FFFEF5EEFFFDF4ECFFFDF2E8FFFDF0E5FFFDEEE2FFF7E7
+                D6FFC6A594FFB5948CFFB58C84FFB58484FF0000000000000000000000000000
+                0000DCA987FFFFFAF7FFC6A594FFC6A594FFC6A594FFC6A594FFC6A594FFE7CE
+                CEFFBD8C73FFEFB573FFEFA54AFFC6846BFF0000000000000000000000000000
+                0000DCA987FFFFFDFBFFFFFBF7FFFEF9F4FFFEF7F1FFFEF5EDFFFDF3EBFFE7D6
+                CEFFC6947BFFFFC673FFCE9473FF000000000000000000000000000000000000
+                0000DCA987FFFFFFFFFFFFFEFBFFFFFBF8FFFEFAF5FFFEF8F1FFFEF6EEFFE7CE
+                CEFFC6947BFFCE9C84FF00000000000000000000000000000000000000000000
+                0000DCA987FFDCA987FFDCA987FFDCA987FFDCA987FFDCA987FFDEAB88FFD6BD
+                B5FFBD847BFF0000000000000000000000000000000000000000
+              }
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 10
+              OnClick = CodeBtnClick
+            end
           end
         end
-      end
-      object TabViews: TTabSheet
-        Caption = '&views'
-        ClientHeight = 485
-        ClientWidth = 274
-        ImageIndex = 4
-        ParentFont = False
-        object Panel6: TPanel
-          Left = 0
-          Height = 485
-          Top = 0
-          Width = 274
-          Align = alClient
-          BevelInner = bvLowered
-          BevelOuter = bvLowered
-          ClientHeight = 485
-          ClientWidth = 274
-          ParentFont = False
-          TabOrder = 0
-          object EnableViewsCheck: TCheckBox
-            Left = 7
-            Height = 18
-            Hint = 'Whether to enable different views in the game'
-            Top = 8
-            Width = 169
-            Caption = 'Enable the use of Views'
-            OnClick = EnableViewsCheckClick
-            ParentFont = False
-            ParentShowHint = False
+        object TabTiles: TTabSheet
+          Caption = '&tiles'
+          ImageIndex = 5
+          object Panel7: TPanel
+            Left = 0
+            Top = 0
+            Width = 221
+            Height = 404
+            Align = alClient
+            BevelOuter = bvNone
+            FullRepaint = False
             TabOrder = 0
-          end
-          object ViewList: TListBox
-            Left = 7
-            Height = 65
-            Top = 32
-            Width = 179
-            ItemHeight = 0
-            OnClick = ViewListClick
-            OnDrawItem = ViewListDrawItem
-            ParentFont = False
-            Style = lbOwnerDrawFixed
-            TabOrder = 1
-          end
-          object ViewDefined: TCheckBox
-            Left = 7
-            Height = 18
-            Hint = 'Indicates whether the view is visible when the room starts'
-            Top = 104
-            Width = 177
-            Caption = 'Visible when room starts'
-            OnClick = ViewDefinedClick
-            ParentFont = False
-            ParentShowHint = False
-            TabOrder = 2
-          end
-          object ViewGroup: TGroupBox
-            Left = 8
-            Height = 81
-            Top = 128
-            Width = 178
-            Caption = ' View in Room '
-            ClientHeight = 59
-            ClientWidth = 170
-            ParentFont = False
-            TabOrder = 3
-            object Label5: TLabel
-              Left = 8
-              Height = 17
-              Top = 40
-              Width = 17
-              Alignment = taRightJustify
-              AutoSize = False
-              Caption = 'Y:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object Label6: TLabel
-              Left = 80
-              Height = 17
-              Top = 16
-              Width = 17
-              Alignment = taRightJustify
-              AutoSize = False
-              Caption = 'W:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object Label7: TLabel
-              Left = 80
-              Height = 17
-              Top = 40
-              Width = 17
-              Alignment = taRightJustify
-              AutoSize = False
-              Caption = 'H:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object Label4: TLabel
-              Left = 8
-              Height = 17
-              Top = 16
-              Width = 17
-              Alignment = taRightJustify
-              AutoSize = False
-              Caption = 'X:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object XViewEdit: TSpinEdit
-              Left = 32
-              Height = 15
-              Top = 16
-              Width = 50
-              MaxValue = 999999
-              MinValue = -9999999
-              OnChange = XViewEditChange
-              ParentFont = False
+            object Panel9: TPanel
+              Left = 0
+              Top = 220
+              Width = 221
+              Height = 184
+              Align = alBottom
+              BevelInner = bvLowered
+              BevelOuter = bvLowered
               TabOrder = 0
+              object TileSetMenu: TSpeedButton
+                Left = 130
+                Top = 8
+                Width = 25
+                Height = 21
+                Flat = True
+                Glyph.Data = {
+                  36030000424D3603000000000000360000002800000010000000100000000100
+                  18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FF946952946952FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+                  00FFFF00FFFF00FFFF00FF946952946952FFFFFF946952FF00FFFF00FFFF00FF
+                  AE7B6EB58484B58484B58484B58484B58484B58484B58484946952FFFFFFFFFF
+                  FF946952FF00FFFF00FFFF00FFFF00FFB58272FBE8D7FBE8D4FBE6D3FBE4D0FB
+                  E2CDFBE2CCFBE0C9946952FFFFFFFFFFFFFFFFFF946952FF00FFFF00FFFF00FF
+                  BB8875FCEADABC9783BC9783BC9783BC9783BC9783BC9783946952FFFFFFFFFF
+                  FF946952FF00FFFF00FFFF00FFFF00FFC28F79C56A31C56A31C56A31C56A31C5
+                  6A31C56A31C56A31946952FFFFFF946952FF00FFFF00FFFF00FFFF00FFFF00FF
+                  C8957CC56A31EFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEF946952946952B584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFCF9C80C56A31C56A31C56A31C56A31C5
+                  6A31C56A31C56A31C56A31C56A31B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+                  D5A283FDF1E7BC9783BC9783BC9783BC9783BC9783BC9783FBE8D6FBE7D4B584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FDF2E9FDF1E8FDF1E5FDEFE2FC
+                  EDE1FCECDEFBEADBFCE9D9FBE8D6B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+                  DCA987FDF5EDBC9783BC9783BC9783BC9783BC9783FCECDFFCEBDCFCE9DAB584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEF6F0FDF5EEFDF3EBFDF2E9FD
+                  F1E8FCF0E4FCEFE2FCEDDFFCEBDDB58484FF00FFFF00FFFF00FFFF00FFFF00FF
+                  DCA987FEF8F2BC9783BC9783BC9783BC9783BC9783BC9783FCEFE2FCEDE0B584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEFAF6FEF9F4FEF7F1FEF5EFFD
+                  F5EDFDF2E8FDF1E8FDF1E7FDF1E3B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+                  DCA987DCA987DCA987DCA987DCA987DEAB88DCA987DCA987DCA987DCA987B584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                }
+                OnClick = TileSetNameClick
+              end
+              object Label19: TLabel
+                Left = 16
+                Top = 72
+                Width = 86
+                Height = 13
+                Caption = 'Current Tile Layer:'
+              end
+              object TileSetName: TPanel
+                Left = 16
+                Top = 8
+                Width = 113
+                Height = 21
+                Hint = 'Currently choosen tile set'
+                Alignment = taLeftJustify
+                BevelInner = bvLowered
+                BevelOuter = bvNone
+                BorderStyle = bsSingle
+                Caption = '<select and move>'
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 0
+                OnClick = TileSetNameClick
+              end
+              object DeleteUnderlyingTileCheck: TCheckBox
+                Left = 16
+                Top = 40
+                Width = 113
+                Height = 17
+                Hint = 'When adding an instance, delete the current instance at the same position'
+                Caption = 'Delete &underlying'
+                Checked = True
+                ParentShowHint = False
+                ShowHint = True
+                State = cbChecked
+                TabOrder = 1
+                OnClick = DeleteUnderlyingTileCheckClick
+              end
+              object LayerList: TComboBox
+                Left = 16
+                Top = 88
+                Width = 137
+                Height = 21
+                Style = csDropDownList
+                TabOrder = 2
+                OnChange = LayerListChange
+              end
+              object AddLayerBtn: TBitBtn
+                Left = 16
+                Top = 119
+                Width = 65
+                Height = 25
+                Hint = 'Add a tile layer at a particular depth'
+                Caption = 'Add'
+                Glyph.Data = {
+                  36040000424D3604000000000000360000002800000010000000100000000100
+                  2000000000000004000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000006B00FF006B00FF006B00FF006B
+                  00FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000108421FF10AD29FF08AD18FF006B
+                  00FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000108421FF10AD29FF08AD18FF006B
+                  00FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000108421FF18B531FF10AD29FF006B
+                  00FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000108421FF21BD42FF18B531FF006B
+                  00FF000000000000000000000000000000000000000000000000000000001084
+                  21FF108421FF108421FF108421FF108421FF108421FF29C652FF21BD42FF006B
+                  00FF006B00FF006B00FF006B00FF006B00FF006B00FF00000000000000001084
+                  21FF4AE77BFF42DE73FF39D673FF31D66BFF31CE63FF29C65AFF29C652FF21BD
+                  42FF18B531FF10AD29FF10AD21FF10AD21FF108421FF00000000000000001084
+                  21FF4AEF84FF4AE77BFF42DE73FF39D673FF39D66BFF31CE63FF29C65AFF29C6
+                  52FF21BD42FF18B531FF10AD29FF10AD29FF108421FF00000000000000001084
+                  21FF108421FF108421FF108421FF108421FF108421FF39D66BFF31CE63FF1084
+                  21FF108421FF108421FF108421FF108421FF108421FF00000000000000000000
+                  000000000000000000000000000000000000108421FF39D673FF39D66BFF1084
+                  21FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000108421FF42DE73FF39D673FF1084
+                  21FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000108421FF4AE77BFF42DE73FF1084
+                  21FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000108421FF52EF84FF4AE77BFF1084
+                  21FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000108421FF108421FF108421FF1084
+                  21FF000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000
+                }
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 3
+                OnClick = AddLayerBtnClick
+              end
+              object DeleteLayerBtn: TBitBtn
+                Left = 88
+                Top = 119
+                Width = 65
+                Height = 25
+                Hint = 'Delete the currently selected layer'
+                Caption = 'Delete'
+                Glyph.Data = {
+                  36040000424D3604000000000000360000002800000010000000100000000100
+                  2000000000000004000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  00002900DEFF3929A5FF00000000000000000000000000000000000000000000
+                  000000000000000000006352B5FF2900DEFF0000000000000000000000000000
+                  00002900DEFF3108DEFF524A6BFF000000000000000000000000000000000000
+                  0000000000004229C6FF2900DEFF7B6BCEFF0000000000000000000000000000
+                  00008473EFFF2900DEFF3918D6FF5A5A5AFF0000000000000000000000000000
+                  00003918CEFF2900DEFFA59CC6FF000000000000000000000000000000000000
+                  0000000000007B63EFFF2900DEFF5239C6FF636363FF00000000000000003918
+                  CEFF2900DEFFA59CC6FF00000000000000000000000000000000000000000000
+                  000000000000000000007B63EFFF2900DEFF5231C6FF52525AFF3110C6FF2900
+                  D6FFA59CC6FF0000000000000000000000000000000000000000000000000000
+                  00000000000000000000000000007B5AEFFF2900DEFF2900D6FF2900D6FF0000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000002908DEFF2900DEFF4229C6FF7373
+                  73FF000000000000000000000000000000000000000000000000000000000000
+                  00000000000000000000000000003918CEFF2900DEFF735ACEFF3108E7FF5A39
+                  D6FF7B7B8CFF0000000000000000000000000000000000000000000000000000
+                  000000000000000000003918CEFF2900DEFF8C84BDFF00000000000000004218
+                  E7FF4A29DEFF7B739CFF00000000000000000000000000000000000000000000
+                  0000000000003910CEFF2900DEFF7363B5FF0000000000000000000000000000
+                  00005A42E7FF3108DEFF7B6BB5FF000000000000000000000000000000000000
+                  00003910CEFF2900DEFF5A42B5FF000000000000000000000000000000000000
+                  000000000000947BEFFF2900DEFF000000000000000000000000000000004218
+                  E7FF2900DEFF4229C6FF00000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000003110
+                  E7FF4A29E7FF0000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000
+                }
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 4
+                OnClick = DeleteLayerBtnClick
+              end
+              object ChangeLayerBtn: TBitBtn
+                Left = 48
+                Top = 151
+                Width = 65
+                Height = 25
+                Hint = 'Change the depth of the currently selected layer'
+                Caption = 'Change'
+                Glyph.Data = {
+                  36040000424D3604000000000000360000002800000010000000100000000100
+                  2000000000000004000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  000000000000CE5A18FFCE5A18FFCE5A18FFCE5A18FF00000000000000000000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  00000000000000000000CE5A18FFCE5A18FFCE5A18FF00000000000000000000
+                  000000000000CE5A18FF00000000000000000000000000000000000000000000
+                  000000000000CE5A18FFCE5A18FFCE5A18FFCE5A18FF00000000000000000000
+                  0000CE5A18FFCE5A18FFCE5A18FF000000000000000000000000000000000000
+                  0000CE5A18FFCE5A18FF00000000CE5A18FFCE5A18FF00000000000000000000
+                  00000000000000000000CE5A18FFCE5A18FF000000000000000000000000CE5A
+                  18FFCE5A18FF000000000000000000000000CE5A18FF00000000000000000000
+                  0000000000000000000000000000CE5A18FFCE5A18FF0000000000000000CE5A
+                  18FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000CE5A18FF00000000CE5A18FFCE5A
+                  18FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000CE5A18FFCE5A18FFCE5A18FF0000
+                  0000000000000000000000000000000000000000000000000000000000000000
+                  00000000000000000000000000000000000000000000CE5A18FFCE5A18FFCE5A
+                  18FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000CE5A18FFCE5A18FF00000000CE5A
+                  18FF000000000000000000000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000CE5A18FF0000000000000000CE5A
+                  18FFCE5A18FF000000000000000000000000000000000000000000000000CE5A
+                  18FF000000000000000000000000CE5A18FFCE5A18FF00000000000000000000
+                  0000CE5A18FFCE5A18FF0000000000000000000000000000000000000000CE5A
+                  18FFCE5A18FF00000000CE5A18FFCE5A18FF0000000000000000000000000000
+                  000000000000CE5A18FFCE5A18FFCE5A18FF000000000000000000000000CE5A
+                  18FFCE5A18FFCE5A18FFCE5A18FF000000000000000000000000000000000000
+                  00000000000000000000CE5A18FF00000000000000000000000000000000CE5A
+                  18FFCE5A18FFCE5A18FF00000000000000000000000000000000000000000000
+                  000000000000000000000000000000000000000000000000000000000000CE5A
+                  18FFCE5A18FFCE5A18FFCE5A18FF000000000000000000000000
+                }
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 5
+                OnClick = ChangeLayerBtnClick
+              end
             end
-            object YViewEdit: TSpinEdit
-              Left = 32
-              Height = 15
-              Top = 38
-              Width = 50
-              MaxValue = 999999
-              MinValue = -9999999
-              OnChange = YViewEditChange
-              ParentFont = False
+            object ScrollBox2: TScrollBox
+              Left = 0
+              Top = 0
+              Width = 221
+              Height = 220
+              Align = alClient
               TabOrder = 1
-            end
-            object WViewEdit: TSpinEdit
-              Left = 104
-              Height = 15
-              Top = 16
-              Width = 50
-              MaxValue = 999999
-              MinValue = 1
-              OnChange = WViewEditChange
-              ParentFont = False
-              TabOrder = 2
-              Value = 640
-            end
-            object HViewEdit: TSpinEdit
-              Left = 104
-              Height = 15
-              Top = 42
-              Width = 50
-              MaxValue = 999999
-              MinValue = 1
-              OnChange = HViewEditChange
-              ParentFont = False
-              TabOrder = 3
-              Value = 480
+              object TileImage: TImage
+                Left = 0
+                Top = 0
+                Width = 105
+                Height = 105
+                AutoSize = True
+                OnMouseDown = TileImageMouseDown
+                OnMouseMove = TileImageMouseMove
+              end
             end
           end
-          object PortGroup: TGroupBox
-            Left = 8
-            Height = 83
-            Top = 213
-            Width = 178
-            Caption = ' Port on Screen '
-            ClientHeight = 61
-            ClientWidth = 170
-            ParentFont = False
-            TabOrder = 4
-            object Label11: TLabel
-              Left = 8
-              Height = 17
-              Top = 12
-              Width = 17
-              Alignment = taRightJustify
-              AutoSize = False
-              Caption = 'X:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object Label12: TLabel
-              Left = 9
-              Height = 17
-              Top = 38
-              Width = 17
-              Alignment = taRightJustify
-              AutoSize = False
-              Caption = 'Y:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object Label13: TLabel
-              Left = 80
-              Height = 17
-              Top = 12
-              Width = 17
-              Alignment = taRightJustify
-              AutoSize = False
-              Caption = 'W:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object Label14: TLabel
-              Left = 81
-              Height = 17
-              Top = 38
-              Width = 17
-              Alignment = taRightJustify
-              AutoSize = False
-              Caption = 'H:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object XPortEdit: TSpinEdit
-              Left = 32
-              Height = 15
-              Top = 13
-              Width = 50
-              MaxValue = 999999
-              MinValue = -9999999
-              OnChange = XPortEditChange
-              ParentFont = False
-              TabOrder = 0
-            end
-            object YPortEdit: TSpinEdit
-              Left = 32
-              Height = 15
-              Top = 41
-              Width = 50
-              MaxValue = 999999
-              MinValue = -9999999
-              OnChange = YPortEditChange
-              ParentFont = False
-              TabOrder = 1
-            end
-            object WPortEdit: TSpinEdit
-              Left = 104
-              Height = 15
-              Top = 13
-              Width = 50
-              MaxValue = 999999
-              MinValue = 1
-              OnChange = WPortEditChange
-              ParentFont = False
-              TabOrder = 2
-              Value = 640
-            end
-            object HPortEdit: TSpinEdit
-              Left = 104
-              Height = 15
-              Top = 41
-              Width = 50
-              MaxValue = 999999
-              MinValue = 1
-              OnChange = HPortEditChange
-              ParentFont = False
-              TabOrder = 3
-              Value = 480
-            end
-          end
-          object ObjectGroup: TGroupBox
-            Left = 9
-            Height = 131
-            Top = 304
-            Width = 177
-            Caption = ' Object Following '
-            ClientHeight = 109
-            ClientWidth = 169
-            ParentFont = False
-            TabOrder = 5
-            object ViewObjectMenu: TSpeedButton
-              Left = 140
-              Height = 21
-              Top = 10
+        end
+        object TabBackgrounds: TTabSheet
+          Caption = '&backgrounds'
+          ImageIndex = 3
+          object Panel5: TPanel
+            Left = 0
+            Top = 0
+            Width = 221
+            Height = 404
+            Align = alClient
+            BevelInner = bvLowered
+            BevelOuter = bvLowered
+            FullRepaint = False
+            TabOrder = 0
+            object BackgroundMenu: TSpeedButton
+              Left = 130
+              Top = 220
               Width = 25
-              Color = clBtnFace
+              Height = 21
+              Flat = True
               Glyph.Data = {
                 36030000424D3603000000000000360000002800000010000000100000000100
                 18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
@@ -1212,115 +883,727 @@ object RoomForm: TRoomForm
                 84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
                 00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
               }
-              NumGlyphs = 0
-              OnClick = ViewObjectNameClick
-              ParentFont = False
+              OnClick = BackgroundNameClick
             end
-            object Label15: TLabel
+            object Label9: TLabel
+              Left = 48
+              Top = 32
+              Width = 27
+              Height = 13
+              Caption = 'Color:'
+            end
+            object BackgroundColor: TShape
+              Left = 80
+              Top = 32
+              Width = 73
+              Height = 17
+              Hint = 'Click to change the background color used'
+              ParentShowHint = False
+              ShowHint = True
+              OnMouseDown = BackgroundColorMouseDown
+            end
+            object DrawBackgroundColorCheck: TCheckBox
               Left = 8
-              Height = 18
-              Top = 49
-              Width = 35
-              Alignment = taRightJustify
-              Caption = 'Hbor:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
+              Top = 8
+              Width = 137
+              Height = 17
+              Hint = 'Indicates whether in each step the window should be cleared with the background color'
+              Caption = '&Draw background color'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 0
+              OnClick = DrawBackgroundColorCheckClick
             end
-            object Label16: TLabel
+            object BackgroundList: TListBox
               Left = 8
-              Height = 18
-              Top = 77
-              Width = 35
-              Alignment = taRightJustify
-              Caption = 'Vbor:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
+              Top = 56
+              Width = 145
+              Height = 113
+              Style = lbOwnerDrawFixed
+              ItemHeight = 13
+              TabOrder = 1
+              OnClick = BackgroundListClick
+              OnDrawItem = BackgroundListDrawItem
             end
-            object Label17: TLabel
-              Left = 87
-              Height = 18
-              Top = 49
-              Width = 28
-              Alignment = taRightJustify
-              Caption = 'Hsp:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object Label18: TLabel
-              Left = 87
-              Height = 18
-              Top = 77
-              Width = 29
-              Alignment = taRightJustify
-              Caption = 'Vsp:'
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-            end
-            object ViewObjectName: TPanel
+            object BackgroundName: TPanel
               Left = 8
+              Top = 220
+              Width = 121
               Height = 21
-              Hint = 'The object that must remain visible in the view'
-              Top = 10
-              Width = 125
+              Hint = 'Background image used'
               Alignment = taLeftJustify
               BevelInner = bvLowered
               BevelOuter = bvNone
               BorderStyle = bsSingle
-              Caption = '<no object>'
+              Caption = '<no image>'
               Color = clWhite
-              ParentColor = False
-              ParentFont = False
               ParentShowHint = False
-              TabOrder = 0
-              OnClick = ViewObjectNameClick
-            end
-            object HBorderEdit: TSpinEdit
-              Left = 46
-              Height = 15
-              Top = 49
-              Width = 50
-              MaxValue = 32000
-              OnChange = HBorderEditChange
-              ParentFont = False
-              TabOrder = 1
-            end
-            object VBorderEdit: TSpinEdit
-              Left = 46
-              Height = 15
-              Top = 76
-              Width = 50
-              MaxValue = 32000
-              OnChange = VBorderEditChange
-              ParentFont = False
-              TabOrder = 2
-            end
-            object HSpEdit: TSpinEdit
-              Left = 115
-              Height = 15
-              Top = 49
-              Width = 50
-              MaxValue = 32000
-              MinValue = -32000
-              OnChange = HSpEditChange
-              ParentFont = False
-              TabOrder = 3
-              Value = -1
-            end
-            object VSpEdit: TSpinEdit
-              Left = 115
-              Height = 15
-              Top = 76
-              Width = 50
-              MaxValue = 32000
-              MinValue = -32000
-              OnChange = VSpEditChange
-              ParentFont = False
+              ShowHint = True
               TabOrder = 4
-              Value = -1
+              OnClick = BackgroundNameClick
+            end
+            object StaticText3: TStaticText
+              Left = 40
+              Top = 328
+              Width = 65
+              Height = 17
+              Alignment = taRightJustify
+              AutoSize = False
+              Caption = 'Hor. S&peed:'
+              FocusControl = HSpeedEdit
+              TabOrder = 11
+            end
+            object StaticText5: TStaticText
+              Left = 40
+              Top = 352
+              Width = 65
+              Height = 17
+              Alignment = taRightJustify
+              AutoSize = False
+              Caption = 'Vert. Sp&eed:'
+              FocusControl = VSpeedEdit
+              TabOrder = 12
+            end
+            object HSpeedEdit: TValueEdit
+              Left = 112
+              Top = 326
+              Width = 41
+              Height = 21
+              Hint = 'The horizontal scrolling speed'
+              Color = clWhite
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 9
+              Text = '0'
+              OnChange = HSpeedEditChange
+              Value = 0
+              MinValue = -999
+              MaxValue = 999
+              NormalColor = clWhite
+              ErrorColor = clRed
+            end
+            object VSpeedEdit: TValueEdit
+              Left = 112
+              Top = 350
+              Width = 41
+              Height = 21
+              Hint = 'The vertical scrolling speed'
+              Color = clWhite
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 10
+              Text = '0'
+              OnChange = VSpeedEditChange
+              Value = 0
+              MinValue = -999
+              MaxValue = 999
+              NormalColor = clWhite
+              ErrorColor = clRed
+            end
+            object StaticText6: TStaticText
+              Left = 88
+              Top = 248
+              Width = 17
+              Height = 17
+              Alignment = taRightJustify
+              AutoSize = False
+              Caption = '&X:'
+              FocusControl = XValueEdit
+              TabOrder = 13
+            end
+            object XValueEdit: TValueEdit
+              Left = 112
+              Top = 246
+              Width = 41
+              Height = 21
+              Hint = 'The horizontal position of the image'
+              Color = clWhite
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 7
+              Text = '0'
+              OnChange = XValueEditChange
+              Value = 0
+              MinValue = 0
+              MaxValue = 0
+              NormalColor = clWhite
+              ErrorColor = clRed
+            end
+            object StaticText7: TStaticText
+              Left = 80
+              Top = 272
+              Width = 25
+              Height = 17
+              Alignment = taRightJustify
+              AutoSize = False
+              Caption = '&Y:'
+              FocusControl = YValueEdit
+              TabOrder = 14
+            end
+            object YValueEdit: TValueEdit
+              Left = 112
+              Top = 270
+              Width = 41
+              Height = 21
+              Hint = 'The vertical position of the image'
+              Color = clWhite
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 8
+              Text = '0'
+              OnChange = YValueEditChange
+              Value = 0
+              MinValue = 0
+              MaxValue = 0
+              NormalColor = clWhite
+              ErrorColor = clRed
+            end
+            object HTiledBtn: TCheckBox
+              Left = 8
+              Top = 248
+              Width = 65
+              Height = 17
+              Hint = 'Tile the image horizontally'
+              Caption = 'Tile &Hor.'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 5
+              OnClick = HTiledBtnClick
+            end
+            object VTiledBtn: TCheckBox
+              Left = 8
+              Top = 272
+              Width = 65
+              Height = 17
+              Hint = 'Tile the image vertically'
+              Caption = 'Tile &Vert.'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 6
+              OnClick = VTiledBtnClick
+            end
+            object ForegroundCheck: TCheckBox
+              Left = 8
+              Top = 200
+              Width = 113
+              Height = 17
+              Hint = 'Indicates whether the background is actually a foreground'
+              Caption = '&Foreground image'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 3
+              OnClick = ForegroundCheckClick
+            end
+            object VisibleCheck: TCheckBox
+              Left = 8
+              Top = 176
+              Width = 137
+              Height = 17
+              Hint = 'Indicates whether the background is visible when the room starts'
+              Caption = 'V&isible when room starts'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 2
+              OnClick = VisibleCheckClick
+            end
+            object StretchBtn: TCheckBox
+              Left = 8
+              Top = 296
+              Width = 65
+              Height = 17
+              Hint = 'Stretch the background to fill the whole room'
+              Caption = 'Stretch'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 15
+              OnClick = StretchBtnClick
+            end
+          end
+        end
+        object TabViews: TTabSheet
+          Caption = '&views'
+          ImageIndex = 4
+          object Panel6: TPanel
+            Left = 0
+            Top = 0
+            Width = 221
+            Height = 404
+            Align = alClient
+            BevelInner = bvLowered
+            BevelOuter = bvLowered
+            FullRepaint = False
+            TabOrder = 0
+            object EnableViewsCheck: TCheckBox
+              Left = 7
+              Top = 8
+              Width = 138
+              Height = 17
+              Hint = 'Whether to enable different views in the game'
+              Caption = 'Enable the use of Views'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 0
+              OnClick = EnableViewsCheckClick
+            end
+            object ViewList: TListBox
+              Left = 7
+              Top = 53
+              Width = 154
+              Height = 65
+              Style = lbOwnerDrawFixed
+              ItemHeight = 13
+              TabOrder = 1
+              OnClick = ViewListClick
+              OnDrawItem = ViewListDrawItem
+            end
+            object ViewDefined: TCheckBox
+              Left = 7
+              Top = 125
+              Width = 137
+              Height = 17
+              Hint = 'Indicates whether the view is visible when the room starts'
+              Caption = 'Visible when room starts'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 2
+              OnClick = ViewDefinedClick
+            end
+            object ViewGroup: TGroupBox
+              Left = 8
+              Top = 149
+              Width = 153
+              Height = 65
+              Caption = 'View in room '
+              TabOrder = 3
+              object Label5: TLabel
+                Left = 6
+                Top = 26
+                Width = 17
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'Y:'
+                Layout = tlCenter
+              end
+              object Label6: TLabel
+                Left = 78
+                Top = 2
+                Width = 17
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'W:'
+                Layout = tlCenter
+              end
+              object Label7: TLabel
+                Left = 78
+                Top = 26
+                Width = 17
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'H:'
+                Layout = tlCenter
+              end
+              object Label4: TLabel
+                Left = 6
+                Top = 2
+                Width = 17
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'X:'
+                Layout = tlCenter
+              end
+              object XViewEdit: TValueEdit
+                Left = 30
+                Top = 0
+                Width = 33
+                Height = 21
+                Hint = 'X position of the view in the room'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 0
+                Text = '0'
+                OnChange = XViewEditChange
+                Value = 0
+                MinValue = 0
+                MaxValue = 999999
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object YViewEdit: TValueEdit
+                Left = 29
+                Top = 24
+                Width = 33
+                Height = 21
+                Hint = 'Y position of the view in the room'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 1
+                Text = '0'
+                OnChange = YViewEditChange
+                Value = 0
+                MinValue = 0
+                MaxValue = 999999
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object HViewEdit: TValueEdit
+                Left = 101
+                Top = 24
+                Width = 33
+                Height = 21
+                Hint = 'Height of the view on the screen'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 3
+                Text = '480'
+                OnChange = HViewEditChange
+                Value = 480
+                MinValue = 1
+                MaxValue = 999999
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object WViewEdit: TValueEdit
+                Left = 102
+                Top = 0
+                Width = 33
+                Height = 21
+                Hint = 'Width of the view on the screen'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 2
+                Text = '640'
+                OnChange = WViewEditChange
+                Value = 640
+                MinValue = 1
+                MaxValue = 999999
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+            end
+            object PortGroup: TGroupBox
+              Left = 8
+              Top = 221
+              Width = 153
+              Height = 65
+              Caption = ' Port on screen '
+              TabOrder = 4
+              object Label11: TLabel
+                Left = 6
+                Top = 2
+                Width = 17
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'X:'
+                Layout = tlCenter
+              end
+              object Label12: TLabel
+                Left = 6
+                Top = 26
+                Width = 17
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'Y:'
+                Layout = tlCenter
+              end
+              object Label13: TLabel
+                Left = 78
+                Top = 2
+                Width = 17
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'W:'
+                Layout = tlCenter
+              end
+              object Label14: TLabel
+                Left = 78
+                Top = 26
+                Width = 17
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'H:'
+                Layout = tlCenter
+              end
+              object XPortEdit: TValueEdit
+                Left = 30
+                Top = 0
+                Width = 33
+                Height = 21
+                Hint = 'X position of the view on the screen'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 0
+                Text = '0'
+                OnChange = XPortEditChange
+                Value = 0
+                MinValue = 0
+                MaxValue = 999999
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object YPortEdit: TValueEdit
+                Left = 29
+                Top = 24
+                Width = 33
+                Height = 21
+                Hint = 'Y position of the view on the screen'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 1
+                Text = '0'
+                OnChange = YPortEditChange
+                Value = 0
+                MinValue = 0
+                MaxValue = 999999
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object HPortEdit: TValueEdit
+                Left = 101
+                Top = 24
+                Width = 33
+                Height = 21
+                Hint = 'Height of the view on the screen'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 3
+                Text = '480'
+                OnChange = HPortEditChange
+                Value = 480
+                MinValue = 1
+                MaxValue = 999999
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object WPortEdit: TValueEdit
+                Left = 102
+                Top = 0
+                Width = 33
+                Height = 21
+                Hint = 'Width of the view on the screen'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 2
+                Text = '640'
+                OnChange = WPortEditChange
+                Value = 640
+                MinValue = 1
+                MaxValue = 999999
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+            end
+            object ObjectGroup: TGroupBox
+              Left = 8
+              Top = 293
+              Width = 153
+              Height = 97
+              Caption = ' Object following '
+              TabOrder = 5
+              object ViewObjectMenu: TSpeedButton
+                Left = 119
+                Top = 5
+                Width = 25
+                Height = 21
+                Flat = True
+                Glyph.Data = {
+                  36030000424D3603000000000000360000002800000010000000100000000100
+                  18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FF946952946952FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+                  00FFFF00FFFF00FFFF00FF946952946952FFFFFF946952FF00FFFF00FFFF00FF
+                  AE7B6EB58484B58484B58484B58484B58484B58484B58484946952FFFFFFFFFF
+                  FF946952FF00FFFF00FFFF00FFFF00FFB58272FBE8D7FBE8D4FBE6D3FBE4D0FB
+                  E2CDFBE2CCFBE0C9946952FFFFFFFFFFFFFFFFFF946952FF00FFFF00FFFF00FF
+                  BB8875FCEADABC9783BC9783BC9783BC9783BC9783BC9783946952FFFFFFFFFF
+                  FF946952FF00FFFF00FFFF00FFFF00FFC28F79C56A31C56A31C56A31C56A31C5
+                  6A31C56A31C56A31946952FFFFFF946952FF00FFFF00FFFF00FFFF00FFFF00FF
+                  C8957CC56A31EFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEF946952946952B584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFCF9C80C56A31C56A31C56A31C56A31C5
+                  6A31C56A31C56A31C56A31C56A31B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+                  D5A283FDF1E7BC9783BC9783BC9783BC9783BC9783BC9783FBE8D6FBE7D4B584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FDF2E9FDF1E8FDF1E5FDEFE2FC
+                  EDE1FCECDEFBEADBFCE9D9FBE8D6B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+                  DCA987FDF5EDBC9783BC9783BC9783BC9783BC9783FCECDFFCEBDCFCE9DAB584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEF6F0FDF5EEFDF3EBFDF2E9FD
+                  F1E8FCF0E4FCEFE2FCEDDFFCEBDDB58484FF00FFFF00FFFF00FFFF00FFFF00FF
+                  DCA987FEF8F2BC9783BC9783BC9783BC9783BC9783BC9783FCEFE2FCEDE0B584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFDCA987FEFAF6FEF9F4FEF7F1FEF5EFFD
+                  F5EDFDF2E8FDF1E8FDF1E7FDF1E3B58484FF00FFFF00FFFF00FFFF00FFFF00FF
+                  DCA987DCA987DCA987DCA987DCA987DEAB88DCA987DCA987DCA987DCA987B584
+                  84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                }
+                OnClick = ViewObjectNameClick
+              end
+              object Label15: TLabel
+                Left = 6
+                Top = 34
+                Width = 25
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'Hbor:'
+                Layout = tlCenter
+              end
+              object Label16: TLabel
+                Left = 6
+                Top = 58
+                Width = 25
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'Vbor:'
+                Layout = tlCenter
+              end
+              object Label17: TLabel
+                Left = 78
+                Top = 34
+                Width = 25
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'Hsp:'
+                Layout = tlCenter
+              end
+              object Label18: TLabel
+                Left = 78
+                Top = 58
+                Width = 25
+                Height = 17
+                Alignment = taRightJustify
+                AutoSize = False
+                Caption = 'Vsp:'
+                Layout = tlCenter
+              end
+              object VBorderEdit: TValueEdit
+                Left = 37
+                Top = 56
+                Width = 33
+                Height = 21
+                Hint = 'Vertical border to keep around the visible object (in pixels)'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 2
+                Text = '32'
+                OnChange = VBorderEditChange
+                Value = 32
+                MinValue = 0
+                MaxValue = 32000
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object HBorderEdit: TValueEdit
+                Left = 38
+                Top = 32
+                Width = 33
+                Height = 21
+                Hint = 'Horizontal border to keep around the visible object (in pixels)'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 1
+                Text = '32'
+                OnChange = HBorderEditChange
+                Value = 32
+                MinValue = 0
+                MaxValue = 32000
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object HSpEdit: TValueEdit
+                Left = 110
+                Top = 32
+                Width = 33
+                Height = 21
+                Hint = 'Maximal horizontal movement per step'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 3
+                Text = '-1'
+                OnChange = HSpEditChange
+                Value = -1
+                MinValue = -1
+                MaxValue = 32000
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object VSpEdit: TValueEdit
+                Left = 109
+                Top = 56
+                Width = 33
+                Height = 21
+                Hint = 'Maximal vertical movement per step'
+                AutoSize = False
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 4
+                Text = '-1'
+                OnChange = VSpEditChange
+                Value = -1
+                MinValue = -1
+                MaxValue = 32000
+                NormalColor = clWhite
+                ErrorColor = clRed
+              end
+              object ViewObjectName: TPanel
+                Left = 6
+                Top = 5
+                Width = 113
+                Height = 21
+                Hint = 'The object that must remain visible in the view'
+                Alignment = taLeftJustify
+                BevelInner = bvLowered
+                BevelOuter = bvNone
+                BorderStyle = bsSingle
+                Caption = '<no object>'
+                Color = clWhite
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 0
+                OnClick = ViewObjectNameClick
+              end
+            end
+            object ClearViewBackground: TCheckBox
+              Left = 7
+              Top = 30
+              Width = 202
+              Height = 17
+              Hint = 'Clear view with background colour'
+              Caption = 'Clear Background with Window Colour'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 6
+              OnClick = ClearViewBackgroundClick
             end
           end
         end
@@ -1329,175 +1612,204 @@ object RoomForm: TRoomForm
   end
   object ToolBar1: TToolBar
     Left = 0
-    Height = 29
     Top = 0
-    Width = 869
+    Width = 972
+    Height = 26
     AutoSize = True
-    ButtonHeight = 25
-    ButtonWidth = 25
     Caption = 'ToolBar1'
     EdgeBorders = [ebLeft, ebTop, ebRight, ebBottom]
     Images = ImagesForm.ToolbarImages
     Indent = 3
-    ParentFont = False
-    ParentShowHint = False
-    ShowHint = True
     TabOrder = 2
-    object Label1: TLabel
-      Left = 221
-      Height = 18
-      Top = 2
-      Width = 61
-      Caption = '  Snap &X: '
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object Label2: TLabel
-      Left = 332
-      Height = 18
-      Top = 2
-      Width = 61
-      Caption = '  Snap &Y: '
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
     object OKBtn: TToolButton
-      Left = 5
+      Left = 3
+      Top = 0
       Hint = 'Close the form, saving the changes'
-      Top = 2
       Caption = 'OKBtn'
       ImageIndex = 18
-      OnClick = OKBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = OKBtnClick
     end
     object ToolButton3: TToolButton
-      Left = 30
-      Top = 2
+      Left = 26
+      Top = 0
       Width = 8
       Caption = 'ToolButton3'
       ImageIndex = 1
       Style = tbsSeparator
     end
     object UndoBtn: TToolButton
-      Left = 38
+      Left = 34
+      Top = 0
       Hint = 'Undo the last change in the room'
-      Top = 2
       Caption = 'Undo'
       ImageIndex = 4
-      OnClick = UndoBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = UndoBtnClick
     end
     object ToolButton4: TToolButton
-      Left = 63
-      Top = 2
+      Left = 57
+      Top = 0
       Width = 8
       Caption = 'ToolButton4'
       ImageIndex = 42
       Style = tbsSeparator
     end
     object ClearBtn: TToolButton
-      Left = 71
+      Left = 65
+      Top = 0
       Hint = 'Clear all instances from the room'
-      Top = 2
       Caption = 'ClearBtn'
       ImageIndex = 0
-      OnClick = ClearBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = ClearBtnClick
     end
     object ShiftBtn: TToolButton
-      Left = 96
-      Top = 2
+      Left = 88
+      Top = 0
       Caption = 'ShiftBtn'
       ImageIndex = 21
-      OnClick = ShiftBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = ShiftBtnClick
     end
     object SortXBtn: TToolButton
-      Left = 121
-      Top = 2
+      Left = 111
+      Top = 0
       Caption = 'SortXBtn'
       ImageIndex = 83
-      OnClick = SortXBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = SortXBtnClick
     end
     object SortYBtn: TToolButton
-      Left = 146
-      Top = 2
+      Left = 134
+      Top = 0
       Caption = 'SortYBtn'
       ImageIndex = 82
-      OnClick = SortYBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = SortYBtnClick
     end
     object LockAllBtn: TToolButton
-      Left = 171
-      Top = 2
+      Left = 157
+      Top = 0
       Caption = 'LockAllBtn'
       ImageIndex = 62
-      OnClick = LockAllBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = LockAllBtnClick
     end
     object UnlockAllBtn: TToolButton
-      Left = 196
-      Top = 2
+      Left = 180
+      Top = 0
       Caption = 'UnlockAllBtn'
       ImageIndex = 88
-      OnClick = UnlockAllBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = UnlockAllBtnClick
+    end
+    object Label1: TLabel
+      Left = 203
+      Top = 0
+      Width = 47
+      Height = 22
+      Caption = '  Snap &X: '
+      FocusControl = HSnapValue
+      Layout = tlCenter
+    end
+    object HSnapValue: TValueEdit
+      Left = 250
+      Top = 0
+      Width = 29
+      Height = 22
+      Hint = 'The horizontal snap distance'
+      Color = clWhite
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+      Text = '16'
+      OnChange = HSnapValueChange
+      Value = 16
+      MinValue = 1
+      MaxValue = 999
+      NormalColor = clWhite
+      ErrorColor = clRed
+    end
+    object Label2: TLabel
+      Left = 279
+      Top = 0
+      Width = 47
+      Height = 22
+      Caption = '  Snap &Y: '
+      FocusControl = VSnapValue
+      Layout = tlCenter
+    end
+    object VSnapValue: TValueEdit
+      Left = 326
+      Top = 0
+      Width = 28
+      Height = 22
+      Hint = 'The vertical snap distance'
+      Color = clWhite
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+      Text = '16'
+      OnChange = VSnapValueChange
+      Value = 16
+      MinValue = 1
+      MaxValue = 999
+      NormalColor = clWhite
+      ErrorColor = clRed
     end
     object ToolButton1: TToolButton
-      Left = 443
-      Top = 2
-      Width = 4
+      Left = 354
+      Top = 0
+      Width = 8
       Caption = 'ToolButton1'
       ImageIndex = 26
       Style = tbsDivider
     end
     object GridBtn: TToolButton
-      Left = 447
+      Left = 362
+      Top = 0
       Hint = 'Toggle the showing of the grid'
-      Top = 2
       AllowAllUp = True
       Caption = 'Grid'
       ImageIndex = 25
-      OnClick = GridBtnClick
       ParentShowHint = False
       ShowHint = True
       Style = tbsCheck
+      OnClick = GridBtnClick
     end
     object IsometricBtn: TToolButton
-      Left = 472
+      Left = 385
+      Top = 0
       Hint = 'Turn the grid into an isometric grid'
-      Top = 2
       AllowAllUp = True
       Caption = 'IsometricBtn'
       ImageIndex = 89
-      OnClick = IsometricBtnClick
       ParentShowHint = False
       ShowHint = True
       Style = tbsCheck
+      OnClick = IsometricBtnClick
     end
     object ToolButton2: TToolButton
-      Left = 497
-      Top = 2
+      Left = 408
+      Top = 0
       Width = 8
       Caption = 'ToolButton2'
       ImageIndex = 26
       Style = tbsSeparator
     end
     object ShowBtn: TToolButton
-      Left = 505
+      Left = 416
+      Top = 0
       Hint = 'Click to indicate which aspects of the room you want to see'
-      Top = 2
       Caption = 'ShowBtn'
       DropdownMenu = ShowMenu
       ImageIndex = 40
@@ -1505,63 +1817,52 @@ object RoomForm: TRoomForm
       ShowHint = True
       Style = tbsDropDown
     end
-    object HSnapValue: TSpinEdit
-      Left = 282
-      Height = 15
-      Hint = 'The horizontal snap distance'
-      Top = 2
-      Width = 50
-      MaxValue = 999
-      MinValue = 1
-      OnChange = HSnapValueChange
-      ParentFont = False
-      TabOrder = 0
-      Value = 16
+    object ToolButton8: TToolButton
+      Left = 454
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton8'
+      ImageIndex = 93
+      Style = tbsSeparator
     end
-    object VSnapValue: TSpinEdit
-      Left = 393
-      Height = 15
-      Hint = 'The vertical snap distance'
-      Top = 2
-      Width = 50
-      MaxValue = 999
-      MinValue = 1
-      OnChange = VSnapValueChange
-      ParentFont = False
-      TabOrder = 1
-      Value = 16
+    object ZoomOutButton: TToolButton
+      Left = 462
+      Top = 0
+      Hint = 'Zoom out'
+      Caption = 'ZoomOutButton'
+      ImageIndex = 91
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = ZoomOutButtonClick
+    end
+    object NoZoomButton: TToolButton
+      Left = 485
+      Top = 0
+      Hint = 'Reset the zoom'
+      Caption = 'NoZoomButton'
+      ImageIndex = 105
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = NoZoomButtonClick
+    end
+    object ZoomInButton: TToolButton
+      Left = 508
+      Top = 0
+      Hint = 'Zoom in'
+      Caption = 'ZoomInButton'
+      ImageIndex = 92
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = ZoomInButtonClick
     end
   end
   object ColorDialog1: TColorDialog
-    Color = clBlack
-    CustomColors.Strings = (
-      'ColorA=000000'
-      'ColorB=000080'
-      'ColorC=008000'
-      'ColorD=008080'
-      'ColorE=800000'
-      'ColorF=800080'
-      'ColorG=808000'
-      'ColorH=808080'
-      'ColorI=C0C0C0'
-      'ColorJ=0000FF'
-      'ColorK=00FF00'
-      'ColorL=00FFFF'
-      'ColorM=FF0000'
-      'ColorN=FF00FF'
-      'ColorO=FFFF00'
-      'ColorP=FFFFFF'
-      'ColorQ=C0DCC0'
-      'ColorR=F0CAA6'
-      'ColorS=F0FBFF'
-      'ColorT=A4A0A0'
-    )
-    left = 192
-    top = 320
+    Left = 192
+    Top = 320
   end
   object ShowMenu: TPopupMenu
-    left = 440
-    top = 40
+    Left = 512
+    Top = 96
     object ShowObjects1: TMenuItem
       Caption = 'Show Objects'
       Checked = True
@@ -1590,20 +1891,45 @@ object RoomForm: TRoomForm
       Caption = 'Show Views'
       OnClick = ShowGrid1Click
     end
+    object ShowInvisible1: TMenuItem
+      Tag = 6
+      Caption = 'Show Invisible Objects'
+      Checked = True
+      OnClick = ShowGrid1Click
+    end
+    object ShowCreationCodeToolTip1: TMenuItem
+      Tag = 7
+      Caption = 'Show Creation Code ToolTip'
+      Checked = True
+      OnClick = ShowGrid1Click
+    end
+    object ShowObjectswithnosprites1: TMenuItem
+      Tag = 8
+      Caption = 'Show Objects with no sprites'
+      Checked = True
+      OnClick = ShowGrid1Click
+    end
   end
   object ObjectPopup: TPopupMenu
     OnPopup = ObjectPopupPopup
-    left = 404
-    top = 40
+    Left = 436
+    Top = 96
     object ObjectDelete1: TMenuItem
       Caption = 'Delete'
       OnClick = ObjectDelete1Click
     end
     object ObjectDeleteAll1: TMenuItem
-      Caption = 'Delete All'
+      Caption = 'Delete All Objects Under Cursor'
       OnClick = ObjectDeleteAll1Click
     end
     object N4: TMenuItem
+      Caption = '-'
+    end
+    object EditObject1: TMenuItem
+      Caption = 'Edit Object'
+      OnClick = EditObject1Click
+    end
+    object N5: TMenuItem
       Caption = '-'
     end
     object ChangePosition1: TMenuItem
@@ -1642,14 +1968,14 @@ object RoomForm: TRoomForm
   end
   object TilePopup: TPopupMenu
     OnPopup = TilePopupPopup
-    left = 372
-    top = 40
+    Left = 372
+    Top = 96
     object TileDelete1: TMenuItem
       Caption = 'Delete'
       OnClick = TileDelete1Click
     end
     object TileDeleteAll1: TMenuItem
-      Caption = 'Delete All'
+      Caption = 'Delete All Tiles Under Cursor'
       OnClick = TileDeleteAll1Click
     end
     object MenuItem3: TMenuItem
@@ -1670,5 +1996,9 @@ object RoomForm: TRoomForm
       Caption = 'Locked'
       OnClick = TileLocked1Click
     end
+  end
+  object ScreenTipsManager1: TScreenTipsManager
+    Left = 160
+    Top = 432
   end
 end

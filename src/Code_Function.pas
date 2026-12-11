@@ -137,11 +137,21 @@ begin
   Function_Add('action_if_next_room', 0);
   Function_Add('action_set_alarm', 2);
   Function_Add('action_sleep', 2);
-  Function_Add('action_set_timeline', 2);
+  Function_Add('action_timeline_set', 4);
+  Function_Add('action_timeline_start', 0);
+  Function_Add('action_timeline_pause', 0);
+  Function_Add('action_timeline_stop', 0);
   Function_Add('action_set_timeline_position', 1);
+  Function_Add('action_set_timeline_speed', 1);
+  Function_Add('action_set_timeline', 2);
   Function_Add('action_message', 1);
   Function_Add('action_show_info', 0);
   Function_Add('action_show_video', 3);
+  Function_Add('action_splash_text', 1);
+  Function_Add('action_splash_image', 1);
+  Function_Add('action_splash_web', 2);
+  Function_Add('action_splash_video', 2);
+  Function_Add('action_splash_settings', 5);
   Function_Add('action_end_game', 0);
   Function_Add('action_restart_game', 0);
   Function_Add('action_save_game', 1);
@@ -305,6 +315,9 @@ begin
   Function_Add('is_real', 1);
   Function_Add('is_string', 1);
   Function_Add('random', 1);
+  Function_Add('random_range', 2);
+  Function_Add('irandom', 1);
+  Function_Add('irandom_range', 2);
   Function_Add('random_set_seed', 1);
   Function_Add('random_get_seed', 0);
   Function_Add('randomize', 0);
@@ -338,15 +351,20 @@ begin
   Function_Add('max3', 3);
   Function_Add('mean', -1);
   Function_Add('median', -1);
+  Function_Add('clamp', 3);
+  Function_Add('lerp', 3);
   Function_Add('real', 1);
   Function_Add('string', 1);
   Function_Add('string_format', 3);
   Function_Add('chr', 1);
+  Function_Add('ansi_char', 1);
   Function_Add('ord', 1);
   Function_Add('string_length', 1);
+  Function_Add('string_byte_length', 1);
   Function_Add('string_pos', 2);
   Function_Add('string_copy', 3);
   Function_Add('string_char_at', 2);
+  Function_Add('string_byte_at', 2);
   Function_Add('string_delete', 3);
   Function_Add('string_insert', 3);
   Function_Add('string_lower', 1);
@@ -358,13 +376,16 @@ begin
   Function_Add('string_replace', 3);
   Function_Add('string_replace_all', 3);
   Function_Add('string_count', 2);
+  Function_Add('dot_product', 4);
+  Function_Add('dot_product_3d', 6);
+  Function_Add('point_distance_3d', 6);
   Function_Add('point_distance', 4);
   Function_Add('point_direction', 4);
   Function_Add('lengthdir_x', 2);
   Function_Add('lengthdir_y', 2);
 end;
 
-procedure InitGraphicFunctions;
+procedure InitGraphicsFunctions;
 begin
   Function_Add('display_get_width', 0);
   Function_Add('display_get_height', 0);
@@ -375,7 +396,7 @@ begin
   Function_Add('display_set_frequency', 1);
   Function_Add('display_set_all', 4);
   Function_Add('display_test_all', 4);
-  Function_Add('display_reset', 0);
+  Function_Add('display_reset', 1);
   Function_Add('display_mouse_get_x', 0);
   Function_Add('display_mouse_get_y', 0);
   Function_Add('display_mouse_set', 2);
@@ -499,7 +520,9 @@ begin
   Function_Add('draw_text_ext_color', 10);
   Function_Add('draw_text_transformed_color', 11);
   Function_Add('draw_text_ext_transformed_color', 13);
+  Function_Add('draw_self', 0);
   Function_Add('draw_sprite', 4);
+  Function_Add('draw_sprite_pos', 11);
   Function_Add('draw_sprite_ext', 9);
   Function_Add('draw_sprite_stretched', 6);
   Function_Add('draw_sprite_stretched_ext', 8);
@@ -574,13 +597,14 @@ begin
   Function_Add('surface_copy_part', 8);
 end;
 
-procedure Init3DFunctions;
+procedure InitD3DFunctions;
 begin
   Function_Add('d3d_start', 0);
   Function_Add('d3d_end', 0);
   Function_Add('d3d_set_perspective', 1);
   Function_Add('d3d_set_hidden', 1);
   Function_Add('d3d_set_depth', 1);
+  Function_Add('d3d_set_zwriteenable', 1);
   Function_Add('d3d_set_lighting', 1);
   Function_Add('d3d_set_shading', 1);
   Function_Add('d3d_set_fog', 4);
@@ -625,6 +649,7 @@ begin
   Function_Add('d3d_transform_stack_pop', 0);
   Function_Add('d3d_transform_stack_top', 0);
   Function_Add('d3d_transform_stack_discard', 0);
+  Function_Add('d3d_light_define_ambient', 1);
   Function_Add('d3d_light_define_direction', 5);
   Function_Add('d3d_light_define_point', 6);
   Function_Add('d3d_light_enable', 2);
@@ -698,12 +723,13 @@ begin
   Function_Add('MCI_command', 1);
 end;
 
-procedure InitInteractionFunctions;
+procedure InitInterfaceFunctions;
 begin
   Function_Add('splash_set_caption', 1);
   Function_Add('splash_set_fullscreen', 1);
   Function_Add('splash_set_border', 1);
   Function_Add('splash_set_size', 2);
+  Function_Add('splash_set_position', 2);
   Function_Add('splash_set_adapt', 1);
   Function_Add('splash_set_top', 1);
   Function_Add('splash_set_color', 1);
@@ -713,8 +739,10 @@ begin
   Function_Add('splash_set_interrupt', 1);
   Function_Add('splash_set_stop_key', 1);
   Function_Add('splash_set_stop_mouse', 1);
+  Function_Add('splash_set_close_button', 1);
   Function_Add('splash_show_video', 2);
   Function_Add('splash_show_text', 2);
+  Function_Add('splash_show_web', 2);
   Function_Add('splash_show_image', 2);
   Function_Add('show_image', 3);
   Function_Add('show_video', 3);
@@ -745,6 +773,7 @@ begin
   Function_Add('message_text_font', 4);
   Function_Add('message_button_font', 4);
   Function_Add('message_input_font', 4);
+  Function_Add('message_text_charset', 2);
   Function_Add('message_mouse_color', 1);
   Function_Add('message_input_color', 1);
   Function_Add('message_position', 2);
@@ -774,6 +803,8 @@ begin
   Function_Add('mouse_check_button', 1);
   Function_Add('mouse_check_button_pressed', 1);
   Function_Add('mouse_check_button_released', 1);
+  Function_Add('mouse_wheel_up', 0);
+  Function_Add('mouse_wheel_down', 0);
   Function_Add('joystick_exists', 1);
   Function_Add('joystick_direction', 1);
   Function_Add('joystick_name', 1);
@@ -814,6 +845,7 @@ begin
   Function_Add('file_text_read_real', 1);
   Function_Add('file_text_readln', 1);
   Function_Add('file_text_eof', 1);
+  Function_Add('file_text_eoln', 1);
   Function_Add('file_text_write_string', 2);
   Function_Add('file_text_write_real', 2);
   Function_Add('file_text_writeln', 1);
@@ -825,6 +857,7 @@ begin
   Function_Add('file_read_real', 0);
   Function_Add('file_readln', 0);
   Function_Add('file_eof', 0);
+  Function_Add('file_eoln', 0);
   Function_Add('file_write_string', 1);
   Function_Add('file_write_real', 1);
   Function_Add('file_writeln', 0);
@@ -873,6 +906,8 @@ begin
   Function_Add('ini_section_exists', 1);
   Function_Add('ini_key_delete', 2);
   Function_Add('ini_section_delete', 1);
+  Function_Add('disk_free', -1);
+  Function_Add('disk_size', -1);
 end;
 
 procedure InitResourceFunctions;
@@ -883,52 +918,43 @@ begin
   Function_Add('sprite_get_number', 1);
   Function_Add('sprite_get_width', 1);
   Function_Add('sprite_get_height', 1);
-  Function_Add('sprite_get_transparent', 1);
-  Function_Add('sprite_get_smooth', 1);
-  Function_Add('sprite_get_preload', 1);
   Function_Add('sprite_get_xoffset', 1);
   Function_Add('sprite_get_yoffset', 1);
-  Function_Add('sprite_get_bbox_mode', 1);
   Function_Add('sprite_get_bbox_left', 1);
   Function_Add('sprite_get_bbox_right', 1);
   Function_Add('sprite_get_bbox_top', 1);
   Function_Add('sprite_get_bbox_bottom', 1);
-  Function_Add('sprite_get_precise', 1);
   Function_Add('sprite_set_offset', 3);
-  Function_Add('sprite_set_bbox_mode', 2);
-  Function_Add('sprite_set_bbox', 5);
-  Function_Add('sprite_set_precise', 2);
   Function_Add('sprite_set_alpha_from_sprite', 2);
-  Function_Add('sprite_create_from_screen', 10);
-  Function_Add('sprite_add_from_screen', 5);
-  Function_Add('sprite_create_from_surface', 11);
-  Function_Add('sprite_add_from_surface', 6);
-  Function_Add('sprite_add', 8);
-  Function_Add('sprite_replace', 9);
-  Function_Add('sprite_add_alpha', 6);
-  Function_Add('sprite_replace_alpha', 7);
+  Function_Add('sprite_create_from_screen', 8);
+  Function_Add('sprite_add_from_screen', 7);
+  Function_Add('sprite_create_from_surface', 9);
+  Function_Add('sprite_add_from_surface', 8);
+  Function_Add('sprite_add', 6);
+  Function_Add('sprite_replace', 7);
+  Function_Add('sprite_add_sprite', 1);
+  Function_Add('sprite_replace_sprite', 2);
   Function_Add('sprite_delete', 1);
   Function_Add('sprite_duplicate', 1);
   Function_Add('sprite_assign', 2);
   Function_Add('sprite_merge', 2);
   Function_Add('sprite_save', 3);
+  Function_Add('sprite_save_strip', 2);
+  Function_Add('sprite_collision_mask', 9);
   Function_Add('background_name', 1);
   Function_Add('background_exists', 1);
   Function_Add('background_get_name', 1);
   Function_Add('background_get_width', 1);
   Function_Add('background_get_height', 1);
-  Function_Add('background_get_transparent', 1);
-  Function_Add('background_get_smooth', 1);
-  Function_Add('background_get_preload', 1);
   Function_Add('background_set_alpha_from_background', 2);
-  Function_Add('background_create_from_screen', 7);
-  Function_Add('background_create_from_surface', 8);
-  Function_Add('background_create_color', 4);
-  Function_Add('background_create_gradient', 6);
-  Function_Add('background_add', 4);
-  Function_Add('background_replace', 5);
-  Function_Add('background_add_alpha', 2);
-  Function_Add('background_replace_alpha', 3);
+  Function_Add('background_create_from_screen', 6);
+  Function_Add('background_create_from_surface', 7);
+  Function_Add('background_create_color', 3);
+  Function_Add('background_create_gradient', 5);
+  Function_Add('background_add', 3);
+  Function_Add('background_replace', 4);
+  Function_Add('background_add_background', 1);
+  Function_Add('background_replace_background', 2);
   Function_Add('background_delete', 1);
   Function_Add('background_duplicate', 1);
   Function_Add('background_assign', 2);
@@ -1000,6 +1026,7 @@ begin
   Function_Add('timeline_get_name', 1);
   Function_Add('timeline_add', 0);
   Function_Add('timeline_delete', 1);
+  Function_Add('timeline_clear', 1);
   Function_Add('timeline_moment_clear', 2);
   Function_Add('timeline_moment_add', 3);
   Function_Add('object_name', 1);
@@ -1046,7 +1073,7 @@ begin
   Function_Add('room_tile_clear', 1);
 end;
 
-procedure InitMiscFunctions;
+procedure InitVariousFunctions;
 begin
   Function_Add('event_inherited', 0);
   Function_Add('event_perform', 2);
@@ -1056,6 +1083,7 @@ begin
   Function_Add('external_call', -1);
   Function_Add('external_define', -1);
   Function_Add('external_free', 1);
+  Function_Add('get_function_address', 1);
   Function_Add('external_define0', 3);
   Function_Add('external_call0', 1);
   Function_Add('external_define1', 4);
@@ -1079,6 +1107,7 @@ begin
   Function_Add('window_handle', 0);
   Function_Add('show_debug_message', 1);
   Function_Add('set_program_priority', 1);
+  Function_Add('set_application_title', 1);
   Function_Add('variable_global_exists', 1);
   Function_Add('variable_global_get', 1);
   Function_Add('variable_global_array_get', 2);
@@ -1145,7 +1174,7 @@ begin
   Function_Add('date_is_today', 1);
 end;
 
-procedure InitDPlayFunctions;
+procedure InitMPlayFunctions;
 begin
   Function_Add('mplay_init_ipx', 0);
   Function_Add('mplay_init_tcpip', 1);
@@ -1381,16 +1410,16 @@ end;
 initialization
   InitGameFunctions;
   InitMathFunctions;
-  InitGraphicFunctions;
-  Init3DFunctions;
+  InitGraphicsFunctions;
+  InitD3DFunctions;
   InitSoundFunctions;
-  InitInteractionFunctions;
+  InitInterfaceFunctions;
   InitFileFunctions;
   InitResourceFunctions;
-  InitMiscFunctions;
+  InitVariousFunctions;
   InitParticleFunctions;
   InitDSFunctions;
-  InitDPlayFunctions;
+  InitMPlayFunctions;
   InitActionFunctions;
 
 end.

@@ -1,190 +1,282 @@
 object HelpOptionsForm: THelpOptionsForm
   Left = 468
-  Height = 354
   Top = 128
-  Width = 316
-  ActiveControl = HelpSeparateCheck
   BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
   Caption = 'Game Information Options'
-  ClientHeight = 354
-  ClientWidth = 316
+  ClientHeight = 329
+  ClientWidth = 314
+  Color = clBtnFace
+  Font.Color = clWindowText
   Font.Height = -11
-  FormStyle = fsStayOnTop
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
   Position = poScreenCenter
-  LCLVersion = '0.9.29'
-  object OKBtn: TButton
-    Left = 230
-    Height = 21
-    Top = 312
+  object OKBtn: TBitBtn
+    Left = 8
+    Top = 298
     Width = 75
+    Height = 25
     Caption = '&OK'
     Default = True
-    Font.Name = 'Default'
     ModalResult = 1
-    ParentFont = False
     TabOrder = 2
+    Glyph.Data = {
+      36040000424D3604000000000000360000002800000010000000100000000100
+      2000000000000004000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000016D01FF016D01FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000036F04FF16A52BFF1AAD30FF158721FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000016D01FF16A52BFF29BA4AFF32C55FFF2ABB51FF158721FF000000000000
+      000000000000000000000000000000000000000000000000000000000000016D
+      01FF16A72BFF32BC51FF48D676FF158721FF26B349FF28B74DFF158721FF0000
+      0000000000000000000000000000000000000000000000000000016D01FF21B2
+      38FF32C052FF57E084FF158721FF000000001F8D2AFF3F874AFF29BB4FFF1587
+      21FF000000000000000000000000000000000000000000000000016D01FF57E0
+      84FF57E084FF158721FF000000000000000000000000000000003D7B4BFF26B4
+      48FF158721FF0000000000000000000000000000000000000000000000001587
+      21FF158721FF0000000000000000000000000000000000000000000000001587
+      21FF23AD42FF158721FF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000158721FF259D3CFF158721FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000188F28FF259F3DFF3B8A50FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000258834FF25993AFF259037FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000258834FF259037FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000
+    }
   end
-  object CancelBtn: TButton
-    Left = 44
-    Height = 21
-    Top = 312
+  object CancelBtn: TBitBtn
+    Left = 232
+    Top = 298
     Width = 75
+    Height = 25
     Cancel = True
     Caption = '&Cancel'
-    Font.Name = 'Default'
     ModalResult = 2
-    ParentFont = False
     TabOrder = 3
+    Glyph.Data = {
+      36040000424D3604000000000000360000002800000010000000100000000100
+      2000000000000004000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00002900DEFF3929A5FF00000000000000000000000000000000000000000000
+      000000000000000000006352B5FF2900DEFF0000000000000000000000000000
+      00002900DEFF3108DEFF524A6BFF000000000000000000000000000000000000
+      0000000000004229C6FF2900DEFF7B6BCEFF0000000000000000000000000000
+      00008473EFFF2900DEFF3918D6FF5A5A5AFF0000000000000000000000000000
+      00003918CEFF2900DEFFA59CC6FF000000000000000000000000000000000000
+      0000000000007B63EFFF2900DEFF5239C6FF636363FF00000000000000003918
+      CEFF2900DEFFA59CC6FF00000000000000000000000000000000000000000000
+      000000000000000000007B63EFFF2900DEFF5231C6FF52525AFF3110C6FF2900
+      D6FFA59CC6FF0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000007B5AEFFF2900DEFF2900D6FF2900D6FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000002908DEFF2900DEFF4229C6FF7373
+      73FF000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000003918CEFF2900DEFF735ACEFF3108E7FF5A39
+      D6FF7B7B8CFF0000000000000000000000000000000000000000000000000000
+      000000000000000000003918CEFF2900DEFF8C84BDFF00000000000000004218
+      E7FF4A29DEFF7B739CFF00000000000000000000000000000000000000000000
+      0000000000003910CEFF2900DEFF7363B5FF0000000000000000000000000000
+      00005A42E7FF3108DEFF7B6BB5FF000000000000000000000000000000000000
+      00003910CEFF2900DEFF5A42B5FF000000000000000000000000000000000000
+      000000000000947BEFFF2900DEFF000000000000000000000000000000004218
+      E7FF2900DEFF4229C6FF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003110
+      E7FF4A29E7FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000
+    }
   end
   object HelpSeparateCheck: TCheckBox
     Left = 8
-    Height = 18
-    Hint = 'Check when you want the help to be displayed in a separate window'
     Top = 8
-    Width = 222
+    Width = 249
+    Height = 17
+    Hint = 'Check when you want the help to be displayed in a separate window'
     Caption = '&Show help in a separate window'
-    OnClick = HelpSeparateCheckClick
     TabOrder = 0
+    OnClick = HelpSeparateCheckClick
   end
   object HelpPanel: TPanel
     Left = 24
-    Height = 257
-    Top = 32
+    Top = 24
     Width = 281
+    Height = 257
     BevelOuter = bvNone
-    ClientHeight = 257
-    ClientWidth = 281
+    FullRepaint = False
     TabOrder = 1
     object Label1: TLabel
-      Left = 0
-      Height = 17
+      Left = 8
       Top = 16
-      Width = 97
+      Width = 89
+      Height = 17
       Alignment = taRightJustify
       AutoSize = False
       Caption = '&Window Caption:'
       Layout = tlCenter
-      ParentColor = False
     end
     object HelpCaptionEdit: TEdit
       Left = 104
-      Height = 21
       Top = 16
       Width = 177
+      Height = 21
       TabOrder = 0
       Text = 'Game Information'
     end
     object PositionBox: TGroupBox
       Left = 16
-      Height = 105
       Top = 48
       Width = 265
+      Height = 105
       Caption = ' Position '
-      ClientHeight = 82
-      ClientWidth = 257
       TabOrder = 1
       object Label3: TLabel
-        Left = 8
-        Height = 17
-        Top = 17
+        Left = 6
+        Top = 10
         Width = 41
+        Height = 17
         Alignment = taRightJustify
         AutoSize = False
         Caption = '&Left:'
+        FocusControl = HelpLeftValue
         Layout = tlCenter
-        ParentColor = False
       end
       object Label2: TLabel
-        Left = 8
-        Height = 17
-        Top = 56
+        Left = 6
+        Top = 42
         Width = 41
+        Height = 17
         Alignment = taRightJustify
         AutoSize = False
         Caption = '&Top:'
+        FocusControl = HelpTopValue
         Layout = tlCenter
-        ParentColor = False
       end
       object Label4: TLabel
-        Left = 130
-        Height = 17
-        Top = 17
+        Left = 126
+        Top = 10
         Width = 41
+        Height = 17
         Alignment = taRightJustify
         AutoSize = False
         Caption = 'W&idth:'
+        FocusControl = HelpWidthValue
         Layout = tlCenter
-        ParentColor = False
       end
       object Label5: TLabel
-        Left = 128
-        Height = 17
-        Top = 56
+        Left = 126
+        Top = 42
         Width = 41
+        Height = 17
         Alignment = taRightJustify
         AutoSize = False
         Caption = '&Height:'
+        FocusControl = HelpHeightValue
         Layout = tlCenter
-        ParentColor = False
       end
-      object HelpLeftValue: TSpinEdit
-        Left = 58
-        Height = 15
-        Top = 14
-        Width = 50
+      object HelpLeftValue: TValueEdit
+        Left = 54
+        Top = 10
+        Width = 57
+        Height = 21
+        Color = clWhite
         TabOrder = 0
+        Text = '0'
+        Value = 0
+        MinValue = 0
+        MaxValue = 0
+        NormalColor = clWhite
+        ErrorColor = clRed
       end
-      object HelpTopValue: TSpinEdit
-        Left = 58
-        Height = 15
-        Top = 52
-        Width = 50
+      object HelpTopValue: TValueEdit
+        Left = 54
+        Top = 42
+        Width = 57
+        Height = 21
+        Color = clWhite
         TabOrder = 1
+        Text = '0'
+        Value = 0
+        MinValue = 0
+        MaxValue = 0
+        NormalColor = clWhite
+        ErrorColor = clRed
       end
-      object HelpWidthValue: TSpinEdit
-        Left = 178
-        Height = 15
-        Top = 14
-        Width = 50
+      object HelpWidthValue: TValueEdit
+        Left = 174
+        Top = 10
+        Width = 57
+        Height = 21
+        Color = clWhite
         TabOrder = 2
+        Text = '0'
+        Value = 0
+        MinValue = 0
+        MaxValue = 0
+        NormalColor = clWhite
+        ErrorColor = clRed
       end
-      object HelpHeightValue: TSpinEdit
-        Left = 178
-        Height = 15
-        Top = 49
-        Width = 50
+      object HelpHeightValue: TValueEdit
+        Left = 174
+        Top = 42
+        Width = 57
+        Height = 21
+        Color = clWhite
         TabOrder = 3
+        Text = '0'
+        Value = 0
+        MinValue = 0
+        MaxValue = 0
+        NormalColor = clWhite
+        ErrorColor = clRed
       end
     end
     object HelpBorderCheck: TCheckBox
       Left = 16
-      Height = 18
       Top = 168
-      Width = 255
+      Width = 249
+      Height = 17
       Caption = 'Show the window &border and caption'
       TabOrder = 2
     end
     object HelpOnTopCheck: TCheckBox
       Left = 16
-      Height = 18
       Top = 216
-      Width = 137
+      Width = 249
+      Height = 17
       Caption = 'Sta&y always on top'
       TabOrder = 4
     end
     object HelpSizeableCheck: TCheckBox
       Left = 16
-      Height = 18
       Top = 192
-      Width = 257
+      Width = 249
+      Height = 17
       Caption = '&Allow the player to resize the window'
       TabOrder = 3
     end
     object HelpModalCheck: TCheckBox
       Left = 16
-      Height = 18
       Top = 240
-      Width = 237
+      Width = 249
+      Height = 17
       Caption = 'St&op the game while showing help'
       TabOrder = 5
     end

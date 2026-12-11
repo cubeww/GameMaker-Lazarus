@@ -5,15 +5,17 @@ unit TimeLine_Main;
 interface
 
 uses
-  Classes, SysUtils, Support_Stream, TimeLine_Class;
+  Classes, SysUtils,
+  Support_Stream, Action_Class, TimeLine_Class;
 
 var
-  TimeLine_Changed: Boolean;
+  TimeLine_Changed: Boolean = False;
 
 procedure TimeLine_Init;
 function TimeLine_Load(str: CStream): Boolean;
 function TimeLine_Merge(str: CStream; var delta: Integer): Boolean;
-procedure TimeLine_Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer);
+procedure TimeLine_Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer); overload;
+procedure TimeLine_Adjust(mapSnd, mapSpr, mapBgr, mapPth, mapScr, mapObj, mapRm, mapFnt, mapTl: TActionMapFunc); overload;
 function TimeLine_Save(str: CStream; exe: Boolean): Boolean;
 function TimeLine_Add: Integer;
 function TimeLine_Duplicate(ind: Integer): Integer;
@@ -23,6 +25,9 @@ function TimeLine_Exists(ind: Integer): Boolean;
 function TimeLine_Name(ind: Integer): string;
 procedure TimeLine_SetName(ind: Integer; name: string);
 function TimeLine_Find(name: string): Integer;
+function TimeLine_LastChanged(ind: Integer): TDateTime;
+procedure TimeLine_SetChanged(ind: Integer);
+procedure TimeLine_SetLastChanged(ind: Integer; dt: TDateTime);
 function TimeLine_Data(ind: Integer): CTimeLine;
 function TimeLine_ImageIndex(ind: Integer): Integer;
 procedure TimeLine_EditProperties(ind: Integer);
@@ -38,7 +43,26 @@ var
   items: array of CTimeLine = nil;
   forms: array of TTimeLineForm = nil;
   names: array of string = nil;
+  lastchanged: array of TDateTime = nil;
   number: Integer = 0;
+
+function ReadCompressedCStream(str: CStream): CStream;
+var
+  mem: TMemoryStream;
+begin
+  mem := str.ReadStreamC;
+  try
+    Result := CStream.Create;
+    if mem.Size > 0 then
+    begin
+      mem.Position := 0;
+      Result.CopyFrom(mem, mem.Size);
+      Result.Position := 0;
+    end;
+  finally
+    mem.Free;
+  end;
+end;
 
 procedure TimeLine_Init;
 var
@@ -54,6 +78,7 @@ begin
     items := nil;
     forms := nil;
     names := nil;
+    lastchanged := nil;
     number := 0;
   end;
   TimeLine_Changed := False;
@@ -61,29 +86,44 @@ end;
 
 function TimeLine_Load(str: CStream): Boolean;
 var
-  i: Integer;
+  ver, i: Integer;
+  cstr: CStream;
   exists: Boolean;
 begin
   Result := False;
   TimeLine_Init;
-  if str.ReadInteger <> 500 then
+  ver := str.ReadInteger;
+  if (ver <> 500) and (ver <> 800) then
     Exit;
   number := str.ReadInteger;
   SetLength(items, number);
   SetLength(forms, number);
   SetLength(names, number);
+  SetLength(lastchanged, number);
   for i := 0 to number - 1 do
   begin
-    exists := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    if exists then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CTimeLine.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
+    if ver < 800 then
+      cstr := str
+    else
+      cstr := ReadCompressedCStream(str);
+    try
+      exists := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      if exists then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CTimeLine.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   TimeLine_Changed := False;
@@ -92,29 +132,44 @@ end;
 
 function TimeLine_Merge(str: CStream; var delta: Integer): Boolean;
 var
-  n, i: Integer;
+  ver, n, i: Integer;
+  cstr: CStream;
   exists: Boolean;
 begin
   Result := False;
   delta := number;
-  if str.ReadInteger <> 500 then
+  ver := str.ReadInteger;
+  if (ver <> 500) and (ver <> 800) then
     Exit;
   n := str.ReadInteger;
   SetLength(items, number + n);
   SetLength(forms, number + n);
   SetLength(names, number + n);
+  SetLength(lastchanged, number + n);
   for i := number to number + n - 1 do
   begin
-    exists := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    if exists then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CTimeLine.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
+    if ver < 800 then
+      cstr := str
+    else
+      cstr := ReadCompressedCStream(str);
+    try
+      exists := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      if exists then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CTimeLine.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   number := number + n;
@@ -132,21 +187,39 @@ begin
       items[i].Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl);
 end;
 
-function TimeLine_Save(str: CStream; exe: Boolean): Boolean;
+procedure TimeLine_Adjust(mapSnd, mapSpr, mapBgr, mapPth, mapScr, mapObj, mapRm, mapFnt, mapTl: TActionMapFunc);
 var
   i: Integer;
 begin
+  for i := 0 to number - 1 do
+    if TimeLine_Exists(i) then
+      items[i].Adjust(mapSnd, mapSpr, mapBgr, mapPth, mapScr, mapObj, mapRm, mapFnt, mapTl);
+end;
+
+function TimeLine_Save(str: CStream; exe: Boolean): Boolean;
+var
+  i: Integer;
+  cstr: CStream;
+begin
   Result := False;
-  str.WriteInteger(500);
+  str.WriteInteger(800);
   str.WriteInteger(number);
   for i := 0 to number - 1 do
   begin
-    str.WriteBoolean(items[i] <> nil);
-    if items[i] <> nil then
-    begin
-      str.WriteString(names[i]);
-      if not items[i].SaveToStream(str) then
-        Exit;
+    cstr := CStream.Create;
+    try
+      cstr.WriteBoolean(items[i] <> nil);
+      if items[i] <> nil then
+      begin
+        cstr.WriteString(names[i]);
+        if not exe then
+          cstr.WriteReal(lastchanged[i]);
+        if not items[i].SaveToStream(cstr) then
+          Exit;
+      end;
+      str.WriteStreamC(cstr);
+    finally
+      cstr.Free;
     end;
   end;
   Result := True;
@@ -159,10 +232,12 @@ begin
     SetLength(items, number + 5);
     SetLength(forms, number + 5);
     SetLength(names, number + 5);
+    SetLength(lastchanged, number + 5);
   end;
   Inc(number);
   items[number - 1] := CTimeLine.Create;
   names[number - 1] := 'timeline' + IntToStr(number - 1);
+  lastchanged[number - 1] := Now;
   forms[number - 1] := nil;
   Result := number - 1;
   TimeLine_Changed := True;
@@ -232,6 +307,28 @@ begin
       Result := i;
       Exit;
     end;
+end;
+
+function TimeLine_LastChanged(ind: Integer): TDateTime;
+begin
+  Result := Now;
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+    Result := lastchanged[ind];
+end;
+
+procedure TimeLine_SetChanged(ind: Integer);
+begin
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+  begin
+    lastchanged[ind] := Now;
+    TimeLine_Changed := True;
+  end;
+end;
+
+procedure TimeLine_SetLastChanged(ind: Integer; dt: TDateTime);
+begin
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+    lastchanged[ind] := dt;
 end;
 
 function TimeLine_Data(ind: Integer): CTimeLine;

@@ -6,28 +6,25 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, ComCtrls, Spin, Path_Class;
+  StdCtrls, ComCtrls, Buttons, MOcomponents,
+  Path_Class;
 
 type
   TPathForm = class(TForm)
-    btnOK: TButton;
     Panel1: TPanel;
     Label2: TLabel;
     NameEdit: TEdit;
     KindGroup: TRadioGroup;
     PointList: TListBox;
-    VSnapValue: TSpinEdit;
-    HSnapValue: TSpinEdit;
-    XValue: TSpinEdit;
-    YValue: TSpinEdit;
-    SpeedValue: TSpinEdit;
-    PrecisionValue: TSpinEdit;
+    XValue: TValueEdit;
+    YValue: TValueEdit;
     Label1: TLabel;
     Label3: TLabel;
-    AddBtn: TButton;
-    DeleteBtn: TButton;
-    InsertBtn: TButton;
+    AddBtn: TBitBtn;
+    DeleteBtn: TBitBtn;
+    InsertBtn: TBitBtn;
     Label4: TLabel;
+    SpeedValue: TValueEdit;
     ClosedCheck: TCheckBox;
     ToolBar1: TToolBar;
     OKBtn: TToolButton;
@@ -51,9 +48,12 @@ type
     CenterBtn: TToolButton;
     ToolButton3: TToolButton;
     RoomBtn: TToolButton;
+    PrecisionValue: TValueEdit;
     Label5: TLabel;
     Label6: TLabel;
+    HSnapValue: TValueEdit;
     Label7: TLabel;
+    VSnapValue: TValueEdit;
     ToolButton5: TToolButton;
     GridBtn: TToolButton;
     ToolButton7: TToolButton;
@@ -95,6 +95,9 @@ type
     procedure GridBtnClick(Sender: TObject);
     procedure ReverseBtnClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+    procedure FormMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
+    procedure FormMouseUp(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
   private
     thepath: CPath;
     backup: CPath;
@@ -118,6 +121,7 @@ type
     procedure ShowAreaData;
     function FindNearestPoint(x, y: Real): Integer;
   public
+    { Public declarations }
   end;
 
 function Path_ShowForm(ind: Integer): TPathForm;
@@ -125,13 +129,19 @@ function Path_ShowForm(ind: Integer): TPathForm;
 implementation
 
 uses
-  Path_Main, Room_Class, Room_Main, Maker_Form, Maker_Images,
+  LCLIntf,
+  Path_Main, Room_Class, Room_Main, Maker_Preferences, Maker_Form, Maker_Images,
   Resource_Tree, Support_ValuesDialog;
 
 {$R *.lfm}
 
 var
   moving: Boolean = False;
+  panning: Boolean = False;
+  panStartX: Integer = 0;
+  panStartY: Integer = 0;
+  panOrigXOff: Integer = 0;
+  panOrigYOff: Integer = 0;
 
 function Path_ShowForm(ind: Integer): TPathForm;
 var
@@ -159,10 +169,10 @@ begin
   Result.showgrid := True;
   Result.GridBtn.Down := True;
   Result.FillInForm;
-  MainForm.CorrectMDIPosition(Result);
+  if MainForm <> nil then
+    MainForm.CorrectMDIPosition(Result);
   Result.ModalResult := mrCancel;
   Result.inmenu := False;
-  Result.BringToFront;
 end;
 
 procedure TPathForm.Undo_Save;
@@ -191,6 +201,7 @@ procedure TPathForm.FillInForm;
 begin
   updating := True;
   NameEdit.Text := Path_Name(theindex);
+  Caption := 'Path Properties: ' + NameEdit.Text;
   KindGroup.ItemIndex := thepath.kind;
   ClosedCheck.Checked := thepath.closed;
   PrecisionValue.Value := thepath.precision;
@@ -249,10 +260,14 @@ begin
   if (thepath.backroom >= 0) and Room_Exists(thepath.backroom) then
   begin
     rm := Room_Data(thepath.backroom);
-    roomimage := TBitmap.Create;
-    roomimage.Width := PathImage.Width;
-    roomimage.Height := PathImage.Height;
-    rm.Draw(roomimage.Canvas, xoff, yoff);
+    if (rm <> nil) and (PathImage.Width > 0) and (PathImage.Height > 0) then
+    begin
+      roomimage := TBitmap.Create;
+      roomimage.PixelFormat := pf32bit;
+      roomimage.Width := PathImage.Width;
+      roomimage.Height := PathImage.Height;
+      rm.Draw(roomimage.Canvas, xoff, yoff);
+    end;
   end;
 end;
 
@@ -261,6 +276,9 @@ var
   n, i, xx, yy: Integer;
   can: TCanvas;
 begin
+  if (PathImage.Width <= 0) or (PathImage.Height <= 0) then
+    Exit;
+
   n := Round(thepath.length / 4);
   can := PathImage.Picture.Bitmap.Canvas;
   can.Brush.Color := clSilver;
@@ -271,7 +289,8 @@ begin
 
   can.Pen.Color := clWhite;
   can.Pen.Width := 1;
-  can.Pen.Style := psDot;
+  can.Pen.Style := psSolid;
+  can.Pen.Mode := pmXor;
   if showgrid then
   begin
     if thepath.snapx >= 4 then
@@ -292,9 +311,9 @@ begin
     end;
   end;
 
+  can.Pen.Mode := pmCopy;
   can.Pen.Color := clBlack;
   can.Pen.Width := 3;
-  can.Pen.Style := psSolid;
   can.MoveTo(Round(thepath.XPosition(0) - xoff), Round(thepath.YPosition(0) - yoff));
   for i := 1 to n do
     can.LineTo(Round(thepath.XPosition(i / n) - xoff), Round(thepath.YPosition(i / n) - yoff));
@@ -357,7 +376,7 @@ begin
     thepath.Clear;
     FillInList;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -368,7 +387,7 @@ begin
   thepath.Reverse;
   FillInList;
   DrawPath;
-  Path_Changed := True;
+  Path_SetChanged(theindex);
   changed := True;
 end;
 
@@ -384,7 +403,7 @@ begin
     thepath.Shift(dx, dy);
     FillInList;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -395,7 +414,7 @@ begin
   thepath.Mirror;
   FillInList;
   DrawPath;
-  Path_Changed := True;
+  Path_SetChanged(theindex);
   changed := True;
 end;
 
@@ -405,7 +424,7 @@ begin
   thepath.Flip;
   FillInList;
   DrawPath;
-  Path_Changed := True;
+  Path_SetChanged(theindex);
   changed := True;
 end;
 
@@ -420,7 +439,7 @@ begin
     thepath.Rotate(ang);
     FillInList;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -437,7 +456,7 @@ begin
     thepath.Scale(sx / 100, sy / 100);
     FillInList;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -502,7 +521,7 @@ begin
   begin
     thepath.snapx := HSnapValue.Value;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -515,7 +534,7 @@ begin
   begin
     thepath.snapy := VSnapValue.Value;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -527,21 +546,28 @@ begin
 end;
 
 procedure TPathForm.RoomBtnClick(Sender: TObject);
+var
+  res: Integer;
 begin
   inmenu := True;
-  thepath.backroom := ResourceTree_ShowPopupMenu(4, 'No Room');
+  res := ResourceTree_ShowPopupMenu(4, 'No Room');
   inmenu := False;
-  CreateRoomImage;
-  DrawPath;
+  if res <> -100 then
+  begin
+    thepath.backroom := res;
+    CreateRoomImage;
+    DrawPath;
+  end;
 end;
 
 procedure TPathForm.NameEditChange(Sender: TObject);
 begin
   if Path_Name(theindex) <> NameEdit.Text then
   begin
+    Caption := 'Path Properties: ' + NameEdit.Text;
     Path_SetName(theindex, NameEdit.Text);
     ResourceTree_Repaint;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -560,7 +586,7 @@ begin
   PointList.ItemIndex := thepath.numb - 1;
   ShowPoint;
   DrawPath;
-  Path_Changed := True;
+  Path_SetChanged(theindex);
   changed := True;
 end;
 
@@ -572,7 +598,7 @@ begin
   thepath.InsertPoint(PointList.ItemIndex, XValue.Value, YValue.Value, SpeedValue.Value);
   FillInList;
   DrawPath;
-  Path_Changed := True;
+  Path_SetChanged(theindex);
   changed := True;
 end;
 
@@ -584,7 +610,7 @@ begin
   thepath.DeletePoint(PointList.ItemIndex);
   FillInList;
   DrawPath;
-  Path_Changed := True;
+  Path_SetChanged(theindex);
   changed := True;
 end;
 
@@ -594,6 +620,10 @@ begin
     Exit;
   if PointList.ItemIndex < 0 then
     Exit;
+  if XValue.Value >= 100000 then
+    XValue.Value := 99999;
+  if YValue.Value >= 100000 then
+    YValue.Value := 99999;
   if (XValue.Value <> Round(thepath.points[PointList.ItemIndex].x)) or
      (YValue.Value <> Round(thepath.points[PointList.ItemIndex].y)) or
      (SpeedValue.Value <> Round(thepath.points[PointList.ItemIndex].sp)) then
@@ -602,7 +632,7 @@ begin
     thepath.ChangePoint(PointList.ItemIndex, XValue.Value, YValue.Value, SpeedValue.Value);
     FillInList;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -618,7 +648,7 @@ begin
     Undo_Save;
     thepath.precision := PrecisionValue.Value;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -630,7 +660,7 @@ begin
     Undo_Save;
     thepath.kind := KindGroup.ItemIndex;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -642,7 +672,7 @@ begin
     Undo_Save;
     thepath.closed := ClosedCheck.Checked;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -681,48 +711,66 @@ begin
       yy := Round(yy / thepath.snapy) * thepath.snapy;
   end;
 
-  if Button <> mbLeft then
-  begin
-    ind := FindNearestPoint(X + xoff, Y + yoff);
-    if ind < 0 then
-      Exit;
-    Undo_Save;
-    thepath.DeletePoint(ind);
-    FillInList;
-    DrawPath;
-  end
-  else
-  begin
-    if ssShift in Shift then
-    begin
-      ind := FindNearestPoint(X + xoff, Y + yoff);
-      if ind < 0 then
-        Exit;
-      Undo_Save;
-      thepath.InsertPoint(ind, xx, yy, thepath.points[ind].sp);
-    end
-    else
-    begin
-      Undo_Save;
-      ind := FindNearestPoint(X + xoff, Y + yoff);
-      if ind < 0 then
+  case Button of
+    mbLeft:
       begin
-        ind := thepath.numb;
-        if ind <> 0 then
-          sp := thepath.points[ind - 1].sp
+        if ssShift in Shift then
+        begin
+          ind := FindNearestPoint(X + xoff, Y + yoff);
+          if ind < 0 then
+            Exit;
+          Undo_Save;
+          thepath.InsertPoint(ind, xx, yy, thepath.points[ind].sp);
+        end
         else
-          sp := 100;
-        thepath.AddPoint(xx, yy, sp);
+        begin
+          Undo_Save;
+          ind := FindNearestPoint(X + xoff, Y + yoff);
+          if ind < 0 then
+          begin
+            ind := thepath.numb;
+            if ind <> 0 then
+              sp := thepath.points[ind - 1].sp
+            else
+              sp := 100;
+            thepath.AddPoint(xx, yy, sp);
+          end;
+        end;
+        FillInList;
+        PointList.ItemIndex := ind;
+        ShowPoint;
+        DrawPath;
+        moving := True;
+        Path_SetChanged(theindex);
+        changed := True;
       end;
-    end;
-    FillInList;
-    PointList.ItemIndex := ind;
-    ShowPoint;
-    DrawPath;
-    moving := True;
+
+    mbRight:
+      begin
+        ind := FindNearestPoint(X + xoff, Y + yoff);
+        if ind < 0 then
+          Exit;
+        Undo_Save;
+        thepath.DeletePoint(ind);
+        FillInList;
+        DrawPath;
+        Path_SetChanged(theindex);
+        changed := True;
+      end;
+
+    mbMiddle:
+      begin
+        panStartX := X;
+        panStartY := Y;
+        panOrigXOff := xoff;
+        panOrigYOff := yoff;
+        panning := True;
+        CreateRoomImage;
+        DrawPath;
+        ShowAreaData;
+        SetCapture(Handle);
+      end;
   end;
-  Path_Changed := True;
-  changed := True;
 end;
 
 procedure TPathForm.PathImageMouseMove(Sender: TObject; Shift: TShiftState;
@@ -730,6 +778,16 @@ procedure TPathForm.PathImageMouseMove(Sender: TObject; Shift: TShiftState;
 var
   xx, yy: Integer;
 begin
+  if panning then
+  begin
+    xoff := panOrigXOff + panStartX - X;
+    yoff := panOrigYOff + panStartY - Y;
+    CreateRoomImage;
+    DrawPath;
+    ShowAreaData;
+    Exit;
+  end;
+
   xx := X + xoff;
   yy := Y + yoff;
   if not (ssAlt in Shift) then
@@ -746,7 +804,7 @@ begin
     thepath.ChangePoint(PointList.ItemIndex, xx, yy, thepath.points[PointList.ItemIndex].sp);
     ShowPoint;
     DrawPath;
-    Path_Changed := True;
+    Path_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -754,8 +812,30 @@ end;
 procedure TPathForm.PathImageMouseUp(Sender: TObject; Button: TMouseButton;
   Shift: TShiftState; X, Y: Integer);
 begin
-  FillInList;
-  moving := False;
+  if Button = mbMiddle then
+  begin
+    panning := False;
+    ReleaseCapture;
+  end
+  else
+  begin
+    FillInList;
+    moving := False;
+  end;
+end;
+
+procedure TPathForm.FormMouseMove(Sender: TObject; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  if panning then
+    PathImageMouseMove(Sender, Shift, X - Panel1.Width, Y - ToolBar1.Height);
+end;
+
+procedure TPathForm.FormMouseUp(Sender: TObject; Button: TMouseButton;
+  Shift: TShiftState; X, Y: Integer);
+begin
+  if panning then
+    PathImageMouseUp(Sender, Button, Shift, X - Panel1.Width, Y - ToolBar1.Height);
 end;
 
 procedure TPathForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -767,7 +847,7 @@ begin
     CloseAction := caNone;
     Exit;
   end;
-  if changed and Path_Changed and (ModalResult <> mrOk) then
+  if changed and pref_warning and (ModalResult <> mrOk) then
   begin
     res := MessageDlg('Save the changes to ' + Path_Name(theindex) + '?',
       mtWarning, [mbYes, mbNo, mbCancel], 0);
@@ -796,11 +876,14 @@ procedure TPathForm.FormResize(Sender: TObject);
 begin
   if thepath <> nil then
   begin
-    PathImage.Picture.Bitmap.Width := PathImage.Width;
-    PathImage.Picture.Bitmap.Height := PathImage.Height;
-    CreateRoomImage;
-    DrawPath;
-    ShowAreaData;
+    if (PathImage.Width > 0) and (PathImage.Height > 0) then
+    begin
+      PathImage.Picture.Bitmap.Width := PathImage.Width;
+      PathImage.Picture.Bitmap.Height := PathImage.Height;
+      CreateRoomImage;
+      DrawPath;
+      ShowAreaData;
+    end;
   end;
 end;
 
@@ -809,12 +892,12 @@ begin
   if Key = #7 then
   begin
     GridBtn.Down := not GridBtn.Down;
-    GridBtnClick(Self);
+    GridBtnClick(GridBtn);
     Key := #0;
   end;
   if Key = #26 then
   begin
-    UndoBtnClick(Self);
+    UndoBtnClick(UndoBtn);
     Key := #0;
   end;
 end;
@@ -830,8 +913,8 @@ end;
 
 procedure TPathForm.FormCreate(Sender: TObject);
 begin
-  TForm(Sender).Constraints.MinHeight := 492;
-  TForm(Sender).Constraints.MinWidth := 726;
+  Constraints.MinHeight := Height;
+  Constraints.MinWidth := Width;
 end;
 
 end.

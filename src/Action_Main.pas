@@ -9,13 +9,14 @@ uses
 
 function Action_Description(act: CAction): string;
 function Action_HintText(act: CAction): string;
+function Action_HintTextFull(act: CAction): string;
 procedure Action_DrawListText(act: CAction; canv: TCanvas; x, y: Integer);
 procedure Action_DrawImage(act: CAction; canv: TCanvas; x, y: Integer);
 
 implementation
 
 uses
-  Library_Actions, Library_Main,
+  StrUtils, Library_Actions, Library_Main,
   Object_Main, Sprite_Main, Sound_Main, Background_Main,
   Path_Main, Script_Main, Room_Main, Font_Main, TimeLine_Main;
 
@@ -79,6 +80,7 @@ begin
          (def.ArgumentKind[i] <> ARG_BOTH) and
          (def.ArgumentKind[i] <> ARG_FONTSTR) then
         val := MyStrToInt(act.value[i]);
+      s := '';
       case def.ArgumentKind[i] of
         ARG_EXPR,
         ARG_STRING,
@@ -142,10 +144,59 @@ var
   def: CActionDefinition;
 begin
   def := Library_FindAction(act.libid, act.actid);
-  Result := def.description;
+  if def <> nil then
+    Result := def.description
+  else
+    Result := 'Unknown Action';
+end;
+
+procedure SplitString(sl: TStrings; const str, delim: string);
+var
+  s: string;
+  p: Integer;
+begin
+  s := str + delim;
+  sl.BeginUpdate;
+  try
+    sl.Clear;
+    while Length(s) > 0 do
+    begin
+      p := Pos(delim, s);
+      if p <= 0 then
+        Break;
+      sl.Add(Copy(s, 1, p - 1));
+      s := Copy(s, p + Length(delim), Length(s));
+    end;
+  finally
+    sl.EndUpdate;
+  end;
 end;
 
 function Action_HintText(act: CAction): string;
+var
+  def: CActionDefinition;
+  b, it: Boolean;
+  sl: TStringList;
+begin
+  def := Library_FindAction(act.libid, act.actid);
+  if def = nil then
+    Result := 'Unknown Action'
+  else
+  begin
+    Result := Action_FinishDescription(act, def.hinttext, b, it);
+    sl := TStringList.Create;
+    try
+      SplitString(sl, Result, #13#10);
+      while sl.Count > 15 do
+        sl.Delete(15);
+      Result := sl.Text;
+    finally
+      sl.Free;
+    end;
+  end;
+end;
+
+function Action_HintTextFull(act: CAction): string;
 var
   def: CActionDefinition;
   b, it: Boolean;
@@ -157,11 +208,21 @@ begin
     Result := Action_FinishDescription(act, def.hinttext, b, it);
 end;
 
+procedure Action_DrawImage(act: CAction; canv: TCanvas; x, y: Integer);
+var
+  def: CActionDefinition;
+begin
+  def := Library_FindAction(act.libid, act.actid);
+  if (def <> nil) and (def.imagelist <> nil) then
+    def.imagelist.Draw(canv, x, y, def.imageindex);
+end;
+
 procedure Action_DrawListText(act: CAction; canv: TCanvas; x, y: Integer);
 var
   def: CActionDefinition;
-  str: string;
+  str, codeStr: string;
   b, it: Boolean;
+  p: Integer;
 begin
   b := False;
   it := False;
@@ -169,22 +230,31 @@ begin
   if def = nil then
     str := 'Unknown Action'
   else
+  begin
     str := Action_FinishDescription(act, def.listtext, b, it);
+    // GM 8.1: display first-line /// doc-comment for Execute Code actions
+    if def.name = 'Code' then
+    begin
+      codeStr := act.value[0];
+      if LeftStr(codeStr, 3) = '///' then
+      begin
+        p := Pos(#13, codeStr);
+        if p <= 0 then
+          p := Pos(#10, codeStr);
+        if p > 0 then
+          str := LeftStr(codeStr, p - 1)
+        else
+          str := codeStr;
+        str := Trim(RightStr(str, Length(str) - 3));
+      end;
+    end;
+  end;
   canv.Font.Style := [];
   if b then
     canv.Font.Style := canv.Font.Style + [fsBold];
   if it then
     canv.Font.Style := canv.Font.Style + [fsItalic];
   canv.TextOut(x, y, str);
-end;
-
-procedure Action_DrawImage(act: CAction; canv: TCanvas; x, y: Integer);
-var
-  def: CActionDefinition;
-begin
-  def := Library_FindAction(act.libid, act.actid);
-  if def <> nil then
-    def.imagelist.Draw(canv, x, y, def.imageindex);
 end;
 
 end.

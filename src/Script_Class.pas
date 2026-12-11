@@ -16,13 +16,14 @@ type
     procedure Clear;
     procedure Assign(scr: CScript);
     function LoadFromStream(str: CStream): Boolean;
-    function SaveToStream(str: CStream; exe: Boolean): Boolean;
+    function SaveToStream(str: CStream; exe: Boolean = False): Boolean;
   end;
 
 implementation
 
 constructor CScript.Create;
 begin
+  inherited Create;
   Clear;
 end;
 
@@ -39,32 +40,22 @@ begin
 end;
 
 function CScript.LoadFromStream(str: CStream): Boolean;
+var
+  ver: Integer;
 begin
   Result := False;
   Clear;
-  if str.ReadInteger <> 400 then
+  ver := str.ReadInteger;
+  if (ver <> 400) and (ver <> 800) then
     Exit;
   script := str.ReadString;
   Result := True;
 end;
 
 function CScript.SaveToStream(str: CStream; exe: Boolean): Boolean;
-var
-  cstr: CStream;
 begin
-  str.WriteInteger(400);
-  if exe then
-  begin
-    cstr := CStream.Create;
-    cstr.WriteString(script);
-    cstr.Encrypt(12345);
-    str.WriteStreamC(cstr);
-    cstr.Free;
-  end
-  else
-  begin
-    str.WriteString(script);
-  end;
+  str.WriteInteger(800);
+  str.WriteString(script);
   Result := True;
 end;
 

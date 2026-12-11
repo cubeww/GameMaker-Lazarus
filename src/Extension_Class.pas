@@ -17,6 +17,7 @@ type
     constructor Create;
     destructor Destroy; override;
     procedure Clear;
+    procedure Assign(other: CExtensionConstant);
     function LoadFromStream(str: CStream): Boolean;
     function SaveToStream(str: CStream): Boolean;
     function SaveToExeStream(str: CStream): Boolean;
@@ -36,6 +37,7 @@ type
     constructor Create;
     destructor Destroy; override;
     procedure Clear;
+    procedure Assign(other: CExtensionFunction);
     function LoadFromStream(str: CStream): Boolean;
     function SaveToStream(str: CStream): Boolean;
     function SaveToExeStream(str: CStream): Boolean;
@@ -56,6 +58,7 @@ type
     constructor Create;
     destructor Destroy; override;
     procedure Clear;
+    procedure Assign(other: CExtensionFile);
     procedure SetCFunctions(n: Integer);
     procedure SetCConstants(n: Integer);
     function LoadFromStream(str: CStream; var fid: Integer): Boolean;
@@ -66,7 +69,8 @@ type
     function ConstantFindName(nm: string; inchidden: Boolean): CExtensionConstant;
     procedure FunctionNames(inchidden: Boolean; var list: TStringList);
     procedure ConstantNames(inchidden: Boolean; var list: TStringList);
-    procedure HelpLines(prefix: string; inchidden: Boolean; var list: TStringList);
+    procedure HelpLines(inchidden: Boolean; var list: TStringList); overload;
+    procedure HelpLines(prefix: string; inchidden: Boolean; var list: TStringList); overload;
     property cfunctions: Integer read fcfunctions write SetCFunctions;
     property cconstants: Integer read fcconstants write SetCConstants;
   end;
@@ -87,9 +91,11 @@ type
     description: string;
     helpfile: string;
     hidden: Boolean;
+    path: string;
     constructor Create;
     destructor Destroy; override;
     procedure Clear;
+    procedure Assign(other: CExtensionPackage);
     function GetUses(ind: Integer): string;
     procedure SetCUses(n: Integer);
     function GetIncludes(ind: Integer): CExtensionFile;
@@ -104,7 +110,8 @@ type
     function ConstantFindName(nm: string; inchidden: Boolean): CExtensionConstant;
     procedure FunctionNames(inchidden: Boolean; var list: TStringList);
     procedure ConstantNames(inchidden: Boolean; var list: TStringList);
-    procedure HelpLines(prefix: string; inchidden: Boolean; var list: TStringList);
+    procedure HelpLines(inchidden: Boolean; var list: TStringList); overload;
+    procedure HelpLines(prefix: string; inchidden: Boolean; var list: TStringList); overload;
     procedure LibFiles(var list: TStringList);
     property cuses: Integer read fcuses write SetCUses;
     property cincludes: Integer read fcincludes write SetCIncludes;
@@ -135,6 +142,14 @@ begin
   name := '';
   value := '';
   hidden := False;
+end;
+
+procedure CExtensionConstant.Assign(other: CExtensionConstant);
+begin
+  if other = nil then Exit;
+  name := other.name;
+  value := other.value;
+  hidden := other.hidden;
 end;
 
 function CExtensionConstant.LoadFromStream(str: CStream): Boolean;
@@ -192,6 +207,23 @@ begin
   for i := 0 to 16 do
     argtype[i] := 2;
   restype := 2;
+end;
+
+procedure CExtensionFunction.Assign(other: CExtensionFunction);
+var
+  i: Integer;
+begin
+  if other = nil then Exit;
+  name := other.name;
+  extname := other.extname;
+  calltype := other.calltype;
+  id := other.id;
+  helpline := other.helpline;
+  hidden := other.hidden;
+  argnumb := other.argnumb;
+  for i := 0 to 16 do
+    argtype[i] := other.argtype[i];
+  restype := other.restype;
 end;
 
 function CExtensionFunction.LoadFromStream(str: CStream): Boolean;
@@ -283,11 +315,11 @@ end;
 constructor CExtensionFile.Create;
 begin
   inherited Create;
-  Clear;
   SetLength(ffunctions, 0);
   fcfunctions := 0;
   SetLength(fconstants, 0);
   fcconstants := 0;
+  Clear;
 end;
 
 destructor CExtensionFile.Destroy;
@@ -305,6 +337,24 @@ begin
   final := '';
   SetCFunctions(0);
   SetCConstants(0);
+end;
+
+procedure CExtensionFile.Assign(other: CExtensionFile);
+var
+  i: Integer;
+begin
+  if other = nil then Exit;
+  filename := other.filename;
+  origname := other.origname;
+  kind := other.kind;
+  init := other.init;
+  final := other.final;
+  SetCFunctions(other.fcfunctions);
+  for i := 0 to fcfunctions - 1 do
+    ffunctions[i].Assign(other.ffunctions[i]);
+  SetCConstants(other.fcconstants);
+  for i := 0 to fcconstants - 1 do
+    fconstants[i].Assign(other.fconstants[i]);
 end;
 
 function CExtensionFile.LoadFromStream(str: CStream; var fid: Integer): Boolean;
@@ -426,15 +476,26 @@ begin
       list.Add(fconstants[i].name);
 end;
 
+procedure CExtensionFile.HelpLines(inchidden: Boolean; var list: TStringList);
+var
+  i: Integer;
+begin
+  for i := 0 to fcfunctions - 1 do
+    if inchidden or (not ffunctions[i].hidden) then
+      list.Add(ffunctions[i].helpline);
+end;
+
 procedure CExtensionFile.HelpLines(prefix: string; inchidden: Boolean; var list: TStringList);
 var
   i: Integer;
 begin
   for i := 0 to fcfunctions - 1 do
-    if (Pos(prefix, ffunctions[i].name) = 1) and (inchidden or (not ffunctions[i].hidden)) then
+    if ((prefix = '') or (Pos(prefix, ffunctions[i].name) = 1)) and
+       (inchidden or (not ffunctions[i].hidden)) then
       list.Add(ffunctions[i].helpline);
   for i := 0 to fcconstants - 1 do
-    if (Pos(prefix, fconstants[i].name) = 1) and (inchidden or (not fconstants[i].hidden)) then
+    if ((prefix = '') or (Pos(prefix, fconstants[i].name) = 1)) and
+       (inchidden or (not fconstants[i].hidden)) then
       list.Add(fconstants[i].name + '#');
 end;
 
@@ -490,6 +551,7 @@ begin
   fcuses := 0;
   SetLength(fincludes, 0);
   fcincludes := 0;
+  path := '';
   Clear;
 end;
 
@@ -512,6 +574,30 @@ begin
   hidden := False;
   SetCUses(0);
   SetCIncludes(0);
+end;
+
+procedure CExtensionPackage.Assign(other: CExtensionPackage);
+var
+  i: Integer;
+begin
+  Clear;
+  if other = nil then Exit;
+  name := other.name;
+  folder := other.folder;
+  version := other.version;
+  author := other.author;
+  date := other.date;
+  license := other.license;
+  description := other.description;
+  helpfile := other.helpfile;
+  hidden := other.hidden;
+  path := other.path;
+  SetCUses(other.fcuses);
+  for i := 0 to fcuses - 1 do
+    fuses[i] := other.fuses[i];
+  SetCIncludes(other.fcincludes);
+  for i := 0 to fcincludes - 1 do
+    fincludes[i].Assign(other.fincludes[i]);
 end;
 
 function CExtensionPackage.LoadFromStream(str: CStream; var fid: Integer): Boolean;
@@ -547,14 +633,17 @@ var
 begin
   Result := False;
   if not FileExists(fn) then Exit;
+  str := CStream.Create;
   try
-    str := CStream.Create;
-    str.LoadFromFile(fn);
-  except
-    Exit;
+    try
+      str.LoadFromFile(fn);
+      Result := LoadFromStream(str, fid);
+    except
+      Result := False;
+    end;
+  finally
+    str.Free;
   end;
-  Result := LoadFromStream(str, fid);
-  str.Free;
 end;
 
 function CExtensionPackage.SaveToStream(str: CStream): Boolean;
@@ -586,19 +675,24 @@ var
   str: CStream;
 begin
   str := CStream.Create;
-  Result := SaveToStream(str);
   try
-    str.SaveToFile(fn);
-  except
-    Result := False;
+    Result := SaveToStream(str);
+    try
+      str.SaveToFile(fn);
+    except
+      Result := False;
+    end;
+  finally
+    str.Free;
   end;
-  str.Free;
 end;
 
 function CExtensionPackage.SaveToExeStream(str: CStream): Boolean;
 var
   i: Integer;
+  dirs: TStringList;
   fn: string;
+  found: Boolean;
   mstr: TMemoryStream;
 begin
   Result := False;
@@ -608,31 +702,49 @@ begin
   str.WriteInteger(fcincludes);
   for i := 0 to fcincludes - 1 do
     fincludes[i].SaveToExeStream(str);
-  {$IFDEF DARWIN}
-  fn := ExtractFilePath(Application.ExeName) + '../Resources/extensions/' + name + '.dat';
-  {$ELSE}
-  fn := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator + name + '.dat';
-  {$ENDIF}
-  if not FileExists(fn) then
-  begin
-    fn := Extension_Directory + name + '.dat';
-    if not FileExists(fn) then
+
+  dirs := TStringList.Create;
+  try
+    if path <> '' then
+      dirs.Add(IncludeTrailingPathDelimiter(path));
+    dirs.Add(ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator);
+    if Extension_Directory <> '' then
+      dirs.Add(IncludeTrailingPathDelimiter(Extension_Directory));
+
+    found := False;
+    fn := '';
+    for i := 0 to dirs.Count - 1 do
+    begin
+      if FileExists(dirs[i] + name + '.dat') then
+      begin
+        fn := dirs[i] + name + '.dat';
+        found := True;
+        Break;
+      end;
+    end;
+
+    if not found then
     begin
       MessageDlg('Failed to locate extension data file: ' + name + '.dat', mtError, [mbOK], 0);
       Exit;
     end;
+
+    mstr := TMemoryStream.Create;
+    try
+      try
+        mstr.LoadFromFile(fn);
+      except
+        MessageDlg('Failed to save extension data file: ' + name + '.dat', mtError, [mbOK], 0);
+        Exit;
+      end;
+      str.WriteStream(mstr);
+      Result := True;
+    finally
+      mstr.Free;
+    end;
+  finally
+    dirs.Free;
   end;
-  mstr := TMemoryStream.Create;
-  try
-    mstr.LoadFromFile(fn);
-  except
-    MessageDlg('Failed to save extension data file: ' + name + '.dat', mtError, [mbOK], 0);
-    mstr.Free;
-    Exit;
-  end;
-  str.WriteStream(mstr);
-  mstr.Free;
-  Result := True;
 end;
 
 function CExtensionPackage.FunctionFindName(nm: string; inchidden: Boolean): CExtensionFunction;
@@ -685,6 +797,14 @@ var
 begin
   for i := 0 to fcincludes - 1 do
     fincludes[i].ConstantNames(inchidden, list);
+end;
+
+procedure CExtensionPackage.HelpLines(inchidden: Boolean; var list: TStringList);
+var
+  i: Integer;
+begin
+  for i := 0 to fcincludes - 1 do
+    fincludes[i].HelpLines(inchidden, list);
 end;
 
 procedure CExtensionPackage.HelpLines(prefix: string; inchidden: Boolean; var list: TStringList);

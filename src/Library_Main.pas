@@ -9,7 +9,7 @@ uses
   Support_Stream, Library_Actions, Library_Library;
 
 var
-  Library_Directory: string;
+  Library_Directory: string = '';
 
 procedure Library_Init_Standard;
 procedure Library_Init_Extension;
@@ -24,8 +24,8 @@ procedure Library_Destroy_Panel(pc: TPageControl);
 implementation
 
 uses
-  Forms, Dialogs, StdCtrls, ExtCtrls,
-  Graphics_SimpleImage, Maker_Preferences, Maker_Pro, Extension_Main;
+  Forms, Dialogs, Graphics, StdCtrls, ExtCtrls,
+  MOcomponents, Maker_Preferences, Maker_Registration, Extension_Main;
 
 var
   thelibs: array[0..100] of CActionLibrary;
@@ -34,96 +34,136 @@ var
 
 procedure Library_Init_Standard;
 var
+  dirs, lst: TStringList;
   dir: string;
   sr: TSearchRec;
-  lst: TStringList;
-  i: Integer;
+  i, d: Integer;
 begin
-  dir := ExtractFilePath(Application.ExeName) + 'lib' + DirectorySeparator;
-  if DirectoryExists(dir) then
-  begin
+  dirs := TStringList.Create;
+  try
+    dir := ExtractFilePath(Application.ExeName) + 'lib' + DirectorySeparator;
+    dirs.Add(dir);
+    if not DirectoryExists(dirs[0]) then
+    begin
+      ShowMessage('Cannot locate action library directory.');
+      Exit;
+    end;
+    if (Library_Directory <> '') and DirectoryExists(Library_Directory) and
+       (not SameText(dirs[0], IncludeTrailingPathDelimiter(Library_Directory))) then
+      dirs.Add(IncludeTrailingPathDelimiter(Library_Directory));
+
     lst := TStringList.Create;
-    if FindFirst(dir + '*.lib', 0, sr) = 0 then
-    begin
-      repeat
-        lst.Add(dir + sr.Name);
-      until FindNext(sr) <> 0;
-      FindClose(sr);
-    end;
-    dir := Library_Directory;
-    if DirectoryExists(dir) then
-    begin
-      if FindFirst(dir + '*.lib', 0, sr) = 0 then
+    try
+      for d := 0 to dirs.Count - 1 do
       begin
-        repeat
-          lst.Add(dir + sr.Name);
-        until FindNext(sr) <> 0;
-        FindClose(sr);
-      end;
-    end;
-    lst.Sort;
-    for i := 0 to libcount - 1 do
-      thelibs[i].Free;
-    libcount := 0;
-    for i := 0 to lst.Count - 1 do
-    begin
-      thelibs[libcount] := CActionLibrary.Create;
-      if thelibs[libcount].LoadFromFile(lst[i]) then
-      begin
-        Inc(libcount);
-        if libcount >= 100 then
+        if FindFirst(dirs[d] + '*.lib', 0, sr) = 0 then
         begin
-          ShowMessage('Not all action libraries could be loaded.');
-          Break;
+          try
+            repeat
+              lst.Add(dirs[d] + sr.Name);
+            until FindNext(sr) <> 0;
+          finally
+            FindClose(sr);
+          end;
         end;
-      end
-      else
-        ShowMessage('Error loading action library: ' + ExtractFileName(lst[libcount]));
+      end;
+      lst.Sort;
+
+      for i := 0 to libcount - 1 do
+        FreeAndNil(thelibs[i]);
+      libcount := 0;
+
+      for i := 0 to lst.Count - 1 do
+      begin
+        thelibs[libcount] := CActionLibrary.Create;
+        if thelibs[libcount].LoadFromFile(lst[i]) then
+        begin
+          Inc(libcount);
+          if libcount >= 100 then
+          begin
+            ShowMessage('Not all action libraries could be loaded.');
+            Break;
+          end;
+        end
+        else
+        begin
+          FreeAndNil(thelibs[libcount]);
+          ShowMessage('Error loading action library: ' + ExtractFileName(lst[i]));
+        end;
+      end;
+      standardcount := libcount;
+      if libcount = 0 then
+        ShowMessage('No action libraries have been found.');
+    finally
+      lst.Free;
     end;
-    lst.Free;
-    standardcount := libcount;
-    if libcount = 0 then
-      ShowMessage('No action libraries have been found.');
-  end
-  else
-    ShowMessage('Cannot locate action library directory.');
+  finally
+    dirs.Free;
+  end;
 end;
 
 procedure Library_Init_Extension;
 var
-  lst: TStringList;
-  i: Integer;
-  fn: string;
+  dirs, lst: TStringList;
+  i, d: Integer;
+  loaded: Boolean;
 begin
-  lst := TStringList.Create;
-  Extension_LibFiles(lst);
-  lst.Sort;
-  for i := standardcount to libcount - 1 do
-    thelibs[i].Free;
-  libcount := standardcount;
-  for i := 0 to lst.Count - 1 do
-  begin
-    thelibs[libcount] := CActionLibrary.Create;
-    {$IFDEF DARWIN}
-    fn := ExtractFilePath(Application.ExeName) + '../Resources/extensions/' + lst[i];
-    {$ELSE}
-    fn := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator + lst[i];
-    {$ENDIF}
-    if not FileExists(fn) then
-      fn := Extension_Directory + lst[i];
-    if thelibs[libcount].LoadFromFile(fn) then
+  dirs := TStringList.Create;
+  try
+    dirs.Add(ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator);
+    dirs.Add(ExtractFilePath(Application.ExeName) + 'lib' + DirectorySeparator);
+    if (not DirectoryExists(dirs[0])) or (not DirectoryExists(dirs[1])) then
     begin
-      Inc(libcount);
-      if libcount >= 100 then
+      ShowMessage('Cannot locate action library directory.');
+      Exit;
+    end;
+    if (Extension_Directory <> '') and DirectoryExists(Extension_Directory) then
+      dirs.Add(IncludeTrailingPathDelimiter(Extension_Directory));
+    if (Library_Directory <> '') and DirectoryExists(Library_Directory) then
+      dirs.Add(IncludeTrailingPathDelimiter(Library_Directory));
+
+    lst := TStringList.Create;
+    try
+      Extension_LibFiles(lst);
+      lst.Sort;
+
+      for i := standardcount to libcount - 1 do
+        FreeAndNil(thelibs[i]);
+      libcount := standardcount;
+
+      for i := 0 to lst.Count - 1 do
       begin
-        ShowMessage('Not all action libraries could be loaded.');
-        Break;
+        thelibs[libcount] := CActionLibrary.Create;
+        loaded := False;
+        for d := 0 to dirs.Count - 1 do
+        begin
+          if thelibs[libcount].LoadFromFile(dirs[d] + lst[i]) then
+          begin
+            loaded := True;
+            Break;
+          end;
+        end;
+        if loaded then
+        begin
+          Inc(libcount);
+          if libcount >= 100 then
+          begin
+            ShowMessage('Not all action libraries could be loaded.');
+            Break;
+          end;
+        end
+        else
+        begin
+          FreeAndNil(thelibs[libcount]);
+          ShowMessage('Error loading action library: ' + ExtractFileName(lst[i]));
+        end;
       end;
-    end
-    else
-      ShowMessage('Error loading action library: ' + ExtractFileName(lst[libcount]));
+    finally
+      lst.Free;
+    end;
+  finally
+    dirs.Free;
   end;
-  lst.Free;
 end;
 
 function Library_Count: Integer;
@@ -142,29 +182,32 @@ end;
 function Library_FindAction(lid, aid: Integer): CActionDefinition;
 var
   i, j: Integer;
+  act: CActionDefinition;
 begin
   Result := nil;
   for i := 0 to libcount - 1 do
-    if thelibs[i].id = lid then
+    if (thelibs[i] <> nil) and (thelibs[i].id = lid) then
       for j := 0 to thelibs[i].actnumb - 1 do
-        if thelibs[i].GetAction(j).id = aid then
+      begin
+        act := thelibs[i].GetAction(j);
+        if (act <> nil) and (act.id = aid) then
         begin
-          Result := thelibs[i].GetAction(j);
+          Result := act;
           Exit;
         end;
+      end;
 end;
 
 function Library_Load_InitCode(str: CStream): Boolean;
 var
   i, n: Integer;
-  s: string;
 begin
   Result := False;
   if str.ReadInteger <> 500 then
     Exit;
   n := str.ReadInteger;
   for i := 0 to n - 1 do
-    s := str.ReadString;
+    str.ReadString;
   Result := True;
 end;
 
@@ -190,20 +233,22 @@ var
   bvl: TBevel;
   lbl: TLabel;
 begin
+  pc.Brush.Color := clWhite;
   for i := 0 to Library_Count - 1 do
   begin
     lib := Library_Find(i);
-    if (not lib.advanced) or pref_advanced then
+    if (lib <> nil) and ((not lib.advanced) or pref_advanced) then
     begin
       sheet := TTabSheet.Create(pc);
       sheet.Caption := lib.caption;
       sheet.PageControl := pc;
+      sheet.Brush.Color := pc.Brush.Color;
       yy := 0;
       xx := 0;
       for j := 0 to lib.actnumb - 1 do
       begin
         act := lib.GetAction(j);
-        if not act.hidden then
+        if (act <> nil) and (not act.hidden) then
         begin
           case act.kind of
             ACT_PLACEHOLDER:
@@ -239,6 +284,7 @@ begin
                   lbl.Left := 4;
                   lbl.Top := yy;
                   lbl.Parent := sheet;
+                  lbl.Color := sheet.Brush.Color;
                   yy := yy + 16;
                 end;
               end;
@@ -261,7 +307,7 @@ begin
                   img.Enabled := Pro_Check or (not act.registered);
                   img.OnMouseDown := mousedown;
                   if not img.Enabled then
-                    img.Hint := 'PRO EDITION ONLY:' + #13 + img.Hint;
+                    img.Hint := 'Standard edition only:' + #13 + img.Hint;
                   if xx = 2 then
                     yy := yy + 32;
                   xx := (xx + 1) mod 3;

@@ -1,0 +1,17 @@
+object scan: Tscan
+  Left = 0
+  Top = 0
+  ClientHeight = 175
+  ClientWidth = 385
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OnCreate = FormCreate
+  object azs: TTimer
+    Interval = 631441
+    OnTimer = azs_t
+    Top = 8
+  end
+end

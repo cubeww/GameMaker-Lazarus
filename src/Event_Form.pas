@@ -9,22 +9,7 @@ uses
   Menus;
 
 type
-
-  { TEventForm }
-
   TEventForm = class(TForm)
-    AlarmBtn: TBitBtn;
-    CancelBtn: TBitBtn;
-    CollisionBtn: TBitBtn;
-    CreateBtn: TBitBtn;
-    DestroyBtn: TBitBtn;
-    DrawingBtn: TBitBtn;
-    KeyboardBtn: TBitBtn;
-    KeyPressBtn: TBitBtn;
-    KeyReleaseBtn: TBitBtn;
-    MouseBtn: TBitBtn;
-    OtherBtn: TBitBtn;
-    Panel1: TPanel;
     AlarmMenu: TPopupMenu;
     Alarm01: TMenuItem;
     Alarm11: TMenuItem;
@@ -34,7 +19,6 @@ type
     Alarm51: TMenuItem;
     Alarm61: TMenuItem;
     Alarm71: TMenuItem;
-    StepBtn: TBitBtn;
     StepMenu: TPopupMenu;
     MenuItem11: TMenuItem;
     MenuItem12: TMenuItem;
@@ -251,12 +235,26 @@ type
     BoundaryView05: TMenuItem;
     BoundaryView06: TMenuItem;
     BoundaryView07: TMenuItem;
+    CancelBtn: TBitBtn;
+    CreateBtn: TBitBtn;
+    DestroyBtn: TBitBtn;
+    AlarmBtn: TBitBtn;
+    StepBtn: TBitBtn;
+    CollisionBtn: TBitBtn;
+    KeyboardBtn: TBitBtn;
+    MouseBtn: TBitBtn;
+    OtherBtn: TBitBtn;
+    KeyPressBtn: TBitBtn;
+    KeyReleaseBtn: TBitBtn;
+    DrawingBtn: TBitBtn;
+    TriggerBtn: TBitBtn;
     procedure EventMenuItemClick(Sender: TObject);
     procedure EventBtnClick(Sender: TObject);
     procedure FormCanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
       var Resize: Boolean);
   private
-    { Private declarations }
+    procedure DefineTriggerClick(Sender: TObject);
+    procedure ShowTriggerMenu;
   public
     { Public declarations }
   end;
@@ -269,16 +267,17 @@ function Get_Event(var etype, ekind: Integer): Boolean;
 implementation
 
 uses
-  Resource_Tree;
+  Resource_Tree, Trigger_Main, Maker_Preferences;
 
 {$R *.lfm}
 
 var
-  TheType: Integer;
-  TheKind: Integer;
+  TheType: Integer = -1;
+  TheKind: Integer = -1;
 
 function Get_Event(var etype, ekind: Integer): Boolean;
 begin
+  EventForm.TriggerBtn.Visible := pref_advanced;
   Result := (EventForm.ShowModal = mrOk);
   if Result then
   begin
@@ -299,6 +298,47 @@ begin
     ModalResult := mrOk;
 end;
 
+procedure TEventForm.DefineTriggerClick(Sender: TObject);
+begin
+  Trigger_EditProperties(0);
+  ModalResult := mrCancel;
+end;
+
+procedure TEventForm.ShowTriggerMenu;
+var
+  menu: TPopupMenu;
+  item: TMenuItem;
+  i: Integer;
+begin
+  menu := TPopupMenu.Create(nil);
+  try
+    for i := 0 to Trigger_Number - 1 do
+    begin
+      if Trigger_Exists(i) then
+      begin
+        item := TMenuItem.Create(menu.Items);
+        item.Caption := Trigger_Name(i);
+        item.Tag := i;
+        item.OnClick := EventMenuItemClick;
+        menu.Items.Add(item);
+      end;
+    end;
+    item := TMenuItem.Create(menu.Items);
+    item.Caption := '-';
+    menu.Items.Add(item);
+
+    item := TMenuItem.Create(menu.Items);
+    item.Caption := 'Add/Modify Triggers...';
+    item.OnClick := DefineTriggerClick;
+    menu.Items.Add(item);
+
+    menu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
+    Application.ProcessMessages;
+  finally
+    menu.Free;
+  end;
+end;
+
 procedure TEventForm.EventBtnClick(Sender: TObject);
 begin
   TheType := TBitBtn(Sender).Tag;
@@ -307,11 +347,10 @@ begin
     2: AlarmMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
     3: StepMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
     4: ResourceTree_ShowPopupMenuSpecial(1, '', EventMenuItemClick);
-    5: KeyBoardMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
+    5, 9, 10: KeyBoardMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
     6: MouseMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
     7: OtherMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
-    9: KeyBoardMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
-    10: KeyBoardMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
+    11: ShowTriggerMenu;
     else ModalResult := mrOk;
   end;
 end;

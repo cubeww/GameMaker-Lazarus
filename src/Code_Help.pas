@@ -15,7 +15,7 @@ uses
   SysUtils, Forms, Extension_Main;
 
 var
-  help_function_names: TStringList;
+  help_function_names: TStringList = nil;
 
 procedure Code_Help_Init;
 var
@@ -23,7 +23,7 @@ var
   i: Integer;
 begin
   help_function_names := TStringList.Create;
-  fn := ExtractFilePath(Application.ExeName) + 'fnames';
+  fn := ExtractFilePath(ParamStr(0)) + 'fnames';
   if FileExists(fn) then
     help_function_names.LoadFromFile(fn);
   for i := help_function_names.Count - 1 downto 0 do
@@ -42,9 +42,10 @@ var
   i: Integer;
 begin
   lst.Clear;
-  for i := 0 to help_function_names.Count - 1 do
-    if Pos(str, help_function_names[i]) = 1 then
-      lst.Add(help_function_names[i]);
+  if help_function_names <> nil then
+    for i := 0 to help_function_names.Count - 1 do
+      if Pos(str, help_function_names[i]) = 1 then
+        lst.Add(help_function_names[i]);
   Extension_HelpLines(str, lst);
   lst.Sort;
   Result := lst.Count > 0;
@@ -52,5 +53,8 @@ end;
 
 initialization
   Code_Help_Init;
+
+finalization
+  FreeAndNil(help_function_names);
 
 end.

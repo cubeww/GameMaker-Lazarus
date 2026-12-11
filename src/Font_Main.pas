@@ -8,7 +8,7 @@ uses
   Classes, SysUtils, Support_Stream, Font_Class;
 
 var
-  Font_Changed: Boolean;
+  Font_Changed: Boolean = False;
 
 procedure Font_Init;
 function Font_Load(str: CStream): Boolean;
@@ -22,6 +22,9 @@ function Font_Exists(ind: Integer): Boolean;
 function Font_Name(ind: Integer): string;
 procedure Font_SetName(ind: Integer; name: string);
 function Font_Find(name: string): Integer;
+function Font_LastChanged(ind: Integer): TDateTime;
+procedure Font_SetChanged(ind: Integer);
+procedure Font_SetLastChanged(ind: Integer; dt: TDateTime);
 function Font_Data(ind: Integer): CFont;
 function Font_ImageIndex(ind: Integer): Integer;
 procedure Font_EditProperties(ind: Integer);
@@ -36,7 +39,26 @@ var
   items: array of CFont = nil;
   forms: array of TFontForm = nil;
   names: array of string = nil;
+  lastchanged: array of TDateTime = nil;
   number: Integer = 0;
+
+function ReadCompressedCStream(str: CStream): CStream;
+var
+  mem: TMemoryStream;
+begin
+  mem := str.ReadStreamC;
+  try
+    Result := CStream.Create;
+    if mem.Size > 0 then
+    begin
+      mem.Position := 0;
+      Result.CopyFrom(mem, mem.Size);
+      Result.Position := 0;
+    end;
+  finally
+    mem.Free;
+  end;
+end;
 
 procedure Font_Init;
 var
@@ -52,6 +74,7 @@ begin
     items := nil;
     forms := nil;
     names := nil;
+    lastchanged := nil;
     number := 0;
   end;
   Font_Changed := False;
@@ -59,29 +82,44 @@ end;
 
 function Font_Load(str: CStream): Boolean;
 var
-  i: Integer;
+  ver, i: Integer;
+  cstr: CStream;
   exists: Boolean;
 begin
   Result := False;
   Font_Init;
-  if str.ReadInteger <> 540 then
+  ver := str.ReadInteger;
+  if (ver <> 540) and (ver <> 800) then
     Exit;
   number := str.ReadInteger;
   SetLength(items, number);
   SetLength(forms, number);
   SetLength(names, number);
+  SetLength(lastchanged, number);
   for i := 0 to number - 1 do
   begin
-    exists := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    if exists then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CFont.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
+    if ver < 800 then
+      cstr := str
+    else
+      cstr := ReadCompressedCStream(str);
+    try
+      exists := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      if exists then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CFont.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   Font_Changed := False;
@@ -90,29 +128,44 @@ end;
 
 function Font_Merge(str: CStream; var delta: Integer): Boolean;
 var
-  n, i: Integer;
+  ver, n, i: Integer;
+  cstr: CStream;
   exists: Boolean;
 begin
   Result := False;
   delta := number;
-  if str.ReadInteger <> 540 then
+  ver := str.ReadInteger;
+  if (ver <> 540) and (ver <> 800) then
     Exit;
   n := str.ReadInteger;
   SetLength(items, number + n);
   SetLength(forms, number + n);
   SetLength(names, number + n);
+  SetLength(lastchanged, number + n);
   for i := number to number + n - 1 do
   begin
-    exists := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    if exists then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CFont.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
+    if ver < 800 then
+      cstr := str
+    else
+      cstr := ReadCompressedCStream(str);
+    try
+      exists := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      if exists then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CFont.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   number := number + n;
@@ -124,18 +177,27 @@ end;
 function Font_Save(str: CStream; exe: Boolean): Boolean;
 var
   i: Integer;
+  cstr: CStream;
 begin
   Result := False;
-  str.WriteInteger(540);
+  str.WriteInteger(800);
   str.WriteInteger(number);
   for i := 0 to number - 1 do
   begin
-    str.WriteBoolean(items[i] <> nil);
-    if items[i] <> nil then
-    begin
-      str.WriteString(names[i]);
-      if not items[i].SaveToStream(str, exe) then
-        Exit;
+    cstr := CStream.Create;
+    try
+      cstr.WriteBoolean(items[i] <> nil);
+      if items[i] <> nil then
+      begin
+        cstr.WriteString(names[i]);
+        if not exe then
+          cstr.WriteReal(lastchanged[i]);
+        if not items[i].SaveToStream(cstr, exe) then
+          Exit;
+      end;
+      str.WriteStreamC(cstr);
+    finally
+      cstr.Free;
     end;
   end;
   Result := True;
@@ -148,10 +210,12 @@ begin
     SetLength(items, number + 5);
     SetLength(forms, number + 5);
     SetLength(names, number + 5);
+    SetLength(lastchanged, number + 5);
   end;
   Inc(number);
   items[number - 1] := CFont.Create;
   names[number - 1] := 'font' + IntToStr(number - 1);
+  lastchanged[number - 1] := Now;
   forms[number - 1] := nil;
   Result := number - 1;
   Font_Changed := True;
@@ -221,6 +285,28 @@ begin
       Result := i;
       Exit;
     end;
+end;
+
+function Font_LastChanged(ind: Integer): TDateTime;
+begin
+  Result := Now;
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+    Result := lastchanged[ind];
+end;
+
+procedure Font_SetChanged(ind: Integer);
+begin
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+  begin
+    lastchanged[ind] := Now;
+    Font_Changed := True;
+  end;
+end;
+
+procedure Font_SetLastChanged(ind: Integer; dt: TDateTime);
+begin
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+    lastchanged[ind] := dt;
 end;
 
 function Font_Data(ind: Integer): CFont;

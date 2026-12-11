@@ -8,44 +8,44 @@ uses
   Classes, SysUtils, Graphics, Controls, ImgList, Support_Stream;
 
 const
-  ACT_NORMAL = 0;
-  ACT_BEGIN = 1;
-  ACT_END = 2;
-  ACT_ELSE = 3;
-  ACT_EXIT = 4;
-  ACT_REPEAT = 5;
-  ACT_VARIABLE = 6;
-  ACT_CODE = 7;
+  ACT_NORMAL      = 0;
+  ACT_BEGIN       = 1;
+  ACT_END         = 2;
+  ACT_ELSE        = 3;
+  ACT_EXIT        = 4;
+  ACT_REPEAT      = 5;
+  ACT_VARIABLE    = 6;
+  ACT_CODE        = 7;
   ACT_PLACEHOLDER = 8;
-  ACT_SEPARATOR = 9;
-  ACT_LABEL = 10;
+  ACT_SEPARATOR   = 9;
+  ACT_LABEL       = 10;
 
   INT_NORMAL = 0;
-  INT_NONE = 1;
+  INT_NONE   = 1;
   INT_ARROWS = 2;
-  INT_CODE = 5;
-  INT_TEXT = 6;
+  INT_CODE   = 5;
+  INT_TEXT   = 6;
 
-  EXEC_NONE = 0;
+  EXEC_NONE     = 0;
   EXEC_FUNCTION = 1;
-  EXEC_CODE = 2;
+  EXEC_CODE     = 2;
 
-  ARG_EXPR = 0;
-  ARG_STRING = 1;
-  ARG_BOTH = 2;
-  ARG_BOOL = 3;
-  ARG_MENU = 4;
-  ARG_SPRITE = 5;
-  ARG_SOUND = 6;
+  ARG_EXPR       = 0;
+  ARG_STRING     = 1;
+  ARG_BOTH       = 2;
+  ARG_BOOL       = 3;
+  ARG_MENU       = 4;
+  ARG_SPRITE     = 5;
+  ARG_SOUND      = 6;
   ARG_BACKGROUND = 7;
-  ARG_PATH = 8;
-  ARG_SCRIPT = 9;
-  ARG_OBJECT = 10;
-  ARG_ROOM = 11;
-  ARG_FONT = 12;
-  ARG_COLOR = 13;
-  ARG_TIMELINE = 14;
-  ARG_FONTSTR = 15;
+  ARG_PATH       = 8;
+  ARG_SCRIPT     = 9;
+  ARG_OBJECT     = 10;
+  ARG_ROOM       = 11;
+  ARG_FONT       = 12;
+  ARG_COLOR      = 13;
+  ARG_TIMELINE   = 14;
+  ARG_FONTSTR    = 15;
 
 type
   CActionDefinition = class(TObject)
@@ -115,6 +115,7 @@ end;
 
 constructor CActionDefinition.Create(aid: Integer);
 begin
+  inherited Create;
   image := nil;
   Clear;
   id := aid;
@@ -127,11 +128,11 @@ var
 begin
   name := '';
   id := 0;
-  image.Free;
+  FreeAndNil(image);
   image := TBitmap.Create;
+  image.Transparent := True;
   image.Width := 32;
   image.Height := 32;
-  image.Transparent := True;
   imagelist := nil;
   imageindex := -1;
   hidden := False;
@@ -162,6 +163,8 @@ function CActionDefinition.LoadFromStream(str: CStream): Boolean;
 var
   ver, i, n: Integer;
   mem: TMemoryStream;
+  s1, s2, s3: string;
+  k: Integer;
 begin
   Result := False;
   Clear;
@@ -171,8 +174,13 @@ begin
   name := str.ReadString;
   id := str.ReadInteger;
   mem := str.ReadStream;
-  image.LoadFromStream(mem);
-  mem.Free;
+  try
+    mem.Position := 0;
+    if mem.Size > 0 then
+      image.LoadFromStream(mem);
+  finally
+    mem.Free;
+  end;
   hidden := str.ReadBoolean;
   advanced := str.ReadBoolean;
   if ver >= 520 then
@@ -189,10 +197,17 @@ begin
   n := str.ReadInteger;
   for i := 0 to n - 1 do
   begin
-    fargname[i] := str.ReadString;
-    fargkind[i] := str.ReadInteger;
-    fargdefault[i] := str.ReadString;
-    fargmenu[i] := str.ReadString;
+    s1 := str.ReadString;
+    k := str.ReadInteger;
+    s2 := str.ReadString;
+    s3 := str.ReadString;
+    if i < 8 then
+    begin
+      fargname[i] := s1;
+      fargkind[i] := k;
+      fargdefault[i] := s2;
+      fargmenu[i] := s3;
+    end;
   end;
   exectype := str.ReadInteger;
   execinfo := str.ReadString;

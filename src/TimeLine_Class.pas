@@ -5,7 +5,7 @@ unit TimeLine_Class;
 interface
 
 uses
-  Classes, SysUtils, Support_Stream, Event_Class;
+  Classes, SysUtils, Support_Stream, Action_Class, Event_Class;
 
 type
   CTimeLine = class(TObject)
@@ -16,6 +16,7 @@ type
     function GetEvent(n: Integer): CEvent;
     function GetStep(n: Integer): Integer;
     procedure Sort;
+    procedure MergeSame;
   public
     property numb: Integer read fnumb;
     property events[n: Integer]: CEvent read GetEvent;
@@ -27,14 +28,16 @@ type
     procedure Assign(tl: CTimeLine);
     function LoadFromStream(str: CStream): Boolean;
     function SaveToStream(str: CStream): Boolean;
-    procedure Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer);
+    procedure Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer); overload;
+    procedure Adjust(mapSnd, mapSpr, mapBgr, mapPth, mapScr, mapObj, mapRm, mapFnt, mapTl: TActionMapFunc); overload;
     function Find(step: Integer): Integer;
     function Add(step: Integer): Integer;
-    function Delete(step: Integer): Boolean;
-    function Duplicate(oldstep, newstep: Integer): Integer;
+    function Delete(first, last: Integer): Boolean;
+    procedure Duplicate(first, last, tostep: Integer);
     function Change(oldstep, newstep: Integer): Integer;
-    procedure Shift(first, span, amount: Integer);
-    procedure Merge(first, span: Integer);
+    procedure Shift(first, last, tostep: Integer);
+    procedure Spread(first, last, perc: Integer);
+    procedure Merge(first, last: Integer);
   end;
 
 implementation
@@ -71,8 +74,29 @@ begin
       end;
 end;
 
+procedure CTimeLine.MergeSame;
+var
+  i, j: Integer;
+begin
+  for i := fnumb - 2 downto 0 do
+  begin
+    if fsteps[i + 1] = fsteps[i] then
+    begin
+      fevents[i].Merge(fevents[i + 1]);
+      fevents[i + 1].Free;
+      for j := i + 1 to fnumb - 2 do
+      begin
+        fevents[j] := fevents[j + 1];
+        fsteps[j] := fsteps[j + 1];
+      end;
+      Dec(fnumb);
+    end;
+  end;
+end;
+
 constructor CTimeLine.Create;
 begin
+  inherited Create;
   fnumb := 0;
   Clear;
 end;
@@ -169,6 +193,16 @@ begin
       fevents[i].Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl);
 end;
 
+procedure CTimeLine.Adjust(mapSnd, mapSpr, mapBgr, mapPth, mapScr, mapObj, mapRm, mapFnt, mapTl: TActionMapFunc);
+var
+  i, j: Integer;
+begin
+  for i := 0 to fnumb - 1 do
+    if fevents[i].numb > 0 then
+      for j := 0 to fevents[i].numb - 1 do
+        fevents[i].actions[j].Adjust(mapSnd, mapSpr, mapBgr, mapPth, mapScr, mapObj, mapRm, mapFnt, mapTl);
+end;
+
 function CTimeLine.Find(step: Integer): Integer;
 var
   i: Integer;
@@ -209,49 +243,73 @@ begin
   Result := pos;
 end;
 
-function CTimeLine.Delete(step: Integer): Boolean;
+function CTimeLine.Delete(first, last: Integer): Boolean;
 var
-  i, pos: Integer;
+  i, i1, i2, cnt: Integer;
 begin
   Result := False;
-  pos := -1;
+  i1 := -1;
+  i2 := -1;
   for i := 0 to fnumb - 1 do
-    if fsteps[i] = step then
-      pos := i;
-  if pos < 0 then
-    Exit;
-  Dec(fnumb);
-  fevents[pos].Free;
-  for i := pos to fnumb - 1 do
+    if fsteps[i] >= first then
+    begin
+      i1 := i;
+      Break;
+    end;
+  for i := fnumb - 1 downto 0 do
+    if fsteps[i] <= last then
+    begin
+      i2 := i;
+      Break;
+    end;
+  if (i1 >= 0) and (i1 <= i2) then
   begin
-    fevents[i] := fevents[i + 1];
-    fsteps[i] := fsteps[i + 1];
+    cnt := i2 - i1 + 1;
+    for i := i1 to i2 do
+      fevents[i].Free;
+    for i := i2 + 1 to fnumb - 1 do
+    begin
+      fevents[i - cnt] := fevents[i];
+      fsteps[i - cnt] := fsteps[i];
+    end;
+    Dec(fnumb, cnt);
+    Result := True;
   end;
-  Result := True;
 end;
 
-function CTimeLine.Duplicate(oldstep, newstep: Integer): Integer;
+procedure CTimeLine.Duplicate(first, last, tostep: Integer);
 var
-  i, pos, pos2, n: Integer;
+  i, i1, i2, cnt: Integer;
 begin
-  Result := -1;
-  pos := -1;
+  i1 := -1;
+  i2 := -1;
   for i := 0 to fnumb - 1 do
-    if fsteps[i] = oldstep then
-      pos := i;
-  if pos < 0 then
-    Exit;
-  pos2 := -1;
-  for i := 0 to fnumb - 1 do
-    if fsteps[i] = newstep then
-      pos2 := i;
-  if pos2 >= 0 then
-    Exit;
-  n := Add(newstep);
-  if n <= pos then
-    Inc(pos);
-  fevents[n].Assign(fevents[pos]);
-  Result := n;
+    if fsteps[i] >= first then
+    begin
+      i1 := i;
+      Break;
+    end;
+  for i := fnumb - 1 downto 0 do
+    if fsteps[i] <= last then
+    begin
+      i2 := i;
+      Break;
+    end;
+  if (i1 >= 0) and (i2 >= 0) and (i1 <= i2) then
+  begin
+    cnt := i2 - i1 + 1;
+    SetLength(fevents, fnumb + cnt);
+    SetLength(fsteps, fnumb + cnt);
+    for i := i1 to i2 do
+    begin
+      fevents[fnumb + i - i1] := CEvent.Create;
+      fevents[fnumb + i - i1].Assign(fevents[i]);
+      fsteps[fnumb + i - i1] := tostep + fsteps[i] - first;
+    end;
+    Inc(fnumb, cnt);
+    Sort;
+    MergeSame;
+  end;
 end;
 
 function CTimeLine.Change(oldstep, newstep: Integer): Integer;
@@ -273,33 +331,48 @@ begin
   if pos2 >= 0 then
     Exit;
   ev := CEvent.Create;
-  ev.Assign(fevents[pos]);
-  Delete(oldstep);
-  n := Add(newstep);
-  fevents[n].Assign(ev);
-  ev.Free;
-  Result := n;
+  try
+    ev.Assign(fevents[pos]);
+    Delete(oldstep, oldstep);
+    n := Add(newstep);
+    fevents[n].Assign(ev);
+    Result := n;
+  finally
+    ev.Free;
+  end;
 end;
 
-procedure CTimeLine.Shift(first, span, amount: Integer);
+procedure CTimeLine.Shift(first, last, tostep: Integer);
 var
   i: Integer;
 begin
   for i := 0 to fnumb - 1 do
-    if (fsteps[i] >= first) and (fsteps[i] <= first + span) then
-      fsteps[i] := fsteps[i] + amount;
+    if (fsteps[i] >= first) and (fsteps[i] <= last) then
+      fsteps[i] := tostep + fsteps[i] - first;
   Sort;
+  MergeSame;
 end;
 
-procedure CTimeLine.Merge(first, span: Integer);
+procedure CTimeLine.Spread(first, last, perc: Integer);
+var
+  i: Integer;
+begin
+  for i := 0 to fnumb - 1 do
+    if (fsteps[i] >= first) and (fsteps[i] <= last) then
+      fsteps[i] := first + Round((perc * (fsteps[i] - first)) / 100.0);
+  Sort;
+  MergeSame;
+end;
+
+procedure CTimeLine.Merge(first, last: Integer);
 var
   i: Integer;
 begin
   i := Add(first);
-  while (i + 1 < fnumb) and (fsteps[i + 1] <= first + span) do
+  while (i + 1 < fnumb) and (fsteps[i + 1] <= last) do
   begin
     fevents[i].Merge(fevents[i + 1]);
-    Delete(fsteps[i + 1]);
+    Delete(fsteps[i + 1], fsteps[i + 1]);
   end;
 end;
 

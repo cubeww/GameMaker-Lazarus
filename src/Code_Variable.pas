@@ -117,11 +117,13 @@ begin
   AddGlobalVariable('argument13');
   AddGlobalVariable('argument14');
   AddGlobalVariable('argument15');
+  AddGlobalVariable('argument_count');
   AddGlobalVariable('room');
   AddGlobalVariable('room_first');
   AddGlobalVariable('room_last');
   AddGlobalVariable('transition_kind');
   AddGlobalVariable('transition_steps');
+  AddGlobalVariable('transition_color');
   AddGlobalVariable('score');
   AddGlobalVariable('lives');
   AddGlobalVariable('health');
@@ -199,10 +201,15 @@ begin
   AddGlobalVariable('event_object');
   AddGlobalVariable('event_action');
   AddGlobalVariable('secure_mode');
+  AddGlobalVariable('debug_mode');
   AddGlobalVariable('error_occurred');
   AddGlobalVariable('error_last');
+  AddGlobalVariable('gamemaker_registered');
+  AddGlobalVariable('gamemaker_pro');
   AddGlobalVariable('gamemaker_version');
   AddGlobalVariable('os_type');
+  AddGlobalVariable('os_device');
+  AddGlobalVariable('display_aa');
 end;
 
 procedure InitLocalVariables;
@@ -256,6 +263,8 @@ begin
   AddLocalVariable('timeline_index');
   AddLocalVariable('timeline_position');
   AddLocalVariable('timeline_speed');
+  AddLocalVariable('timeline_running');
+  AddLocalVariable('timeline_loop');
 end;
 
 initialization

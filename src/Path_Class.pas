@@ -63,6 +63,7 @@ type
     procedure GetPosition(pos: Real; var x, y, sp: Real);
     function XPosition(pos: Real): Real;
     function YPosition(pos: Real): Real;
+    function Speed(pos: Real): Real;
     procedure Center(var cx, cy: Real);
     procedure Reverse;
     procedure Mirror;
@@ -70,9 +71,12 @@ type
     procedure Rotate(deg: Real);
     procedure Scale(sx, sy: Real);
     procedure Shift(dx, dy: Real);
+    procedure Append(pth: CPath);
   end;
 
 implementation
+
+{ CPath }
 
 function CPath.GetPoint(n: Integer): RWayPoint;
 begin
@@ -219,6 +223,7 @@ end;
 
 constructor CPath.Create;
 begin
+  inherited Create;
   fnumb := 0;
   fpoints := nil;
   inumb := 0;
@@ -231,10 +236,21 @@ begin
   snapy := 16;
 end;
 
+destructor CPath.Destroy;
+begin
+  Clear;
+  inherited Destroy;
+end;
+
 procedure CPath.Assign(pth: CPath);
 var
   i: Integer;
 begin
+  if pth = nil then
+  begin
+    Clear;
+    Exit;
+  end;
   fkind := pth.fkind;
   fclosed := pth.fclosed;
   fprecision := pth.fprecision;
@@ -254,12 +270,7 @@ begin
   SetLength(fpoints, 0);
   inumb := 0;
   SetLength(ipoints, 0);
-end;
-
-destructor CPath.Destroy;
-begin
-  Clear;
-  inherited Destroy;
+  flength := 0;
 end;
 
 function CPath.LoadFromStream(str: CStream): Boolean;
@@ -437,6 +448,14 @@ begin
   Result := y;
 end;
 
+function CPath.Speed(pos: Real): Real;
+var
+  x, y, sp: Real;
+begin
+  GetPosition(pos, x, y, sp);
+  Result := sp;
+end;
+
 procedure CPath.Center(var cx, cy: Real);
 var
   minx, maxx, miny, maxy: Real;
@@ -547,6 +566,20 @@ begin
     fpoints[i].x := dx + fpoints[i].x;
     fpoints[i].y := dy + fpoints[i].y;
   end;
+  ComputeInternal;
+end;
+
+procedure CPath.Append(pth: CPath);
+var
+  i: Integer;
+begin
+  if (pth = nil) or (pth.fnumb <= 0) then
+    Exit;
+  if System.Length(fpoints) < fnumb + pth.fnumb then
+    SetLength(fpoints, fnumb + pth.fnumb);
+  for i := 0 to pth.fnumb - 1 do
+    fpoints[fnumb + i] := pth.fpoints[i];
+  fnumb := fnumb + pth.fnumb;
   ComputeInternal;
 end;
 

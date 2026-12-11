@@ -9,7 +9,7 @@ uses
   Support_Stream, Background_Class;
 
 var
-  Background_Changed: Boolean;
+  Background_Changed: Boolean = False;
 
 procedure Background_Init;
 function Background_Load(str: CStream): Boolean;
@@ -23,6 +23,9 @@ function Background_Exists(numb: Integer): Boolean;
 function Background_Name(numb: Integer): string;
 procedure Background_SetName(numb: Integer; name: string);
 function Background_Find(name: string): Integer;
+function Background_LastChanged(numb: Integer): TDateTime;
+procedure Background_SetChanged(numb: Integer);
+procedure Background_SetLastChanged(numb: Integer; dt: TDateTime);
 function Background_Data(numb: Integer): CBackground;
 function Background_ImageIndex(numb: Integer): Integer;
 procedure Background_EditProperties(numb: Integer);
@@ -38,8 +41,27 @@ var
   items: array of CBackground = nil;
   forms: array of TBackgroundForm = nil;
   names: array of string = nil;
+  lastchanged: array of TDateTime = nil;
   images: array of Integer = nil;
   number: Integer = 0;
+
+function ReadCompressedCStream(str: CStream): CStream;
+var
+  mem: TMemoryStream;
+begin
+  mem := str.ReadStreamC;
+  try
+    Result := CStream.Create;
+    if mem.Size > 0 then
+    begin
+      mem.Position := 0;
+      Result.CopyFrom(mem, mem.Size);
+      Result.Position := 0;
+    end;
+  finally
+    mem.Free;
+  end;
+end;
 
 procedure Background_Init;
 var
@@ -55,6 +77,7 @@ begin
     items := nil;
     forms := nil;
     names := nil;
+    lastchanged := nil;
     images := nil;
     number := 0;
   end;
@@ -63,35 +86,50 @@ end;
 
 function Background_Load(str: CStream): Boolean;
 var
-  i: Integer;
+  ver, i: Integer;
+  cstr: CStream;
   exists: Boolean;
   bmp: TBitmap;
 begin
   Result := False;
   Background_Init;
-  if str.ReadInteger <> 400 then
+  ver := str.ReadInteger;
+  if (ver <> 400) and (ver <> 800) then
     Exit;
   number := str.ReadInteger;
   SetLength(items, number);
   SetLength(forms, number);
   SetLength(names, number);
+  SetLength(lastchanged, number);
   SetLength(images, number);
   for i := 0 to number - 1 do
   begin
-    exists := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    images[i] := -1;
-    if exists then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CBackground.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
-      bmp := items[i].GetIcon;
-      images[i] := Resource_Icon_Add(bmp);
-      bmp.Free;
+    if ver < 800 then
+      cstr := str
+    else
+      cstr := ReadCompressedCStream(str);
+    try
+      exists := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      images[i] := -1;
+      if exists then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CBackground.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+        bmp := items[i].GetIcon;
+        images[i] := Resource_Icon_Add(bmp);
+        bmp.Free;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   Background_Changed := False;
@@ -100,35 +138,50 @@ end;
 
 function Background_Merge(str: CStream; var delta: Integer): Boolean;
 var
-  n, i: Integer;
+  ver, n, i: Integer;
+  cstr: CStream;
   exists: Boolean;
   bmp: TBitmap;
 begin
   Result := False;
   delta := number;
-  if str.ReadInteger <> 400 then
+  ver := str.ReadInteger;
+  if (ver <> 400) and (ver <> 800) then
     Exit;
   n := str.ReadInteger;
   SetLength(items, number + n);
   SetLength(forms, number + n);
   SetLength(names, number + n);
+  SetLength(lastchanged, number + n);
   SetLength(images, number + n);
   for i := number to number + n - 1 do
   begin
-    exists := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    images[i] := -1;
-    if exists then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CBackground.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
-      bmp := items[i].GetIcon;
-      images[i] := Resource_Icon_Add(bmp);
-      bmp.Free;
+    if ver < 800 then
+      cstr := str
+    else
+      cstr := ReadCompressedCStream(str);
+    try
+      exists := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      images[i] := -1;
+      if exists then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CBackground.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+        bmp := items[i].GetIcon;
+        images[i] := Resource_Icon_Add(bmp);
+        bmp.Free;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   number := number + n;
@@ -140,18 +193,27 @@ end;
 function Background_Save(str: CStream; exe: Boolean): Boolean;
 var
   i: Integer;
+  cstr: CStream;
 begin
   Result := False;
-  str.WriteInteger(400);
+  str.WriteInteger(800);
   str.WriteInteger(number);
   for i := 0 to number - 1 do
   begin
-    str.WriteBoolean(items[i] <> nil);
-    if items[i] <> nil then
-    begin
-      str.WriteString(names[i]);
-      if not items[i].SaveToStream(str, exe) then
-        Exit;
+    cstr := CStream.Create;
+    try
+      cstr.WriteBoolean(items[i] <> nil);
+      if items[i] <> nil then
+      begin
+        cstr.WriteString(names[i]);
+        if not exe then
+          cstr.WriteReal(lastchanged[i]);
+        if not items[i].SaveToStream(cstr, exe) then
+          Exit;
+      end;
+      str.WriteStreamC(cstr);
+    finally
+      cstr.Free;
     end;
   end;
   Result := True;
@@ -166,11 +228,13 @@ begin
     SetLength(items, number + 5);
     SetLength(forms, number + 5);
     SetLength(names, number + 5);
+    SetLength(lastchanged, number + 5);
     SetLength(images, number + 5);
   end;
   Inc(number);
   items[number - 1] := CBackground.Create;
   names[number - 1] := 'background' + IntToStr(number - 1);
+  lastchanged[number - 1] := Now;
   forms[number - 1] := nil;
   bmp := items[number - 1].GetIcon;
   images[number - 1] := Resource_Icon_Add(bmp);
@@ -252,6 +316,28 @@ begin
       Exit;
     end;
   end;
+end;
+
+function Background_LastChanged(numb: Integer): TDateTime;
+begin
+  Result := Now;
+  if (numb >= 0) and (numb < number) and (items[numb] <> nil) then
+    Result := lastchanged[numb];
+end;
+
+procedure Background_SetChanged(numb: Integer);
+begin
+  if (numb >= 0) and (numb < number) and (items[numb] <> nil) then
+  begin
+    lastchanged[numb] := Now;
+    Background_Changed := True;
+  end;
+end;
+
+procedure Background_SetLastChanged(numb: Integer; dt: TDateTime);
+begin
+  if (numb >= 0) and (numb < number) and (items[numb] <> nil) then
+    lastchanged[numb] := dt;
 end;
 
 function Background_Data(numb: Integer): CBackground;

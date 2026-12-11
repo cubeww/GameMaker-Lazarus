@@ -15,18 +15,18 @@ implementation
 uses
   Sprite_Main, Background_Main, Sound_Main, Font_Main, Path_Main,
   Script_Main, TimeLine_Main, Object_Main, Room_Main,
-  Option_Main, Extension_Main;
+  Constant_Main, Trigger_Main, Extension_Main;
 
 var
-  const_numb: Integer = 0;
-  const_names: array of string;
+  c_numb: Integer = 0;
+  c_names: array of string;
 
 procedure Code_Constant_Add(name: string);
 begin
-  if Length(const_names) <= const_numb then
-    SetLength(const_names, const_numb + 10);
-  Inc(const_numb);
-  const_names[const_numb - 1] := name;
+  if Length(c_names) <= c_numb then
+    SetLength(c_names, c_numb + 10);
+  Inc(c_numb);
+  c_names[c_numb - 1] := name;
 end;
 
 procedure AddRealConstant(name: string; val: Real);
@@ -36,14 +36,14 @@ end;
 
 function Code_Constant_Number: Integer;
 begin
-  Result := const_numb;
+  Result := c_numb;
 end;
 
 function Code_Constant_Name(numb: Integer): string;
 begin
   Result := '';
-  if (numb >= 0) and (numb < const_numb) then
-    Result := const_names[numb];
+  if (numb >= 0) and (numb < c_numb) then
+    Result := c_names[numb];
 end;
 
 function Code_Constant_Find(name: string): Boolean;
@@ -60,8 +60,9 @@ begin
   if TimeLine_Find(name) >= 0 then Exit;
   if Script_Find(name) >= 0 then Exit;
   if Room_Find(name) >= 0 then Exit;
-  for i := 0 to const_numb - 1 do
-    if const_names[i] = name then Exit;
+  if Trigger_Find_Constant(name) >= 0 then Exit;
+  for i := 0 to c_numb - 1 do
+    if c_names[i] = name then Exit;
   if Extension_Constant_Exists(name) then Exit;
   Result := False;
 end;
@@ -71,27 +72,23 @@ var
   i: Integer;
 begin
   Result := True;
-  for i := 0 to const_numb - 1 do
-    if const_names[i] = name then Exit;
-  for i := 0 to option_const_numb - 1 do
-    if option_const_name[i] = name then Exit;
+  for i := 0 to c_numb - 1 do
+    if c_names[i] = name then Exit;
+  for i := 0 to Constant_Main.const_numb - 1 do
+    if Constant_Main.const_name[i] = name then Exit;
   if Extension_Constant_Exists(name) then Exit;
   Result := False;
 end;
 
 initialization
-  SetLength(const_names, 0);
-  const_numb := 0;
-  AddRealConstant('os_win32', 0);
-  AddRealConstant('os_win64', 1);
-  AddRealConstant('os_macosx', 2);
-  AddRealConstant('os_psp', 3);
-  AddRealConstant('self', 0);
-  AddRealConstant('other', 0);
-  AddRealConstant('all', 0);
-  AddRealConstant('noone', 0);
-  AddRealConstant('global', 0);
-  AddRealConstant('local', 0);
+  SetLength(c_names, 0);
+  c_numb := 0;
+  AddRealConstant('self', -1);
+  AddRealConstant('other', -2);
+  AddRealConstant('all', -3);
+  AddRealConstant('noone', -4);
+  AddRealConstant('global', -5);
+  AddRealConstant('local', -7);
   AddRealConstant('true', 1);
   AddRealConstant('false', 0);
   AddRealConstant('pi', 3.141592653589793238);
@@ -211,16 +208,17 @@ initialization
   AddRealConstant('vk_rcontrol', 163);
   AddRealConstant('vk_ralt', 165);
   AddRealConstant('ev_create', 0);
-  AddRealConstant('ev_destroy', 0);
-  AddRealConstant('ev_step', 0);
-  AddRealConstant('ev_alarm', 0);
-  AddRealConstant('ev_keyboard', 0);
-  AddRealConstant('ev_mouse', 0);
-  AddRealConstant('ev_collision', 0);
-  AddRealConstant('ev_other', 0);
-  AddRealConstant('ev_draw', 0);
-  AddRealConstant('ev_keypress', 0);
-  AddRealConstant('ev_keyrelease', 0);
+  AddRealConstant('ev_destroy', 1);
+  AddRealConstant('ev_step', 3);
+  AddRealConstant('ev_alarm', 2);
+  AddRealConstant('ev_keyboard', 5);
+  AddRealConstant('ev_mouse', 6);
+  AddRealConstant('ev_collision', 4);
+  AddRealConstant('ev_other', 7);
+  AddRealConstant('ev_draw', 8);
+  AddRealConstant('ev_keypress', 9);
+  AddRealConstant('ev_keyrelease', 10);
+  AddRealConstant('ev_trigger', 11);
   AddRealConstant('ev_left_button', 0);
   AddRealConstant('ev_right_button', 1);
   AddRealConstant('ev_middle_button', 2);
@@ -374,5 +372,36 @@ initialization
   AddRealConstant('ef_cloud', 9);
   AddRealConstant('ef_rain', 10);
   AddRealConstant('ef_snow', 11);
+  AddRealConstant('os_win32', 0);
+  AddRealConstant('os_win64', 1);
+  AddRealConstant('os_macosx', 2);
+  AddRealConstant('os_psp', 3);
+  AddRealConstant('os_ios', 4);
+  AddRealConstant('os_android', 5);
+  AddRealConstant('device_ios_iphone', 0);
+  AddRealConstant('device_ios_iphone_retina', 1);
+  AddRealConstant('device_ios_ipad', 2);
+  AddRealConstant('text_type', 1);
+  AddRealConstant('button_type', 2);
+  AddRealConstant('input_type', 3);
+  AddRealConstant('ANSI_CHARSET', 0);
+  AddRealConstant('DEFAULT_CHARSET', 1);
+  AddRealConstant('EASTEUROPE_CHARSET', 238);
+  AddRealConstant('RUSSIAN_CHARSET', 204);
+  AddRealConstant('SYMBOL_CHARSET', 2);
+  AddRealConstant('SHIFTJIS_CHARSET', 128);
+  AddRealConstant('HANGEUL_CHARSET', 129);
+  AddRealConstant('GB2312_CHARSET', 134);
+  AddRealConstant('CHINESEBIG5_CHARSET', 136);
+  AddRealConstant('JOHAB_CHARSET', 130);
+  AddRealConstant('HEBREW_CHARSET', 177);
+  AddRealConstant('ARABIC_CHARSET', 178);
+  AddRealConstant('GREEK_CHARSET', 161);
+  AddRealConstant('TURKISH_CHARSET', 162);
+  AddRealConstant('VIETNAMESE_CHARSET', 163);
+  AddRealConstant('THAI_CHARSET', 222);
+  AddRealConstant('MAC_CHARSET', 77);
+  AddRealConstant('BALTIC_CHARSET', 186);
+  AddRealConstant('OEM_CHARSET', 255);
 
 end.

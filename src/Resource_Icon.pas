@@ -30,34 +30,61 @@ implementation
 
 {$R *.lfm}
 
-procedure Resource_Icon_Init;
-var
-  i: Integer;
+function PrepareMaskedBitmap(bmp: TBitmap; out maskColor: TColor): TBitmap;
 begin
-  for i := Resource_Icons.Count - 1 downto 21 do
-    Resource_Icons.Delete(i);
+  maskColor := bmp.Canvas.Pixels[0, bmp.Height - 1];
+  Result := TBitmap.Create;
+  Result.PixelFormat := pf24bit;
+  Result.Width := bmp.Width;
+  Result.Height := bmp.Height;
+  Result.Canvas.Brush.Color := maskColor;
+  Result.Canvas.FillRect(Rect(0, 0, Result.Width, Result.Height));
+  Result.Canvas.Draw(0, 0, bmp);
+end;
+
+procedure Resource_Icon_Init;
+begin
+  if (Resource_Icons <> nil) and (ImagesForm <> nil) then
+    Resource_Icons.Assign(ImagesForm.ResourceImages);
 end;
 
 function Resource_Icon_Add(bmp: TBitmap): Integer;
+var
+  tmp: TBitmap;
+  maskCol: TColor;
 begin
-  if bmp.Transparent then
-    Result := Resource_Icons.AddMasked(bmp, bmp.TransparentColor)
-  else
-    Result := Resource_Icons.Add(bmp, nil);
-  Resource_Icons.Masked := bmp.Transparent;
+  Result := -1;
+  if (Resource_Icons = nil) or (bmp = nil) or (bmp.Width <= 0) or (bmp.Height <= 0) then
+    Exit;
+  tmp := PrepareMaskedBitmap(bmp, maskCol);
+  try
+    Result := Resource_Icons.AddMasked(tmp, maskCol);
+  finally
+    tmp.Free;
+  end;
 end;
 
 procedure Resource_Icon_Replace(ind: Integer; bmp: TBitmap);
+var
+  tmp: TBitmap;
+  maskCol: TColor;
 begin
-  if not bmp.Transparent then
-    Resource_Icons.Replace(ind, bmp, nil)
-  else
-    Resource_Icons.ReplaceMasked(ind, bmp, bmp.Canvas.Pixels[0, bmp.Height - 1]);
+  if (Resource_Icons = nil) or (ind < 0) or (ind >= Resource_Icons.Count) then
+    Exit;
+  if (bmp = nil) or (bmp.Width <= 0) or (bmp.Height <= 0) then
+    Exit;
+  tmp := PrepareMaskedBitmap(bmp, maskCol);
+  try
+    Resource_Icons.ReplaceMasked(ind, tmp, maskCol);
+  finally
+    tmp.Free;
+  end;
 end;
 
 procedure TResourceIconForm.FormCreate(Sender: TObject);
 begin
-  TheIcons.Assign(ImagesForm.ResourceImages);
+  if ImagesForm <> nil then
+    TheIcons.Assign(ImagesForm.ResourceImages);
   Resource_Icons := TheIcons;
 end;
 

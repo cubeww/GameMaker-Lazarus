@@ -8,6 +8,8 @@ uses
   Classes, SysUtils, Support_Stream, Library_Actions;
 
 type
+  TActionMapFunc = function(id: Integer): Integer;
+
   CAction = class(TObject)
   public
     libid: Integer;
@@ -25,10 +27,12 @@ type
     relative: Boolean;
   private
     fvalue: array[0..7] of string;
+    function GetArgType(n: Integer): Integer;
     function GetValue(n: Integer): string;
     procedure SetValue(n: Integer; val: string);
   public
     isnot: Boolean;
+    property argtype[n: Integer]: Integer read GetArgType;
     property value[n: Integer]: string read GetValue write SetValue;
     function GetDefinition: CActionDefinition;
     procedure FillIn(lid, aid: Integer);
@@ -39,7 +43,8 @@ type
     procedure Assign(act: CAction);
     function LoadFromStream(str: CStream): Boolean;
     function SaveToStream(str: CStream): Boolean;
-    procedure Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer);
+    procedure Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer); overload;
+    procedure Adjust(mapSnd, mapSpr, mapBgr, mapPth, mapScr, mapObj, mapRm, mapFnt, mapTl: TActionMapFunc); overload;
   end;
 
 implementation
@@ -59,6 +64,13 @@ begin
       Result := def;
     end;
   end;
+end;
+
+function CAction.GetArgType(n: Integer): Integer;
+begin
+  Result := -1;
+  if (n >= 0) and (n < 8) then
+    Result := argkind[n];
 end;
 
 function CAction.GetValue(n: Integer): string;
@@ -104,11 +116,13 @@ end;
 
 constructor CAction.Create;
 begin
+  inherited Create;
   Clear;
 end;
 
 constructor CAction.Create(lid, aid: Integer);
 begin
+  inherited Create;
   FillIn(lid, aid);
   Clear;
 end;
@@ -139,6 +153,8 @@ var
   i: Integer;
 begin
   Clear;
+  if act = nil then
+    Exit;
   libid := act.libid;
   actid := act.actid;
   kind := act.kind;
@@ -160,7 +176,8 @@ end;
 
 function CAction.LoadFromStream(str: CStream): Boolean;
 var
-  ver, i, n: Integer;
+  ver, i, n, v: Integer;
+  s: string;
 begin
   Result := False;
   Clear;
@@ -179,14 +196,25 @@ begin
   argnumb := str.ReadInteger;
   n := str.ReadInteger;
   for i := 0 to n - 1 do
-    argkind[i] := str.ReadInteger;
+  begin
+    v := str.ReadInteger;
+    if i < 8 then
+      argkind[i] := v;
+  end;
   FillIn(libid, actid);
   appliesto := str.ReadInteger;
   relative := str.ReadBoolean;
   n := str.ReadInteger;
   for i := 0 to n - 1 do
-    fvalue[i] := str.ReadString;
-  isnot := str.ReadBoolean;
+  begin
+    s := str.ReadString;
+    if i < 8 then
+      fvalue[i] := s;
+  end;
+  if ver = 440 then
+    isnot := str.ReadBoolean
+  else
+    isnot := (fvalue[7] = '1');
   Result := True;
 end;
 
@@ -220,40 +248,147 @@ end;
 
 procedure CAction.Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer);
 var
-  i: Integer;
+  i, val: Integer;
 begin
   if appliesto >= 0 then
     appliesto := appliesto + dobj;
   for i := 0 to argnumb - 1 do
   begin
+    if i >= 8 then
+      Break;
     case argkind[i] of
       ARG_SPRITE:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + dspr);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + dspr);
+        end;
       ARG_SOUND:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + dsnd);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + dsnd);
+        end;
       ARG_BACKGROUND:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + dbgr);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + dbgr);
+        end;
       ARG_PATH:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + dpth);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + dpth);
+        end;
       ARG_SCRIPT:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + dscr);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + dscr);
+        end;
       ARG_OBJECT:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + dobj);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + dobj);
+        end;
       ARG_ROOM:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + drm);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + drm);
+        end;
       ARG_FONT:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + dfnt);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + dfnt);
+        end;
       ARG_TIMELINE:
-        if MyStrToInt(fvalue[i], -1) >= 0 then
-          fvalue[i] := IntToStr(MyStrToInt(fvalue[i], -1) + dtl);
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(val + dtl);
+        end;
+    end;
+  end;
+end;
+
+procedure CAction.Adjust(mapSnd, mapSpr, mapBgr, mapPth, mapScr, mapObj, mapRm, mapFnt, mapTl: TActionMapFunc);
+var
+  i, val: Integer;
+begin
+  if (appliesto >= 0) and Assigned(mapObj) then
+    appliesto := mapObj(appliesto);
+  for i := 0 to argnumb - 1 do
+  begin
+    if i >= 8 then
+      Break;
+    case argkind[i] of
+      ARG_SPRITE:
+        if Assigned(mapSpr) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapSpr(val));
+        end;
+      ARG_SOUND:
+        if Assigned(mapSnd) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapSnd(val));
+        end;
+      ARG_BACKGROUND:
+        if Assigned(mapBgr) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapBgr(val));
+        end;
+      ARG_PATH:
+        if Assigned(mapPth) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapPth(val));
+        end;
+      ARG_SCRIPT:
+        if Assigned(mapScr) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapScr(val));
+        end;
+      ARG_OBJECT:
+        if Assigned(mapObj) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapObj(val));
+        end;
+      ARG_ROOM:
+        if Assigned(mapRm) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapRm(val));
+        end;
+      ARG_FONT:
+        if Assigned(mapFnt) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapFnt(val));
+        end;
+      ARG_TIMELINE:
+        if Assigned(mapTl) then
+        begin
+          val := MyStrToInt(fvalue[i], -1);
+          if val >= 0 then
+            fvalue[i] := IntToStr(mapTl(val));
+        end;
     end;
   end;
 end;

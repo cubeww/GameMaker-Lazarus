@@ -21,9 +21,10 @@ implementation
 
 uses
   Support_Progress, Maker_Preferences, Resource_Tree,
-  Option_Main, Sound_Main, Sprite_Main, Background_Main, Path_Main,
-  Script_Main, DataOld_Main, Font_Main, TimeLine_Main, Object_Main,
-  Room_Main, DataNew_Main, Extension_Main, Help_Main, Library_Main;
+  Option_Main, Trigger_Main, Constant_Main, Sound_Main, Sprite_Main,
+  Background_Main, Path_Main, Script_Main, DataOld_Main, Font_Main,
+  TimeLine_Main, Object_Main, Room_Main, DataNew_Main, Extension_Main,
+  Help_Main, Library_Main;
 
 function LoadIt(str: CStream): Boolean;
 var
@@ -41,12 +42,13 @@ begin
     ShowMessage('Error Loading: Cannot load game file created before version 5.0.');
     Exit;
   end;
-  if ver > 701 then
+  if ver > 810 then
   begin
     ShowMessage('Error Loading: File was created with a newer version of game maker. Please get the new version from the web site.');
     Exit;
   end;
-  if ver >= 701 then
+  Progress_SetPercentage(5);
+  if (ver >= 701) and (ver < 800) then
   begin
     n1 := str.ReadInteger;
     n2 := str.ReadInteger;
@@ -63,17 +65,23 @@ begin
   str.ReadBuffer(Game_GUID, 16);
 
   if not Option_Load(str) then Exit;
-  Progress_SetPercentage(5);
+  Progress_SetPercentage(10);
+  if ver >= 800 then
+  begin
+    if not Trigger_Load(str) then Exit;
+    if not Constant_Load(str) then Exit;
+    Progress_SetPercentage(15);
+  end;
   if not Sound_Load(str) then Exit;
-  Progress_SetPercentage(20);
+  Progress_SetPercentage(30);
   if not Sprite_Load(str) then Exit;
-  Progress_SetPercentage(50);
+  Progress_SetPercentage(55);
   if not Background_Load(str) then Exit;
-  Progress_SetPercentage(60);
-  if not Path_Load(str) then Exit;
   Progress_SetPercentage(65);
-  if not Script_Load(str) then Exit;
+  if not Path_Load(str) then Exit;
   Progress_SetPercentage(70);
+  if not Script_Load(str) then Exit;
+  Progress_SetPercentage(75);
   if ver < 540 then
   begin
     if not DataFile_Skip(str) then Exit;
@@ -82,11 +90,11 @@ begin
   begin
     if not Font_Load(str) then Exit;
   end;
-  Progress_SetPercentage(75);
-  if not TimeLine_Load(str) then Exit;
   Progress_SetPercentage(80);
-  if not Object_Load(str) then Exit;
+  if not TimeLine_Load(str) then Exit;
   Progress_SetPercentage(85);
+  if not Object_Load(str) then Exit;
+  Progress_SetPercentage(90);
   if not Room_Load(str) then Exit;
   Progress_SetPercentage(95);
   if (ver >= 620) and (not DataFile_Load(str)) then Exit;
@@ -117,12 +125,13 @@ begin
     ShowMessage('Cannot merge a game file created before version 6.0.');
     Exit;
   end;
-  if ver > 701 then
+  if ver > 810 then
   begin
     ShowMessage('File was created with a newer version of game maker. Please get the new version from the web site.');
     Exit;
   end;
-  if ver >= 701 then
+  Progress_SetPercentage(5);
+  if (ver >= 701) and (ver < 800) then
   begin
     n1 := str.ReadInteger;
     n2 := str.ReadInteger;
@@ -137,23 +146,29 @@ begin
   str.ReadBuffer(dummyguid, 16);
 
   if not Option_Merge(str) then Exit;
-  Progress_SetPercentage(5);
+  Progress_SetPercentage(10);
+  if ver >= 800 then
+  begin
+    if not Trigger_Merge(str) then Exit;
+    if not Constant_Merge(str) then Exit;
+    Progress_SetPercentage(15);
+  end;
   if not Sound_Merge(str, dsound) then Exit;
-  Progress_SetPercentage(20);
+  Progress_SetPercentage(30);
   if not Sprite_Merge(str, dsprite) then Exit;
-  Progress_SetPercentage(50);
+  Progress_SetPercentage(55);
   if not Background_Merge(str, dback) then Exit;
-  Progress_SetPercentage(60);
-  if not Path_Merge(str, dpath) then Exit;
   Progress_SetPercentage(65);
-  if not Script_Merge(str, dscript) then Exit;
+  if not Path_Merge(str, dpath) then Exit;
   Progress_SetPercentage(70);
-  if not Font_Merge(str, dfont) then Exit;
+  if not Script_Merge(str, dscript) then Exit;
   Progress_SetPercentage(75);
-  if not TimeLine_Merge(str, dtime) then Exit;
+  if not Font_Merge(str, dfont) then Exit;
   Progress_SetPercentage(80);
-  if not Object_Merge(str, dobj) then Exit;
+  if not TimeLine_Merge(str, dtime) then Exit;
   Progress_SetPercentage(85);
+  if not Object_Merge(str, dobj) then Exit;
+  Progress_SetPercentage(90);
   if not Room_Merge(str, droom) then Exit;
   Progress_SetPercentage(95);
   if (ver >= 620) and (not DataFile_Merge(str)) then Exit;
@@ -168,48 +183,42 @@ begin
 
   if ResourceTree_Merge(ChangeFileExt(ExtractFileName(fn), ''), str,
     dsound, dsprite, dback, dpath, dscript, dobj, droom, dfont, dtime) then
+  begin
+    ResourceTree_Repaint;
     Result := True;
+  end;
 end;
 
 function SaveIt(str: CStream): Boolean;
-var
-  n1, n2, key, i, pos: Integer;
 begin
   Result := False;
   str.WriteInteger(1234321);
-  str.WriteInteger(701);
-  n1 := Random(3000) + 123;
-  n2 := Random(3000) + 231;
-  str.WriteInteger(n1);
-  str.WriteInteger(n2);
-  for i := 0 to n1 - 1 do
-    str.WriteInteger(Random(3000));
-  key := (Random(100) + 13) * 256 + Random(256);
-  str.WriteInteger(key);
-  for i := 0 to n2 - 1 do
-    str.WriteInteger(Random(3000));
-  pos := str.Position;
+  str.WriteInteger(810);
+  Progress_SetPercentage(5);
   str.WriteInteger(Game_ID);
   str.WriteBuffer(Game_GUID, 16);
 
   if not Option_Save(str, False) then Exit;
-  Progress_SetPercentage(5);
+  Progress_SetPercentage(10);
+  if not Trigger_Save(str, False) then Exit;
+  if not Constant_Save(str, False) then Exit;
+  Progress_SetPercentage(15);
   if not Sound_Save(str, False) then Exit;
-  Progress_SetPercentage(20);
+  Progress_SetPercentage(30);
   if not Sprite_Save(str, False) then Exit;
-  Progress_SetPercentage(50);
+  Progress_SetPercentage(55);
   if not Background_Save(str, False) then Exit;
-  Progress_SetPercentage(60);
-  if not Path_Save(str, False) then Exit;
   Progress_SetPercentage(65);
-  if not Script_Save(str, False) then Exit;
+  if not Path_Save(str, False) then Exit;
   Progress_SetPercentage(70);
-  if not Font_Save(str, False) then Exit;
+  if not Script_Save(str, False) then Exit;
   Progress_SetPercentage(75);
-  if not TimeLine_Save(str, False) then Exit;
+  if not Font_Save(str, False) then Exit;
   Progress_SetPercentage(80);
-  if not Object_Save(str, False) then Exit;
+  if not TimeLine_Save(str, False) then Exit;
   Progress_SetPercentage(85);
+  if not Object_Save(str, False) then Exit;
+  Progress_SetPercentage(90);
   if not Room_Save(str, False) then Exit;
   Progress_SetPercentage(95);
   if not DataFile_Save(str, False) then Exit;
@@ -218,14 +227,15 @@ begin
   Progress_SetPercentage(100);
   if not Library_Save_InitCode(str, False) then Exit;
   if not ResourceTree_Save(str, False) then Exit;
-  str.Encrypt2(key, pos + 1, 0);
   Result := True;
 end;
 
 procedure Resource_Init;
 begin
-  Game_ID := Random(1000000);
+  Game_ID := Random(100000000) + 100000000;
   CreateGUID(Game_GUID);
+  Trigger_Init;
+  Constant_Init;
   Object_Init;
   Sound_Init;
   Sprite_Init;
@@ -250,19 +260,20 @@ begin
   Result := False;
   if not FileExists(fn) then
   begin
-    ShowMessage('Error Loading ' + fn + ' : File does not exist.');
+    ShowMessage('Error Loading: File "' + fn + '" does not exist.');
     Exit;
   end;
+  Progress_Show('Loading Game Data ...');
   str := CStream.Create;
   try
     str.LoadFromFile(fn);
   except
     str.Free;
-    ShowMessage('Error Loading ' + fn + ' : Failed to load the file.');
+    Progress_Hide;
+    ShowMessage('Error Loading: Failed to load the file.');
     Exit;
   end;
 
-  Progress_Show('Loading Game Data ...');
   Resource_Init;
   try
     Result := LoadIt(str);
@@ -320,9 +331,9 @@ begin
   str := CStream.Create;
   if not SaveIt(str) then
   begin
-    ShowMessage('Error Saving: Internal error. The game has not been saved!');
     str.Free;
     Progress_Hide;
+    ShowMessage('Error Saving: Internal error. The game has not been saved!');
     Exit;
   end;
 
@@ -342,9 +353,9 @@ begin
   try
     str.SaveToFile(fn);
   except
-    ShowMessage('Error Saving: Cannot create the file. The game has not been saved!Try saving your work under a different name.');
     str.Free;
     Progress_Hide;
+    ShowMessage('Error Saving: Cannot create the file. The game has not been saved!Try saving your work under a different name.');
     Exit;
   end;
 
@@ -353,6 +364,8 @@ begin
   Option_Changed := False;
   extension_changed := False;
   Sound_Changed := False;
+  Trigger_Changed := False;
+  Constant_Changed := False;
   Sprite_Changed := False;
   Background_Changed := False;
   Path_Changed := False;
@@ -383,7 +396,9 @@ begin
     help_changed or
     Option_Changed or
     extension_changed or
-    DataFile_Changed;
+    DataFile_Changed or
+    Trigger_Changed or
+    Constant_Changed;
 end;
 
 end.

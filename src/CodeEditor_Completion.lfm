@@ -1,0 +1,20 @@
+object CompletionForm: TCompletionForm
+  Left = 0
+  Top = 0
+  BorderStyle = bsNone
+  ClientHeight = 110
+  ClientWidth = 410
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  FormStyle = fsStayOnTop
+  KeyPreview = True
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  OnKeyPress = FormKeyPress
+  OnMouseWheelDown = FormMouseWheelDown
+  OnMouseWheelUp = FormMouseWheelUp
+  OnResize = FormResize
+end

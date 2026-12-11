@@ -1,108 +1,191 @@
 object ObjectForm: TObjectForm
-  Left = 0
-  Height = 380
-  Top = 22
-  Width = 710
-  ActiveControl = NameEdit
+  Left = 567
+  Top = 498
   Caption = 'Object Properties'
-  ClientHeight = 380
-  ClientWidth = 710
-  Constraints.MinHeight = 380
+  ClientHeight = 355
+  ClientWidth = 708
+  Color = clBtnFace
+  Constraints.MinHeight = 355
   Constraints.MinWidth = 616
+  Font.Color = clWindowText
   Font.Height = -11
-  FormStyle = fsStayOnTop
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  FormStyle = fsMDIChild
+  Position = poDefaultPosOnly
+  Icon.Data = {
+    0000010001001010000001000800680500001600000028000000100000002000
+    0000010008000000000000000000000000000000000000000000000000000000
+    0000A63C3600AD3A3400AD3A3500A73F3900BE383200BE383300C7383200CA38
+    3300CC383300C9393400CB393400CA3C3500E1393300E2393300EE3A3600F039
+    3300F1393400F03A3600F43A3500F53B3600FB3E3A00A8413C00A9433E00CB43
+    3900F7413D00AB484200BE665C00BF6C5E00AE7B6E00F4464200FE4F4B00FD51
+    4C00FD534F00FD544F00F9555200F4595700FE585300FE5C5800C1706500C171
+    6600E76A6300FD6F6C00E4706500FD736F00EE7E7A00FD757000FC7F7B00B582
+    7200BB887500E0924100F7A64300C28F7900C8957C00FA807D00FE827D00EAB3
+    7700B5848400CF9C8000FE858100F08D8700F28C8600D5A28300D6A38400DCA9
+    8700DEAB8800FEA39F00E9BBA100E8B9A200F5B3AA00EAC0AB00EAC7AF00FAD0
+    AE00EFC2B000EECAB600F9D2B100FAD3B100FAD4B400FAD5B500FBD5B600FAD6
+    B800FBD7B800FBD7B900FAD8BB00FBD9BC00FADABE00FBDABF00FADBBF00FBDC
+    C200FBDCC300FBDDC300FBDEC400FBDEC600FBDFC700F7D6CA00FFD5CC00F7DA
+    CC00FBE0C800FBE0C900FCE1CB00FCE2CC00FCE4CF00FCE4D000FCE4D100FCE6
+    D400FCE7D400FCE8D800FCEBDD00FDEEE000FDEFE200FEF0E500FDF1E600FDF1
+    E700FEF2E900FDF3EA00FDF3EB00FDF3EC00FDF5ED00FEF4EC00FEF5ED00FEF5
+    EE00FEF6EE00FEF6F000FEF7F100FEF8F100FEF8F200FEF8F300FEF9F400FEFA
+    F500FFFAF700FFFBF700FFFBF800FFFDFB00FFFEFB00FFFFFF00000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000008787
+    878787878787878787878787878787871D393939393939393939393987878787
+    3063615B585553514D4B483987878787316564625C595654504E4C3987878787
+    346967461B01162743524F3987878787356A490C0B0905021A44533987878787
+    3A6B291214110D0703285739878787873E6C19212622150E06175A3987878787
+    406E232C3B2E201008045D398787878740723D2F423725130A1C633987878787
+    40755E2D362A1F0F1847663987878787407D78603C241E2B4A6A683987878787
+    40817E7A76716F6D5F5F4539878787874084827F7B7773703333323987878787
+    40868583807C79744038398787878787404040404040413F403987878787FFFF
+    0000C0030000C0030000C0030000C0030000C0030000C0030000C0030000C003
+    0000C0030000C0030000C0030000C0030000C0030000C0070000C00F0000
+  }
+  Visible = True
   OnActivate = FormActivate
   OnClose = FormClose
   OnCreate = FormCreate
   OnResize = FormResize
-  Position = poDesktopCenter
-  LCLVersion = '0.9.29'
   object Panel1: TPanel
     Left = 0
-    Height = 380
     Top = 0
-    Width = 209
+    Width = 169
+    Height = 355
     Align = alLeft
     BevelOuter = bvLowered
-    ClientHeight = 380
-    ClientWidth = 209
-    ParentFont = False
+    FullRepaint = False
     TabOrder = 0
     object Label2: TLabel
-      Left = 12
+      Left = 8
+      Top = 8
+      Width = 33
       Height = 17
-      Top = 12
-      Width = 40
       AutoSize = False
       Caption = '&Name:'
       FocusControl = NameEdit
       Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
     end
-    object OKBtn: TButton
-      Left = 12
-      Height = 21
-      Top = 320
-      Width = 186
+    object OKBtn: TBitBtn
+      Left = 48
+      Top = 288
+      Width = 75
+      Height = 25
       Caption = '&OK'
       Default = True
+      Glyph.Data = {
+        36050000424D3605000000000000360400002800000010000000100000000100
+        08000000000000010000230B0000230B00000001000000010000016D0100036F
+        04003D7B4B0015872100188F28001F8D2A00258834002590370025993A00259D
+        3C00259F3D0016A52B0016A72B001AAD300021B238003F874A003B8A500023AD
+        420026B3490026B4480028B74D0029BA4A0029BB4F002ABB510032BC510032C0
+        520032C55F0048D67600FF00FF0057E084000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000000000000000000000000000000000000000001C1C1C1C1C1C
+        1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C
+        1C1C1C1C1C1C1C1C1C1C1C1C1C1C00001C1C1C1C1C1C1C1C1C1C1C1C1C010B0D
+        031C1C1C1C1C1C1C1C1C1C1C000B151A17031C1C1C1C1C1C1C1C1C000C181B03
+        1214031C1C1C1C1C1C1C000E191D031C050F16031C1C1C1C1C1C001D1D031C1C
+        1C1C0213031C1C1C1C1C1C03031C1C1C1C1C1C0311031C1C1C1C1C1C1C1C1C1C
+        1C1C1C1C0309031C1C1C1C1C1C1C1C1C1C1C1C1C1C040A101C1C1C1C1C1C1C1C
+        1C1C1C1C1C1C0608071C1C1C1C1C1C1C1C1C1C1C1C1C1C06071C1C1C1C1C1C1C
+        1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C
+      }
       ModalResult = 1
-      OnClick = OKBtnClick
-      ParentFont = False
       TabOrder = 5
+      OnClick = OKBtnClick
     end
     object NameEdit: TEdit
-      Left = 56
+      Left = 48
+      Top = 8
+      Width = 113
       Height = 21
       Hint = 'The name of the object'
-      Top = 12
-      Width = 140
-      OnChange = NameEditChange
-      ParentFont = False
       ParentShowHint = False
+      ShowHint = True
       TabOrder = 0
+      OnChange = NameEditChange
     end
     object SolidCheck: TCheckBox
-      Left = 112
-      Height = 18
+      Left = 88
+      Top = 112
+      Width = 73
+      Height = 17
       Hint = 'Whether the object is solid'
-      Top = 132
-      Width = 51
       Caption = 'So&lid'
-      OnClick = SolidCheckClick
-      ParentFont = False
       ParentShowHint = False
+      ShowHint = True
       TabOrder = 3
+      OnClick = SolidCheckClick
     end
     object VisibleCheck: TCheckBox
-      Left = 12
-      Height = 18
+      Left = 8
+      Top = 112
+      Width = 73
+      Height = 17
       Hint = 'Whether the object is visible'
-      Top = 132
-      Width = 62
       Caption = '&Visible'
-      OnClick = VisibleCheckClick
-      ParentFont = False
       ParentShowHint = False
+      ShowHint = True
       TabOrder = 2
+      OnClick = VisibleCheckClick
     end
     object AdvancedPanel: TPanel
-      Left = 12
-      Height = 149
-      Top = 164
-      Width = 189
+      Left = 8
+      Top = 136
+      Width = 155
+      Height = 129
       BevelOuter = bvNone
-      ClientHeight = 149
-      ClientWidth = 189
-      ParentFont = False
       TabOrder = 4
       object ParentMenu: TSpeedButton
-        Left = 164
-        Height = 21
-        Top = 68
+        Left = 130
+        Top = 48
         Width = 25
-        Color = clBtnFace
+        Height = 21
+        Flat = True
         Glyph.Data = {
           36030000424D3603000000000000360000002800000010000000100000000100
           18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
@@ -131,16 +214,14 @@ object ObjectForm: TObjectForm
           84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
           00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
         }
-        NumGlyphs = 0
         OnClick = ParentNameClick
-        ParentFont = False
       end
       object MaskMenu: TSpeedButton
-        Left = 164
-        Height = 21
-        Top = 92
+        Left = 130
+        Top = 72
         Width = 25
-        Color = clBtnFace
+        Height = 21
+        Flat = True
         Glyph.Data = {
           36030000424D3603000000000000360000002800000010000000100000000100
           18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
@@ -169,131 +250,155 @@ object ObjectForm: TObjectForm
           84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
           00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
         }
-        NumGlyphs = 0
         OnClick = MaskNameClick
-        ParentFont = False
       end
       object Label1: TLabel
         Left = 0
+        Top = 72
+        Width = 33
         Height = 17
-        Top = 92
-        Width = 40
         AutoSize = False
         Caption = '&Mask:'
         FocusControl = MaskName
+        Transparent = True
         Layout = tlCenter
-        ParentColor = False
-        ParentFont = False
       end
       object Label6: TLabel
         Left = 0
+        Top = 0
+        Width = 33
         Height = 17
-        Top = 8
-        Width = 40
         AutoSize = False
         Caption = '&Depth:'
+        FocusControl = DepthValue
         Layout = tlCenter
-        ParentColor = False
-        ParentFont = False
       end
       object Label7: TLabel
         Left = 0
+        Top = 48
+        Width = 33
         Height = 17
-        Top = 68
-        Width = 40
         AutoSize = False
         Caption = '&Parent:'
         FocusControl = ParentName
         Layout = tlCenter
-        ParentColor = False
-        ParentFont = False
+      end
+      object DepthValue: TValueEdit
+        Left = 40
+        Top = 0
+        Width = 113
+        Height = 21
+        Hint = 'The depth at which the object is drawn'
+        Color = clWhite
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+        Text = '0'
+        OnChange = DepthValueChange
+        Value = 0
+        MinValue = 0
+        MaxValue = 0
+        NormalColor = clWhite
+        ErrorColor = clRed
       end
       object ParentName: TPanel
-        Left = 44
+        Left = 40
+        Top = 48
+        Width = 89
         Height = 21
         Hint = 'The parent from which events and actions are'
-        Top = 68
-        Width = 116
         Alignment = taLeftJustify
         BevelInner = bvLowered
         BevelOuter = bvNone
         BorderStyle = bsSingle
         Color = clWhite
-        ParentColor = False
-        ParentFont = False
         ParentShowHint = False
-        TabOrder = 1
+        ShowHint = True
+        TabOrder = 2
         OnClick = ParentNameClick
       end
       object PersistentCheck: TCheckBox
-        Left = 44
-        Height = 18
+        Left = 40
+        Top = 24
+        Width = 97
+        Height = 17
         Hint = 'Whether the object is persistent between rooms'
-        Top = 36
-        Width = 82
         Caption = 'P&ersistent'
-        OnClick = PersistentCheckClick
-        ParentFont = False
         ParentShowHint = False
-        TabOrder = 0
+        ShowHint = True
+        TabOrder = 1
+        OnClick = PersistentCheckClick
       end
       object MaskName: TPanel
-        Left = 44
+        Left = 40
+        Top = 72
+        Width = 89
         Height = 21
         Hint = 'The image used as collision mask for the object'
-        Top = 92
-        Width = 116
         Alignment = taLeftJustify
         BevelInner = bvLowered
         BevelOuter = bvNone
         BorderStyle = bsSingle
         Color = clWhite
-        ParentColor = False
-        ParentFont = False
         ParentShowHint = False
+        ShowHint = True
         TabOrder = 3
         OnClick = MaskNameClick
       end
-      object ShowInformationBtn: TButton
-        Left = 1
-        Height = 21
+      object ShowInformationBtn: TBitBtn
+        Left = 8
+        Top = 104
+        Width = 137
+        Height = 25
         Hint = 'Show information about the object'
-        Top = 116
-        Width = 186
         Caption = 'Show &Information'
-        OnClick = ShowInformationBtnClick
-        ParentFont = False
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000C30E0000C30E00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFBDBDBD8C8C8C7575756B6B6B646464646464696969FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFAAA6A4E3D0C7F3E1D7F4E3D9F4
+          E3DAF3E2D8F3E1D7A19892706F6E7C7C7CFF00FFFF00FFFF00FFFF00FFFF00FF
+          C6B9B4F4E3D8F8FAFBE4E2E2CFB1A2D4AB96DDC6BBECF1F0F6F3F2F2E1D68880
+          7C727272FF00FFFF00FFFF00FFD7CBC6F5EAE2F4FFFFCF9A80B74C15C37045D3
+          8056CA774DC36634D5AF9FF7FFFFF4E2D978726E7A7A7AFF00FFFF00FFE8D8CF
+          F8FFFFC77D58BB450CC64E13CC5514FFFFFFE9D4C9C74F12B8450BCE9A80F8FF
+          FFF2E0D6676767FF00FFE0D0C9FAFAF9D8A890BD480DCC6531CC6531C95212FF
+          FFFFE9D4C9C64D11C95C26B94710E0C9BDF6EDE8A49892707070E3D2CAF8FAFB
+          C56232CA5C26CE6733CC6531C95415FFFFFFE9D4C9C64D11CA5C26C3531BC778
+          50F8FCFDE1CEC6606060E3D3CBF2DED6C5561ECE6632CC6531C95C26D17341FF
+          FFFFE8D2C7C64D11CC622DCB5F28C35E2BF3F2F1F2E0D65E5E5EDCCDC7F3D8CA
+          CD5B22CF6632CC6531C95C26D2723DF2D1B2F0CCB1E57A2CC7531ACD602BC65E
+          29F5F1EDF0DFD5626262DBCCC5FBEDE6DB6A32D36833CC6531CC6531D55208DB
+          5B08DD5B07DD5605CC6531CD5A20CE6A38FCFBFBEFDED3797979DBCBC2FFFFFF
+          F5986AE2662ACC6531CC6531CC5617FAF1ECEECFC0C54B10CC6531D15314E29A
+          76FEFDFEDBC9C0ABABABFF00FFD9D4D3FFEADBFF8A49DE875CCC6531DF762EFF
+          FFFFEFDBCCE97524E0723CE67035FFF3EEF4E7E0A09894FF00FFFF00FFE0D0C6
+          FFFFFFFFE9CEFFB270ECAF87D1774AD1774AD1774AF6A478FE8C4DFFDECAFDFF
+          FFF0DDD2C2C2C2FF00FFFF00FFFF00FFDFD0C8FFFFFFFFFFFBFFF3C6FEDDA8FC
+          CF98FFC991FFD4A9FFFEF8FCFFFFF1DFD4C2C0BEFF00FFFF00FFFF00FFFF00FF
+          FF00FFE0CEC5E4D8D4FDFCFDFFFFFFFFFFFFFFFFFFFCFBFDF3E6E0E7D5CAD6D3
+          D1FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFE7D4C9E6D3C8E6
+          D3C9E6D4C9E7D3C8E4D7D1FF00FFFF00FFFF00FFFF00FFFF00FF
+        }
         ParentShowHint = False
-        TabOrder = 2
-      end
-      object DepthValue: TSpinEdit
-        Left = 44
-        Height = 15
-        Top = 8
-        Width = 116
-        MaxValue = 100000
-        MinValue = -100000
-        OnChange = DepthValueChange
-        ParentFont = False
+        ShowHint = True
         TabOrder = 4
+        OnClick = ShowInformationBtnClick
       end
     end
     object GroupBox1: TGroupBox
-      Left = 12
-      Height = 89
-      Top = 36
-      Width = 186
+      Left = 8
+      Top = 32
+      Width = 153
+      Height = 69
       Caption = ' Sprite '
-      ClientHeight = 67
-      ClientWidth = 178
-      ParentFont = False
       TabOrder = 1
       object SpriteMenu: TSpeedButton
-        Left = 150
+        Left = 120
+        Top = 2
+        Width = 25
         Height = 21
-        Top = 16
-        Width = 26
-        Color = clBtnFace
+        Flat = True
         Glyph.Data = {
           36030000424D3603000000000000360000002800000010000000100000000100
           18000000000000030000230B0000230B00000000000000000000FF00FFFF00FF
@@ -322,192 +427,203 @@ object ObjectForm: TObjectForm
           84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
           00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
         }
-        NumGlyphs = 0
         OnClick = SpriteNameClick
-        ParentFont = False
       end
       object SpriteImg: TImage
-        Left = 8
-        Height = 17
-        Top = 18
+        Left = 6
+        Top = 2
         Width = 17
+        Height = 17
         Transparent = True
       end
       object SpriteName: TPanel
-        Left = 32
+        Left = 30
+        Top = 2
+        Width = 89
         Height = 21
         Hint = 'The sprite used to represent the object'
-        Top = 16
-        Width = 114
         Alignment = taLeftJustify
         BevelInner = bvLowered
         BevelOuter = bvNone
         BorderStyle = bsSingle
         Color = clWhite
-        ParentColor = False
-        ParentFont = False
         ParentShowHint = False
+        ShowHint = True
         TabOrder = 0
         OnClick = SpriteNameClick
       end
       object NewSpriteBtn: TButton
-        Left = 32
-        Height = 21
+        Left = 30
+        Top = 30
+        Width = 49
+        Height = 17
         Hint = 'Create a new sprite for this object'
-        Top = 44
-        Width = 50
-        BorderSpacing.InnerBorder = 4
         Caption = 'New'
-        OnClick = NewSpriteBtnClick
-        ParentFont = False
         ParentShowHint = False
+        ShowHint = True
         TabOrder = 1
+        OnClick = NewSpriteBtnClick
       end
       object EditSpriteBtn: TButton
-        Left = 126
-        Height = 21
+        Left = 94
+        Top = 30
+        Width = 49
+        Height = 17
         Hint = 'Edit the sprite for this object'
-        Top = 44
-        Width = 50
-        BorderSpacing.InnerBorder = 4
         Caption = 'Edit'
-        OnClick = EditSpriteBtnClick
-        ParentFont = False
         ParentShowHint = False
+        ShowHint = True
         TabOrder = 2
+        OnClick = EditSpriteBtnClick
       end
     end
   end
   object ActionPanel: TPanel
-    Left = 209
-    Height = 380
+    Left = 169
     Top = 0
-    Width = 343
+    Width = 427
+    Height = 355
     Align = alClient
     BevelOuter = bvLowered
-    ClientHeight = 380
-    ClientWidth = 343
-    ParentFont = False
+    DragMode = dmAutomatic
+    FullRepaint = False
     TabOrder = 1
-    object Label3: TLabel
-      Left = 15
-      Height = 18
-      Top = 12
-      Width = 47
-      Caption = 'Events:'
-      ParentColor = False
-      ParentFont = False
+    object Splitter1: TSplitter
+      Left = 201
+      Top = 1
+      Height = 353
+      ResizeStyle = rsUpdate
     end
-    object Label4: TLabel
-      Left = 159
-      Height = 18
-      Top = 12
-      Width = 52
-      Caption = 'Actions:'
-      ParentColor = False
-      ParentFont = False
-    end
-    object ActionList: TListBox
-      AnchorSideTop.Control = Label4
-      AnchorSideTop.Side = asrBottom
-      Left = 151
-      Height = 277
-      Hint = ' '
-      Top = 30
-      Width = 185
-      DragMode = dmAutomatic
-      ItemHeight = 26
-      MultiSelect = True
-      OnContextPopup = ActionListContextPopup
-      OnDblClick = ActionListDblClick
-      OnDragDrop = ActionListDragDrop
-      OnDragOver = ActionListDragOver
-      OnDrawItem = ActionListDrawItem
-      OnMouseMove = ActionListMouseMove
-      OnMouseDown = ActionListMouseDown
-      OnStartDrag = ActionListStartDrag
-      ParentShowHint = False
-      PopupMenu = ListMenu
-      ShowHint = True
-      Style = lbOwnerDrawFixed
-      TabOrder = 4
-    end
-    object AddEventBtn: TButton
-      Left = 8
-      Height = 21
-      Hint = 'Click here to add another event'
-      Top = 248
-      Width = 135
-      BorderSpacing.InnerBorder = 4
-      Caption = 'Add Event'
-      OnClick = AddEventBtnClick
-      ParentFont = False
-      ParentShowHint = False
-      TabOrder = 1
-    end
-    object EventList: TListBox
-      AnchorSideTop.Control = Label3
-      AnchorSideTop.Side = asrBottom
-      Left = 8
-      Height = 209
-      Hint = ' '
-      Top = 30
-      Width = 135
-      DragMode = dmAutomatic
-      ItemHeight = 0
-      OnClick = EventListClick
-      OnDragOver = EventListDragOver
-      OnDrawItem = EventListDrawItem
-      OnMouseMove = EventListMouseMove
-      ParentShowHint = False
-      ParentFont = False
-      PopupMenu = EventsMenu
-      Style = lbOwnerDrawFixed
+    object EventPanel2: TPanel
+      Left = 1
+      Top = 1
+      Width = 200
+      Height = 353
+      Align = alLeft
+      Caption = ''
+      Constraints.MinWidth = 200
       TabOrder = 0
+      object Label3: TLabel
+        Left = 5
+        Top = 5
+        Width = 36
+        Height = 13
+        Caption = 'Events:'
+      end
+      object EventList: TListBox
+        Left = 6
+        Top = 20
+        Width = 188
+        Height = 241
+        Style = lbOwnerDrawFixed
+        Anchors = [akLeft, akTop, akRight]
+        ItemHeight = 20
+        ParentShowHint = False
+        PopupMenu = EventsMenu
+        ShowHint = False
+        TabOrder = 0
+        OnClick = EventListClick
+        OnContextPopup = EventListContextPopup
+        OnDrawItem = EventListDrawItem
+        OnMouseMove = EventListMouseMove
+      end
+      object AddEventBtn: TButton
+        Left = 5
+        Top = 267
+        Width = 189
+        Height = 25
+        Hint = 'Click here to add another event'
+        Caption = 'Add Event'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 1
+        OnClick = AddEventBtnClick
+      end
+      object ChangeEventBtn: TButton
+        Left = 119
+        Top = 298
+        Width = 75
+        Height = 25
+        Hint = 'Change which event has this behavior'
+        Caption = 'Change'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+        OnClick = ChangeEventBtnClick
+      end
+      object DeleteEventBtn: TButton
+        Left = 5
+        Top = 298
+        Width = 73
+        Height = 25
+        Hint = 'Delete the currently selected event'
+        Caption = 'Delete'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 3
+        OnClick = DeleteEventBtnClick
+      end
     end
-    object DeleteEventBtn: TButton
-      Left = 8
-      Height = 21
-      Hint = 'Delete the currently selected event'
-      Top = 280
-      Width = 63
-      BorderSpacing.InnerBorder = 4
-      Caption = 'Delete'
-      OnClick = DeleteEventBtnClick
-      ParentFont = False
-      ParentShowHint = False
-      TabOrder = 2
-    end
-    object ChangeEventBtn: TButton
-      Left = 71
-      Height = 21
-      Hint = 'Change which event has this behavior'
-      Top = 280
-      Width = 71
-      BorderSpacing.InnerBorder = 4
-      Caption = 'Change'
-      OnClick = ChangeEventBtnClick
-      ParentFont = False
-      ParentShowHint = False
-      TabOrder = 3
+    object ActionPanel3: TPanel
+      Left = 204
+      Top = 1
+      Width = 222
+      Height = 353
+      Align = alClient
+      Caption = ''
+      DragMode = dmAutomatic
+      TabOrder = 1
+      object Label4: TLabel
+        Left = 3
+        Top = 5
+        Width = 38
+        Height = 13
+        Caption = 'Actions:'
+      end
+      object ActionList: TListBox
+        Left = 6
+        Top = 20
+        Width = 211
+        Height = 320
+        Style = lbOwnerDrawFixed
+        Align = alCustom
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        DragMode = dmAutomatic
+        ItemHeight = 26
+        MultiSelect = True
+        ParentShowHint = False
+        PopupMenu = ListMenu
+        ShowHint = False
+        TabOrder = 0
+        OnContextPopup = ActionListContextPopup
+        OnDblClick = ActionListDblClick
+        OnDragDrop = ActionListDragDrop
+        OnDragOver = ActionListDragOver
+        OnDrawItem = ActionListDrawItem
+        OnMouseDown = ActionListMouseDown
+        OnMouseMove = ActionListMouseMove
+      end
     end
   end
   object ActionPages: TPageControl
-    Left = 552
-    Height = 380
+    Left = 596
     Top = 0
-    Width = 158
+    Width = 112
+    Height = 355
     Align = alRight
     Font.CharSet = ANSI_CHARSET
+    Font.Color = clWindowText
     Font.Height = -11
     Font.Name = 'Arial'
+    Font.Style = []
+    MultiLine = True
     ParentFont = False
     TabOrder = 2
     TabPosition = tpRight
   end
   object ListMenu: TPopupMenu
-    left = 449
-    top = 36
+    Left = 449
+    Top = 32
     object EditProperties1: TMenuItem
       Caption = '&Edit Values'
       OnClick = EditProperties1Click
@@ -555,8 +671,8 @@ object ObjectForm: TObjectForm
     end
   end
   object EventsMenu: TPopupMenu
-    left = 257
-    top = 36
+    Left = 257
+    Top = 32
     object AddEvent1: TMenuItem
       Caption = 'Add Event'
       OnClick = AddEventBtnClick

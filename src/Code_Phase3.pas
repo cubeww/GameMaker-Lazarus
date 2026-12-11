@@ -8,6 +8,7 @@ uses
   Code_Phase2;
 
 function Code_Check3_Program(str: string; var tl: RTokenList2): Boolean;
+function Code_Check3_Expression(str: string; var tl: RTokenList2): Boolean;
 
 implementation
 
@@ -364,6 +365,18 @@ begin
   code_error_occured := False;
   Interpret_Program(str, tl, 0);
   Result := not code_error_occured;
+end;
+
+function Code_Check3_Expression(str: string; var tl: RTokenList2): Boolean;
+begin
+  code_error_occured := False;
+  if tl.tok[0].kind = -2 then
+    Result := True
+  else
+  begin
+    Interpret_Expression1(str, tl, 0);
+    Result := not code_error_occured;
+  end;
 end;
 
 end.

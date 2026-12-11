@@ -5,7 +5,8 @@ unit Extension_Form;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
+  Buttons;
 
 type
   TExtensionForm = class(TForm)
@@ -13,7 +14,7 @@ type
     Label10: TLabel;
     Label11: TLabel;
     ExtUsedList: TListBox;
-    ExtRemoveBtn: TButton;
+    ExtRemoveBtn: TBitBtn;
     ExtAvailableList: TListBox;
     GroupBox1: TGroupBox;
     DescriptionLabel: TLabel;
@@ -26,10 +27,10 @@ type
     Label2: TLabel;
     VersionLabel: TLabel;
     Label6: TLabel;
-    ExtAddBtn: TButton;
-    InstallBtn: TButton;
-    HelpBtn: TButton;
-    OKBtn: TButton;
+    ExtAddBtn: TBitBtn;
+    InstallBtn: TBitBtn;
+    HelpBtn: TBitBtn;
+    OKBtn: TBitBtn;
     procedure ExtAddBtnClick(Sender: TObject);
     procedure ExtRemoveBtnClick(Sender: TObject);
     procedure ExtUsedListClick(Sender: TObject);
@@ -147,14 +148,14 @@ var
   fn: string;
 begin
   ind := Extension_Find(current);
-  {$IFDEF DARWIN}
-  fn := ExtractFilePath(Application.ExeName) + '../Resources/extensions/' + Extension_HelpFile(ind);
-  {$ELSE}
-  fn := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator + Extension_HelpFile(ind);
-  {$ENDIF}
+  if not Extension_Exists(ind) then Exit;
+  fn := Extension_Path(ind) + Extension_HelpFile(ind);
   if not FileExists(fn) then
-    fn := Extension_Directory + Extension_HelpFile(ind);
-  File_ShellExecute('open', fn, '', False);
+    fn := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator + Extension_HelpFile(ind);
+  if (not FileExists(fn)) and (Extension_Directory <> '') then
+    fn := IncludeTrailingPathDelimiter(Extension_Directory) + Extension_HelpFile(ind);
+  if FileExists(fn) then
+    File_ShellOpen(fn, '', '');
 end;
 
 procedure TExtensionForm.UpdateTimerTimer(Sender: TObject);

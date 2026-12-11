@@ -32,8 +32,12 @@ type
 
 implementation
 
+uses
+  Dialogs;
+
 constructor CDataFile.Create;
 begin
+  inherited Create;
   data := TMemoryStream.Create;
   Clear;
 end;
@@ -74,10 +78,13 @@ begin
 end;
 
 function CDataFile.LoadFromStream(str: CStream): Boolean;
+var
+  ver: Integer;
 begin
   Result := False;
   Clear;
-  if str.ReadInteger <> 620 then
+  ver := str.ReadInteger;
+  if (ver <> 620) and (ver <> 800) then
     Exit;
   fname := str.ReadString;
   origname := str.ReadString;
@@ -87,7 +94,10 @@ begin
   if exists and store then
   begin
     data.Free;
-    data := str.ReadStreamC;
+    if ver >= 800 then
+      data := str.ReadStream
+    else
+      data := str.ReadStreamC;
   end;
   export_kind := str.ReadInteger;
   export_folder := str.ReadString;
@@ -101,7 +111,8 @@ function CDataFile.SaveToStream(str: CStream; exe: Boolean): Boolean;
 var
   mem: TMemoryStream;
 begin
-  str.WriteInteger(620);
+  Result := False;
+  str.WriteInteger(800);
   str.WriteString(fname);
   str.WriteString(origname);
   str.WriteBoolean(exists);
@@ -110,7 +121,7 @@ begin
   begin
     str.WriteBoolean(store);
     if exists and store then
-      str.WriteStreamC(data);
+      str.WriteStream(data);
   end
   else
   begin
@@ -118,15 +129,23 @@ begin
     if exists then
     begin
       if store then
-        str.WriteStreamC(data)
+        str.WriteStream(data)
       else
       begin
         mem := TMemoryStream.Create;
-        mem.Clear;
-        if FileExists(origname) then
-          mem.LoadFromFile(origname);
-        str.WriteStreamC(mem);
-        mem.Free;
+        try
+          mem.Clear;
+          if FileExists(origname) then
+            mem.LoadFromFile(origname)
+          else
+          begin
+            ShowMessage('Cannot locate include file: ' + origname);
+            Exit;
+          end;
+          str.WriteStream(mem);
+        finally
+          mem.Free;
+        end;
       end;
     end;
   end;

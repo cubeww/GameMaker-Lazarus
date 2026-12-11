@@ -1,1175 +1,687 @@
 object ScriptForm: TScriptForm
-  Left = 581
-  Height = 429
-  Top = 184
-  Width = 679
-  ActiveControl = NameEdit
-  AutoScroll = True
+  Left = 169
+  Top = 76
   Caption = 'Script Properties'
-  ClientHeight = 429
-  ClientWidth = 679
+  ClientHeight = 387
+  ClientWidth = 633
+  Color = clBtnFace
   Constraints.MinHeight = 200
   Constraints.MinWidth = 500
-  FormStyle = fsStayOnTop
-  OnClose = FormClose
-  OnCreate = FormCreate
-  OnKeyPress = FormKeyPress
-  OnResize = FormResize
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  FormStyle = fsMDIChild
   Position = poDefaultPosOnly
-  LCLVersion = '0.9.29'
+  Icon.Data = {
+    0000010001001010000001000800680500001600000028000000100000002000
+    0000010008000000000000000000000000000000000000000000000000000000
+    000006730A0007740E000B750D000B770D000A770F00077B0E00097410000877
+    10000A7612000A7712000D7915000C7A1600AE7B6E0012A9240018AF2E001EB6
+    3C0020B94100709759007B9C62007E9C640070A467002CC5590033CB6500819E
+    6600B5827200BB88750081A0660080A66A0080A77000E0924100F7A64300C28F
+    7900C8957C00EAB37700B5848400CF9C8000C49C9B00D5A28300D6A38400DCA9
+    8700DEAB8800F5B3AA00FAD0AE00F9D2B100FAD3B100FAD4B400FAD5B500FBD5
+    B600FAD6B800FBD7B800FBD7B900FAD8BB00FBD9BC00FBD9BE00FADABE00FBDA
+    BF00FADBBF00FADCC100FBDCC200FBDCC300FBDDC300FBDEC400FBDEC600FBDF
+    C600FBDFC700FFD5CC00FBE0C800FBE1CA00FCE1CA00FCE1CB00FBE2CD00FCE4
+    CF00FCE4D000FCE5D300FCE6D300FCE6D400FCE7D400FDE7D600FCE8D800FDE9
+    D900FDEADA00FCEBDC00FCEBDD00FDECDE00FDEEE000FDEEE200FDF0E500FEF0
+    E500FDF1E700FDF2E800FDF3EA00FDF3EB00FDF3EC00FDF4EC00FDF5ED00FEF5
+    ED00FEF5EE00FEF6EE00FEF7F100FEF8F100FEF8F200FEF9F400FEFAF500FFFA
+    F700FFFBF700FFFBF800FFFDFB00FFFEFB00FFFFFF0000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000006E6E
+    6E6E6E6E6E6E6E6E6E6E6E6E6E6E6E6E0D23232323232323232323236E6E6E6E
+    1946433E3B3734322E2C2B236E6E6E6E1A4809123F3C3835312F2D236E6E6E6E
+    204D090618252525253330236E6E6E6E214F010F041B433E3A3634236E6E6E6E
+    245302110E0314253F3B39236E6E6E6E265508161005134744403D236E6E6E6E
+    28580A170B1C2525254541236E6E6E6E285B070C1D52504E4A4846236E6E6E6E
+    285F091525252525254B49236E6E6E6E2865615E5A575654514F4C236E6E6E6E
+    286825252525252542422A236E6E6E6E286B696663605C591F1F1E236E6E6E6E
+    286D6C6A6764625D2822236E6E6E6E6E282828282828292728236E6E6E6EFFFF
+    0000C0030000C0030000C0030000C0030000C0030000C0030000C0030000C003
+    0000C0030000C0030000C0030000C0030000C0030000C0070000C00F0000
+  }
+  KeyPreview = True
   Visible = True
+  OnClose = FormClose
+  OnKeyDown = FormKeyDown
+  OnResize = FormResize
   object ToolBar: TToolBar
     Left = 0
-    Height = 27
     Top = 0
-    Width = 679
-    AutoSize = True
+    Width = 633
+    Height = 28
     BorderWidth = 1
-    ButtonHeight = 25
-    ButtonWidth = 25
     Images = ImagesForm.ToolbarImages
     Indent = 3
-    ParentFont = False
     ParentShowHint = False
     ShowHint = True
     TabOrder = 0
-    object Label2: TLabel
-      Left = 310
-      Height = 25
-      Top = 2
-      Width = 66
-      AutoSize = False
-      Caption = '  &Name: '
-      FocusControl = NameEdit
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
+    Wrapable = False
     object OKBtn: TToolButton
       Left = 3
+      Top = 0
       Hint = 'OK, Save changes'
-      Top = 2
       Caption = 'OKBtn'
       ImageIndex = 18
       OnClick = OKBtnClick
     end
     object ToolButton3: TToolButton
-      Left = 28
-      Top = 2
+      Left = 26
+      Top = 0
       Width = 8
       Caption = 'ToolButton3'
       ImageIndex = 18
       Style = tbsSeparator
     end
+    object LoadBtn: TToolButton
+      Left = 34
+      Top = 0
+      Hint = 'Load the code from a text file'
+      Caption = 'LoadBtn'
+      ImageIndex = 1
+      OnClick = LoadBtnClick
+    end
+    object SaveBtn: TToolButton
+      Left = 57
+      Top = 0
+      Hint = 'Save the code to a text file'
+      Caption = 'SaveBtn'
+      ImageIndex = 2
+      OnClick = SaveBtnClick
+    end
     object PrintBtn: TToolButton
-      Left = 36
-      Hint = 'Print the script'
-      Top = 2
+      Left = 80
+      Top = 0
+      Hint = 'Print the code'
       Caption = 'Print'
       ImageIndex = 3
-      OnClick = PrintBtnClick
       ParentShowHint = False
       ShowHint = True
+      OnClick = PrintBtnClick
     end
     object ToolButton2: TToolButton
-      Left = 61
-      Top = 2
+      Left = 103
+      Top = 0
       Width = 8
       Caption = 'ToolButton2'
       ImageIndex = 14
       Style = tbsSeparator
     end
     object UndoBtn: TToolButton
-      Left = 69
+      Left = 111
+      Top = 0
       Hint = 'Undo the last change'
-      Top = 2
       Caption = 'UndoBtn'
       Enabled = False
       ImageIndex = 4
       OnClick = UndoBtnClick
     end
     object RedoBtn: TToolButton
-      Left = 94
+      Left = 134
+      Top = 0
       Hint = 'Redo the last undo'
-      Top = 2
       Caption = 'RedoBtn'
       Enabled = False
       ImageIndex = 60
       OnClick = RedoBtnClick
     end
     object ToolButton4: TToolButton
-      Left = 119
-      Top = 2
+      Left = 157
+      Top = 0
       Width = 8
       Caption = 'ToolButton4'
       ImageIndex = 2
       Style = tbsSeparator
     end
     object CutBtn: TToolButton
-      Left = 127
+      Left = 165
+      Top = 0
       Hint = 'Cut the selected text to the clipboard'
-      Top = 2
       Enabled = False
       ImageIndex = 5
       OnClick = CutBtnClick
     end
     object CopyBtn: TToolButton
-      Left = 152
+      Left = 188
+      Top = 0
       Hint = 'Copy the selected text to the clipboard'
-      Top = 2
       Enabled = False
       ImageIndex = 6
       OnClick = CopyBtnClick
     end
     object PasteBtn: TToolButton
-      Left = 177
+      Left = 211
+      Top = 0
       Hint = 'Paste the text from the clipboard'
-      Top = 2
       Enabled = False
       ImageIndex = 7
       OnClick = PasteBtnClick
     end
     object ToolButton1: TToolButton
-      Left = 202
-      Top = 2
-      Width = 4
+      Left = 234
+      Top = 0
+      Width = 8
       Caption = 'ToolButton1'
       ImageIndex = 14
-      Style = tbsDivider
+      Style = tbsSeparator
     end
     object FindBtn: TToolButton
-      Left = 206
-      Hint = 'Search for a particular string'
-      Top = 2
-      Caption = 'FindBtn'
+      Left = 242
+      Top = 0
+      Hint = 'Show the find and replace panel'
+      AllowAllUp = True
       ImageIndex = 40
-      OnClick = Find1Click
       ParentShowHint = False
       ShowHint = True
-    end
-    object ReplaceBtn: TToolButton
-      Left = 231
-      Hint = 'Replace a string with another string'
-      Top = 2
-      Caption = 'ReplaceBtn'
-      ImageIndex = 41
-      OnClick = Replace1Click
-    end
-    object GotoLineBtn: TToolButton
-      Left = 256
-      Hint = 'Go to a given line'
-      Top = 2
-      Caption = 'GotoLineBtn'
-      ImageIndex = 42
-      OnClick = GotoLine1Click
+      OnClick = FindBtnClick
     end
     object ToolButton10: TToolButton
-      Left = 281
-      Top = 2
-      Width = 4
+      Left = 265
+      Top = 0
+      Width = 8
       ImageIndex = 7
-      Style = tbsDivider
+      Style = tbsSeparator
     end
     object CheckBtn: TToolButton
-      Left = 285
+      Left = 273
+      Top = 0
       Hint = 'Check the script for syntax errors'
-      Top = 2
       Caption = 'CheckBtn'
       ImageIndex = 17
       OnClick = CheckBtnClick
     end
-    object NameEdit: TEdit
-      Left = 376
-      Height = 25
-      Hint = 'The name of the script'
-      Top = 2
-      Width = 248
-      AutoSize = False
-      OnChange = NameEditChange
-      ParentFont = False
-      TabOrder = 0
+    object CodeCompletionButton: TToolButton
+      Left = 296
+      Top = 0
+      Hint = 'Enable code completion help.'
+      Caption = 'CodeCompletionButton'
+      ImageIndex = 50
+      OnClick = CodeCompletionButtonClick
     end
-  end
-  object StatusBar: TStatusBar
-    Left = 0
-    Height = 15
-    Top = 414
-    Width = 679
-    Panels = <    
-      item
-        Width = 90
-      end    
-      item
-        Alignment = taCenter
-        Width = 35
-      end    
-      item
-        Width = 50
-      end>
-    SimplePanel = False
+    object Label2: TLabel
+      Left = 319
+      Top = 0
+      Width = 39
+      Height = 22
+      AutoSize = False
+      Caption = '  &Name: '
+      FocusControl = NameEdit
+      Layout = tlCenter
+    end
+    object NameEdit: TEdit
+      Left = 358
+      Top = 0
+      Width = 121
+      Height = 22
+      Hint = 'The name of the script'
+      TabOrder = 0
+      OnChange = NameEditChange
+    end
   end
   object Panel1: TPanel
     Left = 0
-    Height = 387
-    Top = 27
-    Width = 679
+    Top = 28
+    Width = 448
+    Height = 359
     Align = alClient
-    BevelOuter = bvNone
-    ClientHeight = 387
-    ClientWidth = 679
-    ParentFont = False
+    BevelOuter = bvLowered
+    FullRepaint = False
     TabOrder = 1
-    object HelpSplitter: TSplitter
-      Cursor = crVSplit
-      Left = 0
-      Height = 3
-      Top = 336
-      Width = 679
-      Align = alBottom
-      ResizeAnchor = akBottom
-    end
-    object HelpList: TListBox
-      Left = 0
-      Height = 48
-      Top = 339
-      Width = 679
-      Align = alBottom
-      Color = clSilver
-      Constraints.MinHeight = 48
-      ItemHeight = 0
-      OnDblClick = HelpListDblClick
-      ParentFont = False
+  end
+  object SearchPanel: TPanel
+    Left = 448
+    Top = 28
+    Width = 185
+    Height = 359
+    Align = alRight
+    BevelOuter = bvLowered
+    FullRepaint = False
+    TabOrder = 2
+    Visible = False
+    object GroupBox1: TGroupBox
+      Left = 6
+      Top = 6
+      Width = 175
+      Height = 155
+      Caption = ' Find '
       TabOrder = 0
-    end
-    inline TextObj: TSynEdit
-      Left = 0
-      Height = 336
-      Top = 0
-      Width = 679
-      Align = alClient
-      Font.Height = -12
-      Font.Name = 'Monaco'
-      Font.Pitch = fpFixed
-      Font.Quality = fqNonAntialiased
-      ParentColor = False
-      ParentFont = False
-      PopupMenu = EditMenu
-      TabOrder = 2
-      BookMarkOptions.Xoffset = 44
-      Gutter.Width = 55
-      Gutter.MouseActions = <      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccAny
-          ClickDir = cdDown
-          Command = 13
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbRight
-          ClickCount = ccSingle
-          ClickDir = cdUp
-          Command = 12
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end>
-      Highlighter = SynCppSyn1
-      Keystrokes = <      
-        item
-          Command = ecUp
-          ShortCut = 38
-        end      
-        item
-          Command = ecSelUp
-          ShortCut = 8230
-        end      
-        item
-          Command = ecScrollUp
-          ShortCut = 16422
-        end      
-        item
-          Command = ecDown
-          ShortCut = 40
-        end      
-        item
-          Command = ecSelDown
-          ShortCut = 8232
-        end      
-        item
-          Command = ecScrollDown
-          ShortCut = 16424
-        end      
-        item
-          Command = ecLeft
-          ShortCut = 37
-        end      
-        item
-          Command = ecSelLeft
-          ShortCut = 8229
-        end      
-        item
-          Command = ecWordLeft
-          ShortCut = 16421
-        end      
-        item
-          Command = ecSelWordLeft
-          ShortCut = 24613
-        end      
-        item
-          Command = ecRight
-          ShortCut = 39
-        end      
-        item
-          Command = ecSelRight
-          ShortCut = 8231
-        end      
-        item
-          Command = ecWordRight
-          ShortCut = 16423
-        end      
-        item
-          Command = ecSelWordRight
-          ShortCut = 24615
-        end      
-        item
-          Command = ecPageDown
-          ShortCut = 34
-        end      
-        item
-          Command = ecSelPageDown
-          ShortCut = 8226
-        end      
-        item
-          Command = ecPageBottom
-          ShortCut = 16418
-        end      
-        item
-          Command = ecSelPageBottom
-          ShortCut = 24610
-        end      
-        item
-          Command = ecPageUp
-          ShortCut = 33
-        end      
-        item
-          Command = ecSelPageUp
-          ShortCut = 8225
-        end      
-        item
-          Command = ecPageTop
-          ShortCut = 16417
-        end      
-        item
-          Command = ecSelPageTop
-          ShortCut = 24609
-        end      
-        item
-          Command = ecLineStart
-          ShortCut = 36
-        end      
-        item
-          Command = ecSelLineStart
-          ShortCut = 8228
-        end      
-        item
-          Command = ecEditorTop
-          ShortCut = 16420
-        end      
-        item
-          Command = ecSelEditorTop
-          ShortCut = 24612
-        end      
-        item
-          Command = ecLineEnd
-          ShortCut = 35
-        end      
-        item
-          Command = ecSelLineEnd
-          ShortCut = 8227
-        end      
-        item
-          Command = ecEditorBottom
-          ShortCut = 16419
-        end      
-        item
-          Command = ecSelEditorBottom
-          ShortCut = 24611
-        end      
-        item
-          Command = ecToggleMode
-          ShortCut = 45
-        end      
-        item
-          Command = ecCopy
-          ShortCut = 16429
-        end      
-        item
-          Command = ecPaste
-          ShortCut = 8237
-        end      
-        item
-          Command = ecDeleteChar
-          ShortCut = 46
-        end      
-        item
-          Command = ecCut
-          ShortCut = 8238
-        end      
-        item
-          Command = ecDeleteLastChar
-          ShortCut = 8
-        end      
-        item
-          Command = ecDeleteLastChar
-          ShortCut = 8200
-        end      
-        item
-          Command = ecDeleteLastWord
-          ShortCut = 16392
-        end      
-        item
-          Command = ecUndo
-          ShortCut = 32776
-        end      
-        item
-          Command = ecRedo
-          ShortCut = 40968
-        end      
-        item
-          Command = ecLineBreak
-          ShortCut = 13
-        end      
-        item
-          Command = ecSelectAll
-          ShortCut = 16449
-        end      
-        item
-          Command = ecCopy
-          ShortCut = 16451
-        end      
-        item
-          Command = ecBlockIndent
-          ShortCut = 24649
-        end      
-        item
-          Command = ecLineBreak
-          ShortCut = 16461
-        end      
-        item
-          Command = ecInsertLine
-          ShortCut = 16462
-        end      
-        item
-          Command = ecDeleteWord
-          ShortCut = 16468
-        end      
-        item
-          Command = ecBlockUnindent
-          ShortCut = 24661
-        end      
-        item
-          Command = ecPaste
-          ShortCut = 16470
-        end      
-        item
-          Command = ecCut
-          ShortCut = 16472
-        end      
-        item
-          Command = ecDeleteLine
-          ShortCut = 16473
-        end      
-        item
-          Command = ecDeleteEOL
-          ShortCut = 24665
-        end      
-        item
-          Command = ecUndo
-          ShortCut = 16474
-        end      
-        item
-          Command = ecRedo
-          ShortCut = 24666
-        end      
-        item
-          Command = ecGotoMarker0
-          ShortCut = 16432
-        end      
-        item
-          Command = ecGotoMarker1
-          ShortCut = 16433
-        end      
-        item
-          Command = ecGotoMarker2
-          ShortCut = 16434
-        end      
-        item
-          Command = ecGotoMarker3
-          ShortCut = 16435
-        end      
-        item
-          Command = ecGotoMarker4
-          ShortCut = 16436
-        end      
-        item
-          Command = ecGotoMarker5
-          ShortCut = 16437
-        end      
-        item
-          Command = ecGotoMarker6
-          ShortCut = 16438
-        end      
-        item
-          Command = ecGotoMarker7
-          ShortCut = 16439
-        end      
-        item
-          Command = ecGotoMarker8
-          ShortCut = 16440
-        end      
-        item
-          Command = ecGotoMarker9
-          ShortCut = 16441
-        end      
-        item
-          Command = ecSetMarker0
-          ShortCut = 24624
-        end      
-        item
-          Command = ecSetMarker1
-          ShortCut = 24625
-        end      
-        item
-          Command = ecSetMarker2
-          ShortCut = 24626
-        end      
-        item
-          Command = ecSetMarker3
-          ShortCut = 24627
-        end      
-        item
-          Command = ecSetMarker4
-          ShortCut = 24628
-        end      
-        item
-          Command = ecSetMarker5
-          ShortCut = 24629
-        end      
-        item
-          Command = ecSetMarker6
-          ShortCut = 24630
-        end      
-        item
-          Command = ecSetMarker7
-          ShortCut = 24631
-        end      
-        item
-          Command = ecSetMarker8
-          ShortCut = 24632
-        end      
-        item
-          Command = ecSetMarker9
-          ShortCut = 24633
-        end      
-        item
-          Command = ecNormalSelect
-          ShortCut = 24654
-        end      
-        item
-          Command = ecColumnSelect
-          ShortCut = 24643
-        end      
-        item
-          Command = ecLineSelect
-          ShortCut = 24652
-        end      
-        item
-          Command = ecTab
-          ShortCut = 9
-        end      
-        item
-          Command = ecShiftTab
-          ShortCut = 8201
-        end      
-        item
-          Command = ecMatchBracket
-          ShortCut = 24642
-        end>
-      MouseActions = <      
-        item
-          Shift = []
-          ShiftMask = [ssShift, ssAlt]
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 1
-          MoveCaret = True
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = [ssShift]
-          ShiftMask = [ssShift, ssAlt]
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 1
-          MoveCaret = True
-          Option = 1
-          Priority = 0
-        end      
-        item
-          Shift = [ssAlt]
-          ShiftMask = [ssShift, ssAlt]
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 3
-          MoveCaret = True
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = [ssShift, ssAlt]
-          ShiftMask = [ssShift, ssAlt]
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 3
-          MoveCaret = True
-          Option = 1
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbRight
-          ClickCount = ccSingle
-          ClickDir = cdUp
-          Command = 12
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccDouble
-          ClickDir = cdDown
-          Command = 6
-          MoveCaret = True
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccTriple
-          ClickDir = cdDown
-          Command = 7
-          MoveCaret = True
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccQuad
-          ClickDir = cdDown
-          Command = 8
-          MoveCaret = True
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbMiddle
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 10
-          MoveCaret = True
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = [ssMeta]
-          ShiftMask = [ssShift, ssAlt, ssCtrl]
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdUp
-          Command = 11
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end>
-      MouseSelActions = <      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end      
-        item
-          Shift = []
-          ShiftMask = []
-          Button = mbLeft
-          ClickCount = ccSingle
-          ClickDir = cdDown
-          Command = 9
-          MoveCaret = False
-          Option = 0
-          Priority = 0
-        end>
-      Options = [eoAutoIndent, eoDragDropEditing, eoGroupUndo, eoScrollPastEol, eoSmartTabs, eoTabsToSpaces, eoTrimTrailingSpaces, eoBracketHighlight]
-      BracketHighlightStyle = sbhsBoth
-      OnChange = TextObjChange
-      inline TSynGutterPartList
-        object TSynGutterMarks
-          Width = 23
-        end
-        object TSynGutterLineNumber
-          Width = 15
-          MouseActions = <>
-          MarkupInfo.Background = clBtnFace
-          MarkupInfo.Foreground = clNone
-          DigitCount = 2
-          ShowOnlyLineNumbersMultiplesOf = 1
-          ZeroStart = False
-          LeadingZeros = False
-        end
-        object TSynGutterChanges
-          Width = 4
-          ModifiedColor = 59900
-          SavedColor = clGreen
-        end
-        object TSynGutterSeparator
-          Width = 2
-        end
-        object TSynGutterCodeFolding
-          MouseActions = <          
-            item
-              Shift = []
-              ShiftMask = []
-              Button = mbRight
-              ClickCount = ccSingle
-              ClickDir = cdUp
-              Command = 16
-              MoveCaret = False
-              Option = 0
-              Priority = 0
-            end          
-            item
-              Shift = []
-              ShiftMask = [ssShift]
-              Button = mbMiddle
-              ClickCount = ccAny
-              ClickDir = cdDown
-              Command = 14
-              MoveCaret = False
-              Option = 0
-              Priority = 0
-            end          
-            item
-              Shift = [ssShift]
-              ShiftMask = [ssShift]
-              Button = mbMiddle
-              ClickCount = ccAny
-              ClickDir = cdDown
-              Command = 14
-              MoveCaret = False
-              Option = 1
-              Priority = 0
-            end          
-            item
-              Shift = []
-              ShiftMask = []
-              Button = mbLeft
-              ClickCount = ccAny
-              ClickDir = cdDown
-              Command = 0
-              MoveCaret = False
-              Option = 0
-              Priority = 0
-            end>
-          MarkupInfo.Background = clNone
-          MarkupInfo.Foreground = clGray
-          MouseActionsExpanded = <          
-            item
-              Shift = []
-              ShiftMask = []
-              Button = mbLeft
-              ClickCount = ccAny
-              ClickDir = cdDown
-              Command = 14
-              MoveCaret = False
-              Option = 0
-              Priority = 0
-            end>
-          MouseActionsCollapsed = <          
-            item
-              Shift = [ssCtrl]
-              ShiftMask = [ssCtrl]
-              Button = mbLeft
-              ClickCount = ccAny
-              ClickDir = cdDown
-              Command = 15
-              MoveCaret = False
-              Option = 0
-              Priority = 0
-            end          
-            item
-              Shift = []
-              ShiftMask = [ssCtrl]
-              Button = mbLeft
-              ClickCount = ccAny
-              ClickDir = cdDown
-              Command = 15
-              MoveCaret = False
-              Option = 1
-              Priority = 0
-            end>
-        end
+      object FindBox: TComboBox
+        Left = 1
+        Top = 2
+        Width = 165
+        Height = 21
+        TabOrder = 0
+        OnChange = FindBoxChange
+      end
+      object FindNextBtn: TBitBtn
+        Left = 88
+        Top = 77
+        Width = 78
+        Height = 25
+        Hint = 'Find the next occurrence of the string'
+        Caption = 'Next'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C30009C3000FF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FF9C3000C0641F9C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000CE6908C4681FA63E08FF00
+          FFFF00FFFF00FFFF00FFFF00FF9C30009C30009C30009C30009C30009C30009C
+          30009C3000D67118CE6908C86B1F9C3000FF00FFFF00FFFF00FFFF00FF9C3000
+          F7B67BEFAE63E79E52E79E52E7964ADE8E39DE8629D67921D67118D67110C469
+          1F9C3000FF00FFFF00FFFF00FF9C3000F7B67BF7AE6BEFAE63E79E52E79E52E7
+          964ADE8E31DE8629D67921D67118D67110C4651A9C3000FF00FFFF00FF9C3000
+          FFC78CF7B67BF7AE6BEFAE63EFA65AE79E52E79639DE8E31DE8629D67921C469
+          1A9C3000FF00FFFF00FFFF00FF9C30009C30009C30009C30009C30009C30009C
+          30009C3800E79639DE8631C86F239C3000FF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000DE8E39CB70239C3000FF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FF9C3000CB77299C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C30009C3000FF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 1
+        OnClick = FindNextBtnClick
+      end
+      object FindPreviousBtn: TBitBtn
+        Left = 4
+        Top = 77
+        Width = 78
+        Height = 25
+        Hint = 'Find the previous occurrence of the string'
+        Caption = 'Previous'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C30009C3000FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000CB74399C
+          3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FF9C3000D58143DD88339C3000FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000D88543E69B4EE292439C
+          30009C30009C30009C30009C30009C30009C30009C3000FF00FFFF00FFFF00FF
+          9C3000D88847F7B67BECA85DE79E52E79E52E7964ADE8E39DE8629D67921D671
+          18D671109C3000FF00FFFF00FF9C3000D88543F5B376F6B477F7AE6BEFAE63E7
+          9E52E79E52E7964ADE8E31DE8629D67921D671189C3000FF00FFFF00FFFF00FF
+          9C3000DB8B47FBC082F6B477F7AE6BEFAE63EFA65AE79E52E79639DE8E31DE86
+          29D679219C3000FF00FFFF00FFFF00FFFF00FF9C3000D88847F1A967F3AD6A9C
+          38009C30009C30009C30009C30009C30009C30009C3000FF00FFFF00FFFF00FF
+          FF00FFFF00FF9C3000D88543F1AB6A9C3000FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000D281439C
+          3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C30009C3000FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+        OnClick = FindPreviousBtnClick
+      end
+      object FindFirstBtn: TBitBtn
+        Left = 4
+        Top = 108
+        Width = 78
+        Height = 25
+        Hint = 'Find the first occurrence of the string'
+        Caption = 'First'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C30009C
+          30009C30009C30009C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C3000D67921D67118D671109C3000FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000DE
+          8629D67921D671189C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C3000DE8E31DE8629D679219C3000FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000E7
+          9639DE8E31DE86299C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C3000E79E52E7964ADE8E399C3000FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000EF
+          A65AE79E52E7964A9C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FF9C30009C30009C30009C3800EFAE63E79E52E79E529C30009C30009C30
+          009C3000FF00FFFF00FFFF00FFFF00FFFF00FF9C3000D28143F1AB6AF3AD6AF7
+          AE6BEFAE63E79E52E29243DD8833D27E439C3000FF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FF9C3000D88543F1A967F6B477F7AE6BECA85DE69B4ED581439C30
+          00FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000D88847FD
+          C387F7B67BF7B67BD885439C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C3000DB8B47F5B376D888479C3000FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C
+          3000D885439C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000FF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 3
+        OnClick = FindFirstBtnClick
+      end
+      object FindLastBtn: TBitBtn
+        Left = 88
+        Top = 108
+        Width = 78
+        Height = 25
+        Hint = 'Find the last occurrence of the string'
+        Caption = 'Last'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FF9C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FF9C3000BF5E159C3000FF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000C8
+          6F1FD67110C4691F9C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FF9C3000C86F23D67921D67118D67110C4651A9C3000FF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000CE7426DE8631DE
+          8629D67921D67118D06F0FBF611A9C3000FF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FF9C3000C87326DE8E39E79639DE8E31DE8629D67921D67118CE6908C064
+          1F9C3000FF00FFFF00FFFF00FFFF00FFFF00FF9C30009C30009C30009C3800E7
+          9639DE8E31DE86299C30009C30009C30009C3000FF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C3000E79E52E7964ADE8E399C3000FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000EF
+          A65AE79E52E7964A9C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C3000EFAE63E79E52E79E529C3000FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000F7
+          AE6BEFAE63E79E529C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C3000F7B67BF7AE6BEFAE639C3000FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9C3000FF
+          C78CF7B67BF7B67B9C3000FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF9C30009C30009C30009C30009C3000FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 4
+        OnClick = FindLastBtnClick
+      end
+      object FindCaseCheck: TCheckBox
+        Left = 14
+        Top = 29
+        Width = 121
+        Height = 17
+        Caption = 'Case sensitive'
+        Checked = True
+        State = cbChecked
+        TabOrder = 5
+        OnClick = FindCaseCheckClick
+      end
+      object FindWholeCheck: TCheckBox
+        Left = 14
+        Top = 52
+        Width = 121
+        Height = 17
+        Caption = 'Whole word only'
+        TabOrder = 6
+        OnClick = FindWholeCheckClick
       end
     end
-  end
-  object OpenDialog1: TOpenDialog
-    Title = 'File to load code from'
-    Filter = 'Text Files|*.txt|All Files|*.*'
-    Options = [ofHideReadOnly, ofFileMustExist, ofEnableSizing]
-    left = 88
-    top = 64
-  end
-  object SaveDialog1: TSaveDialog
-    Title = 'File to write code to'
-    DefaultExt = '.txt'
-    Filter = 'Text Files|*.txt|All Files|*.*'
-    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
-    left = 128
-    top = 64
+    object GroupBox2: TGroupBox
+      Left = 6
+      Top = 167
+      Width = 175
+      Height = 155
+      Caption = ' Replace'
+      TabOrder = 1
+      object ReplaceBox: TComboBox
+        Left = 1
+        Top = 2
+        Width = 165
+        Height = 21
+        TabOrder = 0
+      end
+      object ReplaceNextBtn: TBitBtn
+        Left = 88
+        Top = 29
+        Width = 78
+        Height = 25
+        Hint = 'Replace the next occurrence of the string'
+        Caption = 'Next'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF292973292973FF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FF2929733A3AA6292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF29297337379F3B3BA92D2D81FF00
+          FFFF00FFFF00FFFF00FFFF00FF29297329297329297329297329297329297329
+          29732929733E3EB037379F3C3CAC292973FF00FFFF00FFFF00FFFF00FF292973
+          9696DC7F7FD36D6DCD6D6DCD6767CB5454C44848C04040B83E3EB03C3CAA3B3B
+          A9292973FF00FFFF00FFFF00FF2929739696DC8B8BD77F7FD36D6DCD6D6DCD67
+          67CB4E4EC24848C04040B83E3EB03C3CAA3A3AA4292973FF00FFFF00FF292973
+          AAAAE29696DC8B8BD77F7FD37979D16D6DCD5A5AC64E4EC24848C04040B83A3A
+          A4292973FF00FFFF00FFFF00FF29297329297329297329297329297329297329
+          29732929735A5AC64E4EC23D3DAF292973FF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929735454C43E3EB0292973FF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FF2929733F3FB5292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF292973292973FF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 1
+        OnClick = ReplaceNextBtnClick
+      end
+      object ReplacePreviousBtn: TBitBtn
+        Left = 4
+        Top = 29
+        Width = 78
+        Height = 25
+        Hint = 'Replace the previous occurrence of the string'
+        Caption = 'Previous'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF292973292973FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929734545BF29
+          2973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FF2929735454C44E4EC2292973FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929735757C56868CC5E5EC829
+          2973292973292973292973292973292973292973292973FF00FFFF00FFFF00FF
+          2929735A5AC69696DC7979D16D6DCD6D6DCD6767CB5454C44848C04040B83E3E
+          B03C3CAA292973FF00FFFF00FF2929735757C59292DA9393DB8B8BD77F7FD36D
+          6DCD6D6DCD6767CB4E4EC24848C04040B83E3EB0292973FF00FFFF00FFFF00FF
+          2929735B5BC79F9FDF9393DB8B8BD77F7FD37979D16D6DCD5A5AC64E4EC24848
+          C04040B8292973FF00FFFF00FFFF00FFFF00FF2929735A5AC68383D58888D629
+          2973292973292973292973292973292973292973292973FF00FFFF00FFFF00FF
+          FF00FFFF00FF2929735757C58686D6292973FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929735252C429
+          2973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF292973292973FF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 2
+        OnClick = ReplacePreviousBtnClick
+      end
+      object ReplaceFirstBtn: TBitBtn
+        Left = 4
+        Top = 60
+        Width = 78
+        Height = 25
+        Hint = 'Replace the first occurrence of the string'
+        Caption = 'First'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF29297329
+          2973292973292973292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF2929734040B83E3EB03C3CAA292973FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF29297348
+          48C04040B83E3EB0292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF2929734E4EC24848C04040B8292973FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929735A
+          5AC64E4EC24848C0292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF2929736D6DCD6767CB5454C4292973FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF29297379
+          79D16D6DCD6767CB292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FF2929732929732929732929737F7FD36D6DCD6D6DCD2929732929732929
+          73292973FF00FFFF00FFFF00FFFF00FFFF00FF2929735252C48686D68888D68B
+          8BD77F7FD36D6DCD5E5EC84E4EC25252C4292973FF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FF2929735757C58383D59393DB8B8BD77979D16868CC5454C42929
+          73FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929735A5AC6A4
+          A4E09696DC9696DC5757C5292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF2929735B5BC79292DA5A5AC6292973FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF29
+          29735757C5292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF292973FF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 3
+        OnClick = ReplaceFirstBtnClick
+      end
+      object ReplaceLastBtn: TBitBtn
+        Left = 88
+        Top = 60
+        Width = 78
+        Height = 25
+        Hint = 'Replace the last occurrence of the string'
+        Caption = 'Last'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FF292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FF29297337379D292973FF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929733C
+          3CAC3C3CAA3B3BA9292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FF2929733D3DAF4040B83E3EB03C3CAA3A3AA4292973FF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929733F3FB54E4EC248
+          48C04040B83E3EB03A3AA63838A2292973FF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FF2929733E3EB05454C45A5AC64E4EC24848C04040B83E3EB037379F3A3A
+          A6292973FF00FFFF00FFFF00FFFF00FFFF00FF2929732929732929732929735A
+          5AC64E4EC24848C0292973292973292973292973FF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF2929736D6DCD6767CB5454C4292973FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF29297379
+          79D16D6DCD6767CB292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF2929737F7FD36D6DCD6D6DCD292973FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF2929738B
+          8BD77F7FD36D6DCD292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF2929739696DC8B8BD77F7FD3292973FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF292973AA
+          AAE29696DC9696DC292973FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FF292973292973292973292973292973FF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 4
+        OnClick = ReplaceLastBtnClick
+      end
+      object ReplaceAllBtn: TBitBtn
+        Left = 38
+        Top = 91
+        Width = 97
+        Height = 25
+        Hint = 'Replace all occurrences of the string'
+        Caption = 'Replace All'
+        Glyph.Data = {
+          36030000424D3603000000000000360000002800000010000000100000000100
+          18000000000000030000130B0000130B00000000000000000000FF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FF3A124C3A124CFF00FFFF00FF3A124C3A124CFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF1406692214C6140669FF
+          00FFFF00FF10056C2010AB10056CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FF1507682617D81515FD140669FF00FFFF00FF10056C0000D02011B01207
+          7EFF00FFFF00FFFF00FFFF00FFFF00FF1807662418E25858FF4040FF15076816
+          076714066812056A0000DE0000D02011B511056BFF00FFFF00FFFF00FF180766
+          3427E38F8FFF7373FF5F5FFF5F5FFF4E4EFF3131FF0A0AFC0000EA0000DE0000
+          DD1D10B511056BFF00FF1807664129C98A8AFF8B8BFF8181FF7D7DFF5F5FFF5F
+          5FFF4E4EFF2E2EFF0A0AFC0000EA0000DE0000DD331B9B180766FF00FF180766
+          4337E49D9DFF8B8BFF8181FF7D7DFF7070FF5F5FFF4A4AFF2E2EFF0A0AFC0000
+          EA170CB911056BFF00FFFF00FFFF00FF1707663327E47878FF7E7EFF17086E16
+          07671607671407714A4AFF0A0AFD190EC112066AFF00FFFF00FFFF00FFFF00FF
+          FF00FF1707662418E27B7BFF170766FF00FFFF00FF1406683131FF1A0EC21406
+          69FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF1707661F13DD170766FF
+          00FFFF00FF1406681A0FCD140668FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FF3A124C3A124CFF00FFFF00FF3A124C3A124CFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+          FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+          FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+          00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        }
+        Margin = 4
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 5
+        OnClick = ReplaceAllBtnClick
+      end
+    end
   end
   object Timer1: TTimer
     Interval = 100
     OnTimer = Timer1Timer
-    left = 272
-    top = 104
-  end
-  object FindDialog1: TFindDialog
-    Options = [frDown, frHideUpDown]
-    OnFind = FindDialog1Find
-    left = 424
-    top = 80
-  end
-  object ReplaceDialog1: TReplaceDialog
-    Options = [frDown, frHideUpDown]
-    OnFind = ReplaceDialog1Find
-    OnReplace = ReplaceDialog1Replace
-    left = 456
-    top = 80
-  end
-  object EditMenu: TPopupMenu
-    OnPopup = EditMenuPopup
-    left = 392
-    top = 80
-    object Undo1: TMenuItem
-      Caption = 'Undo'
-      ImageIndex = 4
-      ShortCut = 4186
-      OnClick = UndoBtnClick
-    end
-    object Redo1: TMenuItem
-      Caption = 'Redo'
-      ImageIndex = 60
-      ShortCut = 12378
-      OnClick = RedoBtnClick
-    end
-    object N1: TMenuItem
-      Caption = '-'
-    end
-    object Cut1: TMenuItem
-      Caption = 'Cut'
-      ImageIndex = 5
-      ShortCut = 4184
-      OnClick = CutBtnClick
-    end
-    object Copy1: TMenuItem
-      Caption = 'Copy'
-      ImageIndex = 6
-      ShortCut = 4163
-      OnClick = CopyBtnClick
-    end
-    object Paste1: TMenuItem
-      Caption = 'Paste'
-      ImageIndex = 7
-      ShortCut = 4182
-      OnClick = PasteBtnClick
-    end
-    object Delete1: TMenuItem
-      Caption = 'Delete'
-      ShortCut = 4164
-      OnClick = Delete1Click
-    end
-    object SelectAll1: TMenuItem
-      Caption = 'Select All'
-      ShortCut = 4161
-      OnClick = SelectAll1Click
-    end
-    object N2: TMenuItem
-      Caption = '-'
-    end
-    object GotoLine1: TMenuItem
-      Caption = 'Goto Line...'
-      ImageIndex = 42
-      ShortCut = 4172
-      OnClick = GotoLine1Click
-    end
-    object Find1: TMenuItem
-      Caption = 'Find...'
-      ImageIndex = 40
-      ShortCut = 4166
-      OnClick = Find1Click
-    end
-    object Replace1: TMenuItem
-      Caption = 'Replace...'
-      ImageIndex = 41
-      ShortCut = 4178
-      OnClick = Replace1Click
-    end
-    object SearchAgain1: TMenuItem
-      Caption = 'Search Again'
-      ShortCut = 114
-      OnClick = Find1Click
-    end
-    object N3: TMenuItem
-      Caption = '-'
-    end
-    object LoadfromFile1: TMenuItem
-      Caption = 'Load from File'
-      ImageIndex = 1
-      OnClick = LoadBtnClick
-    end
-    object SavetoFile1: TMenuItem
-      Caption = 'Save to File'
-      ImageIndex = 2
-      OnClick = SaveBtnClick
-    end
-    object Print1: TMenuItem
-      Caption = 'Print'
-      ImageIndex = 3
-      OnClick = PrintBtnClick
-    end
-    object N5: TMenuItem
-      Caption = '-'
-    end
-    object ResourceProperties1: TMenuItem
-      Caption = 'Resource Properties...'
-      ShortCut = 115
-      OnClick = ResourceProperties1Click
-    end
-    object N4: TMenuItem
-      Caption = '-'
-    end
-    object ColorCode1: TMenuItem
-      Caption = 'Color Code'
-      ShortCut = 123
-      OnClick = ColorCode1Click
-    end
-  end
-  object SynCppSyn1: TSynCppSyn
-    DefaultFilter = 'C++ Files (*.c,*.cpp,*.h,*.hpp,*.hh)|*.c;*.cpp;*.h;*.hpp;*.hh'
-    Enabled = False
-    left = 170
-    top = 64
+    Left = 184
+    Top = 112
   end
 end

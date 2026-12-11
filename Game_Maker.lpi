@@ -9,6 +9,7 @@
       <Scaled Value="False"/>
       <ResourceType Value="res"/>
       <UseXPManifest Value="True"/>
+      <Icon Value="0"/>
     </General>
     <BuildModes>
       <Item Name="Debug" Default="True"/>
@@ -48,6 +49,12 @@
               </Win32>
             </Options>
           </Linking>
+          <Other>
+            <ExecuteAfter>
+              <Command Value="cmd /c xcopy /E /I /Y /D &quot;$(ProjPath)runtime\*&quot; &quot;$(ProjPath)build\bin\&quot; &gt;nul"/>
+              <CompileReasons Run="False"/>
+            </ExecuteAfter>
+          </Other>
         </CompilerOptions>
       </Item>
     </BuildModes>
@@ -60,9 +67,6 @@
     <RequiredPackages>
       <Item>
         <PackageName Value="Printer4Lazarus"/>
-      </Item>
-      <Item>
-        <PackageName Value="SynEdit"/>
       </Item>
       <Item>
         <PackageName Value="LCL"/>
@@ -96,33 +100,28 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Animation_Class.pas"/>
+        <Filename Value="src\BM32_Bitmap.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Animation_Create.pas"/>
+        <Filename Value="src\BM32_Color.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Animation_Form.pas"/>
+        <Filename Value="src\BM32_Draw.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="EditSpriteForm"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Animation_Placement.pas"/>
+        <Filename Value="src\BM32_Effect.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="PlacementForm"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Animation_Strip.pas"/>
+        <Filename Value="src\BM32_Misc.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="StripForm"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\BM32_PNG.pas"/>
+        <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\Background_Class.pas"/>
@@ -140,11 +139,26 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Code_Check.pas"/>
+        <Filename Value="src\CodeEditor_Color.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Code_ColorCode.pas"/>
+        <Filename Value="src\CodeEditor_Completion.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="CompletionForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\CodeEditor_Control.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\CodeEditor_Snippets.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Code_Check.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
@@ -176,6 +190,17 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="src\Constant_Form.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="ConstantForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Constant_Main.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="src\DataNew_Class.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
@@ -191,8 +216,43 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="src\DataNew_MainForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="DataForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
         <Filename Value="src\DataOld_Main.pas"/>
         <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Editor_ChangeForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="ChangeForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Editor_GridForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="GridForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Editor_ResizeForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="ResizeDialog"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Editor_TransparencyForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="TranspForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
         <Filename Value="src\Event_Class.pas"/>
@@ -247,19 +307,15 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="src\GM81_Compat.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="src\GifAnim.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\GifReader.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit>
-      <Unit>
-        <Filename Value="src\Graphics_Bitmap32.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit>
-      <Unit>
-        <Filename Value="src\Graphics_SimpleImage.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
@@ -281,46 +337,19 @@
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Image_EditForm.pas"/>
+        <Filename Value="src\ImageEditor_Draw.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="ImgEditForm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\ImageEditor_Form.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="ImageEditorForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Image_GradientDialog.pas"/>
+        <Filename Value="src\ImageEditor_Select.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="GradientDialog"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-      </Unit>
-      <Unit>
-        <Filename Value="src\Image_HueDialog.pas"/>
-        <IsPartOfProject Value="True"/>
-        <ComponentName Value="HueDialog"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-      </Unit>
-      <Unit>
-        <Filename Value="src\Image_NewDialog.pas"/>
-        <IsPartOfProject Value="True"/>
-        <ComponentName Value="NewDialog"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-      </Unit>
-      <Unit>
-        <Filename Value="src\Image_ResizeDialog.pas"/>
-        <IsPartOfProject Value="True"/>
-        <ComponentName Value="ResizeDialog"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-      </Unit>
-      <Unit>
-        <Filename Value="src\Image_ValueDialog.pas"/>
-        <IsPartOfProject Value="True"/>
-        <ComponentName Value="ValueDialog"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
         <Filename Value="src\Library_Actions.pas"/>
@@ -335,9 +364,34 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="src\MOcomponents.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="src\Maker_About.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="AboutDialog"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Maker_Beta.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="BetaForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Maker_Compile.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="CompileForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Maker_Export.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="ExportForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit>
@@ -356,6 +410,31 @@
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
+        <Filename Value="src\Maker_Import.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="ImportForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Maker_License.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Maker_Lite_Nag.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="MakerLiteNag"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Maker_News.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="NewsForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
         <Filename Value="src\Maker_Preferences.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="PreferencesForm"/>
@@ -363,14 +442,14 @@
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Maker_Pro.pas"/>
+        <Filename Value="src\Maker_RegisterForm.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="RegistrationForm"/>
+        <ComponentName Value="RegisterForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Maker_SoftWrap.pas"/>
+        <Filename Value="src\Maker_Registration.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
@@ -489,6 +568,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="src\Sound_DirectX.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="src\Sound_Form.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="SoundForm"/>
@@ -498,6 +581,35 @@
       <Unit>
         <Filename Value="src\Sound_Main.pas"/>
         <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\SpriteEditor_Class.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\SpriteEditor_Create.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\SpriteEditor_Form.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="SpriteEditorForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\SpriteEditor_Placement.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="PlacementForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\SpriteEditor_Strip.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="StripForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
         <Filename Value="src\Sprite_Class.pas"/>
@@ -515,8 +627,15 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Support_Bitmap24.pas"/>
+        <Filename Value="src\Sprite_Mask.pas"/>
         <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Sprite_MaskForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="MaskForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
         <Filename Value="src\Support_ButtonDialog.pas"/>
@@ -526,15 +645,15 @@
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Support_CmdLineCheck.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit>
-      <Unit>
-        <Filename Value="src\Support_Color.pas"/>
+        <Filename Value="src\Support_Cursors.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\Support_File.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Support_Icon.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
@@ -543,6 +662,10 @@
       </Unit>
       <Unit>
         <Filename Value="src\Support_OS.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Support_PictureDialog.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
@@ -557,14 +680,6 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="src\Support_SynEditUtils.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit>
-      <Unit>
-        <Filename Value="src\Support_TextProcessing.pas"/>
-        <IsPartOfProject Value="True"/>
-      </Unit>
-      <Unit>
         <Filename Value="src\Support_ValuesDialog.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="ValuesDialog"/>
@@ -576,7 +691,7 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="src\SynHighligherGML.pas"/>
+        <Filename Value="src\ThdTimer.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
@@ -591,12 +706,41 @@
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
+        <Filename Value="src\TimeLine_Information.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="TimeLineInformationForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
         <Filename Value="src\TimeLine_Main.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Trigger_Class.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Trigger_Form.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="TriggerForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\Trigger_Main.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\ZlibEx.pas"/>
         <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="src\lcheck.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="scan"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit>
     </Units>
   </ProjectOptions>
@@ -623,6 +767,12 @@
         </Win32>
       </Options>
     </Linking>
+    <Other>
+      <ExecuteAfter>
+        <Command Value="cmd /c xcopy /E /I /Y /D &quot;$(ProjPath)runtime\*&quot; &quot;$(ProjPath)build\bin\&quot; &gt;nul"/>
+        <CompileReasons Run="False"/>
+      </ExecuteAfter>
+    </Other>
   </CompilerOptions>
   <Debugging>
     <Exceptions>

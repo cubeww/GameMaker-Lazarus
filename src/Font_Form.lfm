@@ -1,220 +1,396 @@
 object FontForm: TFontForm
-  Left = 823
-  Height = 418
-  Top = 186
-  Width = 204
-  ActiveControl = NameEdit
+  Left = 822
+  Top = 239
   BorderStyle = bsSingle
   Caption = 'Font Properties'
-  ClientHeight = 418
-  ClientWidth = 204
-  Constraints.MinHeight = 370
+  ClientHeight = 304
+  ClientWidth = 653
+  Color = clBtnFace
+  Constraints.MinHeight = 304
   Constraints.MinWidth = 178
+  Font.Color = clWindowText
   Font.Height = -11
-  FormStyle = fsStayOnTop
-  OnClose = FormClose
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  FormStyle = fsMDIChild
   Position = poDefaultPosOnly
-  LCLVersion = '0.9.29'
+  Icon.Data = {
+    0000010001001010000001000001680500001600000028000000100000002000
+    0000010008000000000040010000000000000000000000000000000000000000
+    0000800080008000000080800000008000000080800000008000C0C0C000C0DC
+    C000F0CAA60080808000FF00FF00FF000000FFFF000000FF000000FFFF000000
+    FF00FFFFFF00F0FBFF0032323200262626001A1A1A000E0E0E00A4A0A000D4F0
+    FF00B1E2FF008ED4FF006BC6FF0048B8FF0025AAFF0000AAFF000092DC00007A
+    B90000629600004A730000325000D4E3FF00B1C7FF008EABFF006B8FFF004873
+    FF002557FF000055FF000049DC00003DB900003196000025730000195000D4D4
+    FF00B1B1FF008E8EFF006B6BFF004848FF002525FF000000FF000000DC000000
+    B900000096000000730000005000E3D4FF00C7B1FF00AB8EFF008F6BFF007348
+    FF005725FF005500FF004900DC003D00B900310096002500730019005000F0D4
+    FF00E2B1FF00D48EFF00C66BFF00B848FF00AA25FF00AA00FF009200DC007A00
+    B900620096004A00730032005000FFD4FF00FFB1FF00FF8EFF00FF6BFF00FF48
+    FF00FF25FF00FF00FF00DC00DC00B900B900960096007300730050005000FFD4
+    F000FFB1E200FF8ED400FF6BC600FF48B800FF25AA00FF00AA00DC009200B900
+    7A009600620073004A0050003200FFD4E300FFB1C700FF8EAB00FF6B8F00FF48
+    7300FF255700FF005500DC004900B9003D00960031007300250050001900FFD4
+    D400FFB1B100FF8E8E00FF6B6B00FF484800FF252500FF000000DC000000B900
+    0000960000007300000050000000FFE3D400FFC7B100FFAB8E00FF8F6B00FF73
+    4800FF572500FF550000DC490000B93D0000963100007325000050190000FFF0
+    D400FFE2B100FFD48E00FFC66B00FFB84800FFAA2500FFAA0000DC920000B97A
+    000096620000734A000050320000FFFFD400FFFFB100FFFF8E00FFFF6B00FFFF
+    4800FFFF2500FFFF0000DCDC0000B9B90000969600007373000050500000F0FF
+    D400E2FFB100D4FF8E00C6FF6B00B8FF4800AAFF2500AAFF000092DC00007AB9
+    0000629600004A73000032500000E3FFD400C7FFB100ABFF8E008FFF6B0073FF
+    480057FF250055FF000049DC00003DB90000319600002573000019500000D4FF
+    D400B1FFB1008EFF8E006BFF6B0048FF480025FF250000FF000000DC000000B9
+    0000009600000073000000500000D4FFE300B1FFC7008EFFAB006BFF8F0048FF
+    730025FF570000FF550000DC490000B93D00009631000073250000501900D4FF
+    F000B1FFE2008EFFD4006BFFC60048FFB80025FFAA0000FFAA0000DC920000B9
+    7A000096620000734A0000503200D4FFFF00B1FFFF008EFFFF006BFFFF0048FF
+    FF0025FFFF0000FFFF0000DCDC0000B9B900009696000073730000505000F2F2
+    F200E6E6E600DADADA00CECECE00C2C2C200B6B6B600AAAAAA009E9E9E009292
+    9200868686007A7A7A006E6E6E0062626200565656004A4A4A003E3E3E000000
+    00000000000000000000000000000000FAF9F9F9F9F9F9F9F9F9F9F900000000
+    0A84848491919191858585F900000000F984848484849191919185F900000000
+    87848484848484888C8791F9000000008784843234338409988591F900000000
+    7A9090F234F28409989191F900000000869090F234F28409989184F900000000
+    869090F134F30909989186F90000000086F0F2F134F47C88888888F900000000
+    86F03433353334F2848484F90000000086F0F0F0F0909090908484F900000000
+    8611F0F0F0F09090787879F90000000086111111F0F0F090949488F900000000
+    8611111111F0F0F08686F90000000000868686868686868686F900000000FFFF
+    0000C0030000C0030000C0030000C0030000C0030000C0030000C0030000C003
+    0000C0030000C0030000C0030000C0030000C0030000C0070000C00F0000
+  }
   Visible = True
+  OnClose = FormClose
   object Label2: TLabel
     Left = 8
+    Top = 8
+    Width = 33
     Height = 17
-    Top = 12
-    Width = 41
     AutoSize = False
     Caption = '&Name:'
     FocusControl = NameEdit
     Layout = tlCenter
-    ParentColor = False
   end
   object Label1: TLabel
-    Left = 8
+    Left = 1
+    Top = 48
+    Width = 25
     Height = 17
-    Top = 52
-    Width = 33
     Alignment = taRightJustify
     AutoSize = False
     Caption = 'Font:'
     Layout = tlCenter
-    ParentColor = False
   end
   object Label3: TLabel
-    Left = 8
+    Left = 0
+    Top = 80
+    Width = 25
     Height = 17
-    Top = 82
-    Width = 33
     Alignment = taRightJustify
     AutoSize = False
     Caption = 'Size:'
     Layout = tlCenter
-    ParentColor = False
   end
-  object OKBtn: TButton
-    Left = 116
-    Height = 21
-    Top = 384
-    Width = 75
+  object Label5: TLabel
+    Left = 8
+    Top = 273
+    Width = 71
+    Height = 17
+    AutoSize = False
+    Caption = 'Character Set'
+    Layout = tlCenter
+  end
+  object CharsetName: TLabel
+    Left = 280
+    Top = 276
+    Width = 209
+    Height = 13
+    Alignment = taCenter
+    AutoSize = False
+    Caption = 'Default'
+  end
+  object Label6: TLabel
+    Left = 137
+    Top = 137
+    Width = 57
+    Height = 13
+    Caption = 'Anti-Aliasing'
+  end
+  object OKBtn: TBitBtn
+    Left = 528
+    Top = 271
+    Width = 113
+    Height = 25
     Caption = '&OK'
     Default = True
-    Font.Name = 'Default'
+    Glyph.Data = {
+      36050000424D3605000000000000360400002800000010000000100000000100
+      08000000000000010000230B0000230B00000001000000010000016D0100036F
+      04003D7B4B0015872100188F28001F8D2A00258834002590370025993A00259D
+      3C00259F3D0016A52B0016A72B001AAD300021B238003F874A003B8A500023AD
+      420026B3490026B4480028B74D0029BA4A0029BB4F002ABB510032BC510032C0
+      520032C55F0048D67600FF00FF0057E084000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000001C1C1C1C1C1C
+      1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C
+      1C1C1C1C1C1C1C1C1C1C1C1C1C1C00001C1C1C1C1C1C1C1C1C1C1C1C1C010B0D
+      031C1C1C1C1C1C1C1C1C1C1C000B151A17031C1C1C1C1C1C1C1C1C000C181B03
+      1214031C1C1C1C1C1C1C000E191D031C050F16031C1C1C1C1C1C001D1D031C1C
+      1C1C0213031C1C1C1C1C1C03031C1C1C1C1C1C0311031C1C1C1C1C1C1C1C1C1C
+      1C1C1C1C0309031C1C1C1C1C1C1C1C1C1C1C1C1C1C040A101C1C1C1C1C1C1C1C
+      1C1C1C1C1C1C0608071C1C1C1C1C1C1C1C1C1C1C1C1C1C06071C1C1C1C1C1C1C
+      1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C
+    }
     ModalResult = 1
+    TabOrder = 6
     OnClick = OKBtnClick
-    ParentFont = False
-    TabOrder = 2
   end
   object NameEdit: TEdit
-    Left = 56
+    Left = 48
+    Top = 8
+    Width = 154
     Height = 21
     Hint = 'The name of the font'
-    Top = 8
-    Width = 139
-    OnChange = NameEditChange
     ParentShowHint = False
     ShowHint = True
     TabOrder = 0
+    OnChange = NameEditChange
   end
-  object FontList: TComboBox
-    Left = 56
-    Height = 20
-    Top = 48
-    Width = 139
-    ItemHeight = 0
-    MaxLength = 65535
-    OnChange = FontListChange
-    Style = csDropDownList
-    TabOrder = 1
+  object SizeValue: TValueEdit
+    Left = 31
+    Top = 80
+    Width = 171
+    Height = 21
+    Color = clWhite
+    TabOrder = 2
+    Text = '12'
+    OnChange = SizeValueChange
+    Value = 12
+    MinValue = 1
+    MaxValue = 99
+    NormalColor = clWhite
+    ErrorColor = clRed
   end
   object BoldCheck: TCheckBox
-    Left = 8
-    Height = 18
-    Top = 112
-    Width = 48
+    Left = 53
+    Top = 114
+    Width = 73
+    Height = 17
     Caption = 'Bold'
-    OnClick = BoldCheckClick
     TabOrder = 3
+    OnClick = BoldCheckClick
   end
   object ItalicCheck: TCheckBox
-    Left = 136
-    Height = 18
-    Top = 112
-    Width = 50
+    Left = 114
+    Top = 114
+    Width = 49
+    Height = 17
     Caption = 'Italic'
-    OnClick = ItalicCheckClick
     TabOrder = 4
+    OnClick = ItalicCheckClick
   end
   object GroupBox1: TGroupBox
     Left = 8
-    Height = 132
-    Top = 136
-    Width = 183
+    Top = 161
+    Width = 194
+    Height = 105
     Caption = ' Character Range '
-    ClientHeight = 109
-    ClientWidth = 175
     TabOrder = 5
     object Label4: TLabel
-      Left = 64
-      Height = 17
-      Top = 24
+      Left = 72
+      Top = 12
       Width = 41
+      Height = 17
       Alignment = taCenter
       AutoSize = False
       Caption = 'till'
       Layout = tlCenter
-      ParentColor = False
+    end
+    object FirstValue: TValueEdit
+      Left = 14
+      Top = 10
+      Width = 55
+      Height = 21
+      Color = clWhite
+      TabOrder = 0
+      Text = '0'
+      OnChange = FirstValueChange
+      Value = 0
+      MinValue = 0
+      MaxValue = 255
+      NormalColor = clWhite
+      ErrorColor = clRed
+    end
+    object LastValue: TValueEdit
+      Left = 119
+      Top = 11
+      Width = 56
+      Height = 21
+      Color = clWhite
+      TabOrder = 1
+      Text = '0'
+      OnChange = LastValueChange
+      Value = 0
+      MinValue = 0
+      MaxValue = 255
+      NormalColor = clWhite
+      ErrorColor = clRed
     end
     object NormalBtn: TButton
-      Left = 8
-      Height = 21
+      Left = 14
+      Top = 39
+      Width = 55
+      Height = 17
       Hint = 'Set the character range to the normal range (32-127)'
-      Top = 52
-      Width = 70
-      BorderSpacing.InnerBorder = 4
       Caption = 'Normal'
-      Font.Name = 'Default'
-      OnClick = NormalBtnClick
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      TabOrder = 1
-    end
-    object AllBtn: TButton
-      Left = 94
-      Height = 21
-      Hint = 'Set the character range to the complete set (0-255)'
-      Top = 52
-      Width = 70
-      BorderSpacing.InnerBorder = 4
-      Caption = 'All'
-      Font.Name = 'Default'
-      OnClick = AllBtnClick
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      TabOrder = 3
-    end
-    object DigitsBtn: TButton
-      Left = 8
-      Height = 21
-      Hint = 'Set the character range to the digits range (48-57)'
-      Top = 85
-      Width = 70
-      BorderSpacing.InnerBorder = 4
-      Caption = 'Digits'
-      Font.Name = 'Default'
-      OnClick = DigitsBtnClick
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      TabOrder = 0
-    end
-    object LettersBtn: TButton
-      Left = 94
-      Height = 21
-      Hint = 'Set the character range to the letters range (65-122)'
-      Top = 85
-      Width = 70
-      BorderSpacing.InnerBorder = 4
-      Caption = 'Letters'
-      Font.Name = 'Default'
-      OnClick = LettersBtnClick
-      ParentFont = False
       ParentShowHint = False
       ShowHint = True
       TabOrder = 2
+      OnClick = NormalBtnClick
     end
-    object FirstValue: TSpinEdit
-      Left = 8
-      Height = 15
-      Top = 15
-      Width = 50
-      OnChange = FirstValueChange
+    object AllBtn: TButton
+      Left = 119
+      Top = 39
+      Width = 56
+      Height = 17
+      Hint = 'Set the character range to the complete set (0-255)'
+      Caption = 'All'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 3
+      OnClick = AllBtnClick
+    end
+    object DigitsBtn: TButton
+      Left = 14
+      Top = 62
+      Width = 55
+      Height = 17
+      Hint = 'Set the character range to the digits range (48-57)'
+      Caption = 'Digits'
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 4
+      OnClick = DigitsBtnClick
     end
-    object LastValue: TSpinEdit
-      Left = 114
-      Height = 15
-      Top = 15
-      Width = 50
-      OnChange = LastValueChange
+    object LettersBtn: TButton
+      Left = 119
+      Top = 62
+      Width = 56
+      Height = 17
+      Hint = 'Set the character range to the letters range (65-122)'
+      Caption = 'Letters'
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 5
+      OnClick = LettersBtnClick
     end
   end
-  object ExamplePanel: TPanel
-    Left = 8
-    Height = 97
-    Top = 280
-    Width = 188
-    BevelInner = bvRaised
-    BevelOuter = bvLowered
-    Caption = 'AaBbCcDd'
-    TabOrder = 6
-  end
-  object SizeValue: TSpinEdit
-    Left = 56
-    Height = 15
-    Top = 78
-    Width = 50
-    OnChange = SizeValueChange
+  object CharsetCombo: TComboBox
+    Left = 85
+    Top = 272
+    Width = 169
+    Height = 21
+    Style = csDropDownList
+    ItemIndex = 1
     TabOrder = 7
+    Text = 'DEFAULT_CHARSET'
+    OnChange = CharsetComboChange
+    Items.Strings = (
+      'ANSI_CHARSET'
+      'DEFAULT_CHARSET'
+      'EASTEUROPE_CHARSET'
+      'RUSSIAN_CHARSET'
+      'SYMBOL_CHARSET'
+      'SHIFTJIS_CHARSET'
+      'HANGEUL_CHARSET'
+      'GB2312_CHARSET'
+      'CHINESEBIG5_CHARSET'
+      'JOHAB_CHARSET'
+      'HEBREW_CHARSET'
+      'ARABIC_CHARSET'
+      'GREEK_CHARSET'
+      'TURKISH_CHARSET'
+      'VIETNAMESE_CHARSET'
+      'THAI_CHARSET'
+      'MAC_CHARSET'
+      'BALTIC_CHARSET'
+      'OEM_CHARSET'
+    )
+  end
+  object Memo1: TMemo
+    Left = 208
+    Top = 8
+    Width = 433
+    Height = 113
+    Lines.Strings = (
+      'AaBbCcDd'
+    )
+    ScrollBars = ssVertical
+    TabOrder = 8
+    OnChange = Memo1Change
+  end
+  object ExamplePanel: TMemo
+    Left = 208
+    Top = 127
+    Width = 433
+    Height = 114
+    Lines.Strings = (
+      'AaBbCcDd'
+    )
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 9
+  end
+  object AntiAliasCombo: TComboBox
+    Left = 33
+    Top = 134
+    Width = 93
+    Height = 21
+    ItemIndex = 3
+    TabOrder = 10
+    Text = '3'
+    OnChange = AntiAliasComboChange
+    Items.Strings = (
+      'off'
+      '1'
+      '2'
+      '3'
+    )
+  end
+  object FontList: TComboBox
+    Left = 32
+    Top = 47
+    Width = 170
+    Height = 21
+    Style = csDropDownList
+    TabOrder = 1
+    OnChange = FontListChange
   end
 end

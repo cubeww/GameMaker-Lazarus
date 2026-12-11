@@ -11,11 +11,9 @@ type
   TProgressForm = class(TForm)
     Panel1: TPanel;
     ProgressBar: TProgressBar;
-    procedure FormCloseQuery(Sender: TObject; var CanClose: boolean);
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
   private
-    { Private declarations }
   public
-    { Public declarations }
   end;
 
 var
@@ -28,13 +26,16 @@ procedure Progress_Hide;
 implementation
 
 uses
-  Maker_Form, Maker_Preferences;
+  Maker_Preferences;
 
 {$R *.lfm}
 
 procedure Progress_Show(str: string);
 begin
-  MainForm.Enabled := False;
+  if ProgressForm = nil then
+    ProgressForm := TProgressForm.Create(Application);
+  if Application.MainForm <> nil then
+    Application.MainForm.Enabled := False;
   ProgressForm.Caption := str;
   ProgressForm.ProgressBar.Position := 0;
   if pref_showprogress and (not ProgressForm.Visible) then
@@ -44,20 +45,24 @@ end;
 
 procedure Progress_SetPercentage(val: Integer);
 begin
-  ProgressForm.ProgressBar.Position := val;
+  if ProgressForm <> nil then
+    ProgressForm.ProgressBar.Position := val;
   Application.ProcessMessages;
 end;
 
 procedure Progress_Hide;
 begin
-  MainForm.Enabled := True;
+  if Application.MainForm <> nil then
+    Application.MainForm.Enabled := True;
   Application.ProcessMessages;
-  ProgressForm.Close;
+  if ProgressForm <> nil then
+    ProgressForm.Close;
 end;
 
-procedure TProgressForm.FormCloseQuery(Sender: TObject; var CanClose: boolean);
+procedure TProgressForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
 begin
-  ProgressForm.Show;
+  if ProgressForm <> nil then
+    ProgressForm.Show;
   CanClose := True;
 end;
 

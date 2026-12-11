@@ -26,6 +26,7 @@ type
     function Add(lid, aid: Integer): CAction;
     function Insert(pos, lid, aid: Integer): CAction;
     procedure Delete(pos: Integer);
+    procedure Move(pos, newpos: Integer);
     procedure Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer);
   end;
 
@@ -34,12 +35,13 @@ implementation
 function CEvent.GetAction(n: Integer): CAction;
 begin
   Result := nil;
-  if (n >= 0) and (n < fnumb) then
+  if (factions <> nil) and (n >= 0) and (n < fnumb) then
     Result := factions[n];
 end;
 
 constructor CEvent.Create;
 begin
+  inherited Create;
   factions := nil;
   fnumb := 0;
   Clear;
@@ -61,6 +63,7 @@ var
   act: CAction;
 begin
   Clear;
+  if ev = nil then Exit;
   for i := 0 to ev.fnumb - 1 do
   begin
     act := Add(0, 0);
@@ -73,6 +76,7 @@ var
   i: Integer;
   act: CAction;
 begin
+  if ev = nil then Exit;
   for i := 0 to ev.fnumb - 1 do
   begin
     act := Add(0, 0);
@@ -136,11 +140,26 @@ procedure CEvent.Delete(pos: Integer);
 var
   i: Integer;
 begin
+  if (pos < 0) or (pos >= fnumb) then Exit;
   factions[pos].Free;
   for i := pos to fnumb - 2 do
     factions[i] := factions[i + 1];
   Dec(fnumb);
   factions[fnumb] := nil;
+end;
+
+procedure CEvent.Move(pos, newpos: Integer);
+var
+  src, dst: CAction;
+begin
+  if (pos < 0) or (pos >= fnumb) or (newpos < 0) or (newpos > fnumb) then Exit;
+  src := factions[pos];
+  dst := Insert(newpos, 0, 0);
+  dst.Assign(src);
+  if newpos < pos then
+    Delete(pos + 1)
+  else
+    Delete(pos);
 end;
 
 procedure CEvent.Adjust(dsnd, dspr, dbgr, dpth, dscr, dobj, drm, dfnt, dtl: Integer);

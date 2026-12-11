@@ -1,20 +1,21 @@
-{$mode delphi}{$H+}
-
 unit Support_File;
+
+{$mode delphi}{$H+}
 
 interface
 
 uses
-  Classes, SysUtils, Dialogs, Controls, DateUtils, Process, LCLIntf,
-  Support_Menu;
+  Classes, SysUtils, Forms, Dialogs, Controls, DateUtils, Process, LCLIntf;
 
 var
   tempmain: string;
   tempdir: string;
 
-function File_ShellExecute(prog, args, dir: string; wait: boolean): boolean;
+function File_ShellOpen(prog, args, dir: string): Boolean;
+function File_Execute(prog, args, dir: string; wait: Boolean): Boolean;
+function File_ShellExecute(prog, args, dir: string; wait: Boolean = False): Boolean;
 function File_EditExternal(str, prog: string): string;
-function CreateTempDir(dir: string): boolean;
+function CreateTempDir(dir: string): Boolean;
 procedure MakeTempDir;
 procedure DestroyDir(base, dir: string);
 procedure DestroyTempDir;
@@ -25,33 +26,74 @@ function File_HomeDir: string;
 
 implementation
 
-function File_ShellExecute(prog, args, dir: string; wait: boolean): boolean;
+{$IFDEF MSWINDOWS}
+uses
+  Windows, ShellAPI;
+{$ENDIF}
+
+function File_ShellOpen(prog, args, dir: string): Boolean;
+{$IFDEF MSWINDOWS}
+var
+  wProg, wArgs, wDir: UnicodeString;
+begin
+  wProg := UnicodeString(prog);
+  wArgs := UnicodeString(args);
+  wDir := UnicodeString(dir);
+  Result := ShellExecuteW(0, 'open', PWideChar(wProg), PWideChar(wArgs),
+    PWideChar(wDir), SW_SHOW) > 32;
+end;
+{$ELSE}
+begin
+  Result := File_ShellExecute(prog, args, dir, False);
+end;
+{$ENDIF}
+
+function File_Execute(prog, args, dir: string; wait: Boolean): Boolean;
 var
   Proc: TProcess;
-  {$IFNDEF DARWIN}
-  s: string;
-  {$ENDIF}
 begin
-  Result := false;
+  Result := False;
+  Proc := TProcess.Create(nil);
+  try
+    try
+      {$PUSH}{$WARN SYMBOL_DEPRECATED OFF}
+      if args <> '' then
+        Proc.CommandLine := '"' + prog + '" ' + args
+      else
+        Proc.CommandLine := '"' + prog + '"';
+      {$POP}
+      if dir <> '' then
+        Proc.CurrentDirectory := dir;
+      Proc.Execute;
+      if wait then
+      begin
+        while Proc.Running do
+        begin
+          Application.ProcessMessages;
+          Sleep(100);
+        end;
+      end;
+      Result := True;
+    except
+      Result := False;
+    end;
+  finally
+    Proc.Free;
+  end;
+end;
+
+function File_ShellExecute(prog, args, dir: string; wait: Boolean = False): Boolean;
+var
+  s: string;
+begin
+  Result := False;
   {$IFDEF DARWIN}
-  if AnsiPos('http', prog) = 1 then
+  if AnsiPos('http', LowerCase(prog)) = 1 then
   begin
     args := prog + ' ' + args;
     prog := 'open';
   end;
-  Proc := TProcess.Create(nil);
-  try
-    {$PUSH}{$WARN SYMBOL_DEPRECATED OFF}
-    Proc.CommandLine := '"' + prog + '" ' + args;
-    {$POP}
-    Proc.CurrentDirectory := dir;
-    if wait then
-      Proc.Options := Proc.Options + [poWaitOnExit];
-    Proc.Execute;
-  finally
-    Proc.Free;
-  end;
-  Result := true;
+  Result := File_Execute(prog, args, dir, wait);
   {$ELSE}
   if (AnsiPos('http', LowerCase(prog)) = 1) or
      (AnsiPos('mailto:', LowerCase(prog)) = 1) then
@@ -73,24 +115,7 @@ begin
     Result := OpenDocument(s);
     Exit;
   end;
-  Proc := TProcess.Create(nil);
-  try
-    try
-      {$PUSH}{$WARN SYMBOL_DEPRECATED OFF}
-      Proc.CommandLine := '"' + prog + '" ' + args;
-      {$POP}
-      if dir <> '' then
-        Proc.CurrentDirectory := dir;
-      if wait then
-        Proc.Options := Proc.Options + [poWaitOnExit];
-      Proc.Execute;
-      Result := true;
-    except
-      Result := false;
-    end;
-  finally
-    Proc.Free;
-  end;
+  Result := File_Execute(prog, args, dir, wait);
   {$ENDIF}
 end;
 
@@ -108,9 +133,9 @@ begin
     Write(f, str);
     CloseFile(f);
     {$IFDEF DARWIN}
-    File_ShellExecute('open', '-W -n -a "' + prog + '" "' + fn + '"', ExtractFilePath(prog), true);
+    File_ShellExecute('open', '-W -n -a "' + prog + '" "' + fn + '"', ExtractFilePath(prog), True);
     {$ELSE}
-    File_ShellExecute(prog, '"' + fn + '"', ExtractFilePath(prog), true);
+    File_Execute(prog, '"' + fn + '"', ExtractFilePath(prog), True);
     {$ENDIF}
     if FileExists(fn) then
     begin
@@ -123,14 +148,14 @@ begin
         Result := Result + s + #13#10;
       end;
       CloseFile(f);
-      DeleteFile(fn);
+      SysUtils.DeleteFile(fn);
     end
     else
       ShowMessage('Failed to read back the code file.');
   end;
 end;
 
-function CreateTempDir(dir: string): boolean;
+function CreateTempDir(dir: string): Boolean;
 begin
   tempmain := ExcludeTrailingPathDelimiter(dir);
   repeat
@@ -141,7 +166,8 @@ end;
 
 procedure MakeTempDir;
 var
-  s: string;
+  s, tdfile: string;
+  f: TextFile;
 begin
   Randomize;
   {$IFDEF DARWIN}
@@ -153,15 +179,32 @@ begin
       if not CreateTempDir(GetCurrentDir) then
         ShowMessage('Failed to create temp dir. This can cause serious problems with sounds, etc.');
   {$ELSE}
-  s := GetEnvironmentVariable('TEMP');
-  if s = '' then
-    s := GetEnvironmentVariable('TMP');
-  if s = '' then
-    s := GetTempDir(false);
+  s := 'C:\temp';
+  tdfile := '';
+  if Application <> nil then
+    tdfile := ExtractFilePath(Application.ExeName) + 'tempdir.txt';
+  if (tdfile <> '') and FileExists(tdfile) then
+  begin
+    AssignFile(f, tdfile);
+    Reset(f);
+    ReadLn(f, s);
+    CloseFile(f);
+  end
+  else
+  begin
+    s := SysUtils.GetEnvironmentVariable('TEMP');
+    if s = '' then
+      s := SysUtils.GetEnvironmentVariable('TMP');
+    if s = '' then
+      s := GetTempDir(False);
+    if s = '' then
+      s := 'C:\temp';
+  end;
   if not CreateTempDir(s) then
-    if not CreateTempDir(GetTempDir(false)) then
-      if not CreateTempDir(GetCurrentDir) then
-        ShowMessage('Failed to create temp dir. This can cause serious problems with sounds, etc.');
+    if not CreateTempDir(GetTempDir(False)) then
+      if not CreateTempDir('C:\temp') then
+        if not CreateTempDir(GetCurrentDir) then
+          ShowMessage('Failed to create temp dir. This can cause serious problems with sounds, etc.');
   {$ENDIF}
 end;
 
@@ -173,18 +216,21 @@ begin
   if DirectoryExists(dir) then
   begin
     p := IncludeTrailingPathDelimiter(dir);
-    if FindFirst(p + '*', faDirectory, sr) = 0 then
+    if FindFirst(p + '*', faAnyFile, sr) = 0 then
     begin
-      repeat
-        if DirectoryExists(dir + DirectorySeparator + sr.Name) then
-        begin
-          if (sr.Name <> '.') and (sr.Name <> '..') then
-            DestroyDir(base, p + sr.Name);
-        end
-        else if Pos(base, dir) = 1 then
-          DeleteFile(p + sr.Name);
-      until FindNext(sr) <> 0;
-      FindClose(sr);
+      try
+        repeat
+          if (sr.Attr and faDirectory) <> 0 then
+          begin
+            if (sr.Name <> '.') and (sr.Name <> '..') then
+              DestroyDir(base, p + sr.Name);
+          end
+          else if Pos(base, dir) = 1 then
+            SysUtils.DeleteFile(p + sr.Name);
+        until FindNext(sr) <> 0;
+      finally
+        SysUtils.FindClose(sr);
+      end;
     end;
     RemoveDir(dir);
   end;
@@ -213,33 +259,39 @@ procedure File_RemoveTempDirs;
 var
   sr: TSearchRec;
   list: TStringList;
-  i: integer;
+  i: Integer;
 begin
   if DirectoryExists(tempmain) then
   begin
     list := TStringList.Create;
-    if FindFirst(tempmain + DirectorySeparator + 'gm_ttt_*', faDirectory, sr) = 0 then
-    begin
-      repeat
-        if Today - 8 > FileDateToDateTime(sr.Time) then
-          list.Add(tempmain + DirectorySeparator + sr.Name);
-      until FindNext(sr) <> 0;
-      FindClose(sr);
-    end;
-    if list.Count >= 16 then
-    begin
-      if MessageDlg(
-        'Game Maker detected ' + IntToStr(list.Count) +
-        ' old temp folders left over from earlier runs of Game Maker' +
-        ' or games created with it. Do you want me to remove these?' +
-        ' (you can switch off this test in the preferences)',
-        mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+    try
+      if FindFirst(tempmain + DirectorySeparator + 'gm_ttt_*', faDirectory, sr) = 0 then
       begin
-        for i := 0 to list.Count - 1 do
-          DestroyDir(list[i], list[i]);
+        try
+          repeat
+            if Today - 8 > FileDateToDateTime(sr.Time) then
+              list.Add(tempmain + DirectorySeparator + sr.Name);
+          until FindNext(sr) <> 0;
+        finally
+          SysUtils.FindClose(sr);
+        end;
       end;
+      if list.Count >= 16 then
+      begin
+        if MessageDlg(
+          'Game Maker detected ' + IntToStr(list.Count) +
+          ' old temp folders left over from earlier runs of Game Maker' +
+          ' or games created with it. Do you want me to remove these?' +
+          ' (you can switch off this test in the preferences)',
+          mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+        begin
+          for i := 0 to list.Count - 1 do
+            DestroyDir(list[i], list[i]);
+        end;
+      end;
+    finally
+      list.Free;
     end;
-    list.Free;
   end;
 end;
 
@@ -249,15 +301,13 @@ var
 begin
   {$IFDEF DARWIN}
   s := GetEnvironmentVariable('HOME');
-  if not FileExists(s) then
-    Exception.Create('Directory "' + s + '" does NOT Exist!');
+  if not DirectoryExists(s) then
+    s := ExcludeTrailingPathDelimiter(GetUserDir);
   Result := s;
   {$ELSE}
-  s := GetEnvironmentVariable('USERPROFILE');
+  s := SysUtils.GetEnvironmentVariable('USERPROFILE');
   if s = '' then
     s := ExcludeTrailingPathDelimiter(GetUserDir);
-  if not DirectoryExists(s) then
-    Exception.Create('Directory "' + s + '" does NOT Exist!');
   Result := ExcludeTrailingPathDelimiter(s);
   {$ENDIF}
 end;

@@ -11,26 +11,32 @@ uses
 
 type
   TSoundForm = class(TForm)
-    FileNameLabel: TLabel;
     OpenDialog1: TOpenDialog;
-    OKBtn: TButton;
+    OKBtn: TBitBtn;
     NameLabel: TLabel;
     NameEdit: TEdit;
     SaveDialog1: TSaveDialog;
-    SaveBtn: TButton;
-    FileBtn: TButton;
+    SaveBtn: TBitBtn;
+    FileBtn: TBitBtn;
     AdvancedPanel: TPanel;
     PreloadCheck: TCheckBox;
-    EditSoundBtn: TButton;
+    EditSoundBtn: TBitBtn;
     PlayBtn: TBitBtn;
     StopBtn: TBitBtn;
+    KindGroup: TRadioGroup;
+    EffectsGroup: TGroupBox;
+    ChorusCheck: TCheckBox;
+    EchoCheck: TCheckBox;
+    GargleCheck: TCheckBox;
+    FlangerCheck: TCheckBox;
+    ReverbCheck: TCheckBox;
     VolumeBar: TTrackBar;
     VolumeLabel: TLabel;
     PanBar: TTrackBar;
     PanLabel: TLabel;
+    FileNameLabel: TLabel;
     procedure FileBtnClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
-    procedure FormCreate(Sender: TObject);
     procedure OKBtnClick(Sender: TObject);
     procedure PreloadCheckClick(Sender: TObject);
     procedure NameEditChange(Sender: TObject);
@@ -61,8 +67,8 @@ function Sound_ShowForm(ind: Integer): TSoundForm;
 implementation
 
 uses
-  Sound_Main, Support_File, Resource_Tree, Maker_Preferences, Maker_Pro,
-  Maker_Form;
+  Sound_Main, Support_File, Resource_Tree, Maker_Preferences,
+  Maker_Registration, Maker_Form;
 
 {$R *.lfm}
 
@@ -77,7 +83,8 @@ begin
       OKBtn.Top := AdvancedPanel.Top;
       ClientHeight := OKBtn.Top + 33;
     end;
-    MainForm.CorrectMDIPosition(Result);
+    if MainForm <> nil then
+      MainForm.CorrectMDIPosition(Result);
     thesound := Sound_Data(ind);
     theindex := ind;
     backupsound := CSound.Create;
@@ -87,27 +94,33 @@ begin
     updating := False;
     FillInForm;
     ModalResult := mrCancel;
-    BringToFront;
   end;
 end;
 
 procedure TSoundForm.FillInForm;
+var
+  showFx: Boolean;
 begin
   updating := True;
   NameEdit.Text := Sound_Name(theindex);
+  Caption := 'Sound Properties: ' + NameEdit.Text;
   FileNameLabel.Caption := 'Filename: ' + thesound.origname;
-  VolumeBar.Position := Round(100.0 * thesound.volume);
-  PanBar.Position := Round(50.0 * thesound.pan);
+  KindGroup.ItemIndex := thesound.kind;
+  showFx := (thesound.kind <> 3);
+  EffectsGroup.Visible := showFx;
+  VolumeBar.Visible := showFx;
+  VolumeLabel.Visible := showFx;
+  PanBar.Visible := showFx;
+  PanLabel.Visible := showFx;
+  ChorusCheck.Checked := (thesound.effects and 1) <> 0;
+  EchoCheck.Checked := (thesound.effects and 2) <> 0;
+  FlangerCheck.Checked := (thesound.effects and 4) <> 0;
+  GargleCheck.Checked := (thesound.effects and 8) <> 0;
+  ReverbCheck.Checked := (thesound.effects and 16) <> 0;
+  VolumeBar.Position := Round(thesound.volume * 100.0);
+  PanBar.Position := Round(thesound.pan * 50.0);
   PreloadCheck.Checked := thesound.preload;
   updating := False;
-end;
-
-procedure TSoundForm.FormCreate(Sender: TObject);
-begin
-end;
-
-procedure TSoundForm.KindGroupClick(Sender: TObject);
-begin
 end;
 
 procedure TSoundForm.NameEditChange(Sender: TObject);
@@ -116,9 +129,10 @@ begin
     Exit;
   if NameEdit.Text <> Sound_Name(theindex) then
   begin
+    Caption := 'Sound Properties: ' + NameEdit.Text;
     Sound_SetName(theindex, NameEdit.Text);
     ResourceTree_Repaint;
-    Sound_Changed := True;
+    Sound_SetChanged(theindex);
     ischanged := True;
   end;
 end;
@@ -136,7 +150,22 @@ begin
     thesound.LoadFromFile(OpenDialog1.FileName);
     FillInForm;
     ResourceTree_Repaint;
-    Sound_Changed := True;
+    Sound_SetChanged(theindex);
+    ischanged := True;
+  end;
+end;
+
+procedure TSoundForm.KindGroupClick(Sender: TObject);
+begin
+  if updating then
+    Exit;
+  if thesound.kind <> KindGroup.ItemIndex then
+  begin
+    thesound.Stop;
+    thesound.kind := KindGroup.ItemIndex;
+    FillInForm;
+    ResourceTree_Repaint;
+    Sound_SetChanged(theindex);
     ischanged := True;
   end;
 end;
@@ -152,14 +181,24 @@ begin
     updating := True;
     TCheckBox(Sender).Checked := False;
     updating := False;
-    ShowMessage('Only available in the Pro Edition.');
+    ShowMessage('Sound effects are only available in the Standard Edition.');
     Exit;
   end;
   eff := 0;
+  if ChorusCheck.Checked then
+    eff := eff or 1;
+  if EchoCheck.Checked then
+    eff := eff or 2;
+  if FlangerCheck.Checked then
+    eff := eff or 4;
+  if GargleCheck.Checked then
+    eff := eff or 8;
+  if ReverbCheck.Checked then
+    eff := eff or 16;
   if eff <> thesound.effects then
   begin
     thesound.SetEffects(eff);
-    Sound_Changed := True;
+    Sound_SetChanged(theindex);
     ischanged := True;
   end;
 end;
@@ -171,7 +210,7 @@ begin
   if PreloadCheck.Checked <> thesound.preload then
   begin
     thesound.preload := PreloadCheck.Checked;
-    Sound_Changed := True;
+    Sound_SetChanged(theindex);
     ischanged := True;
   end;
 end;
@@ -180,10 +219,10 @@ procedure TSoundForm.VolumeBarChange(Sender: TObject);
 begin
   if updating then
     Exit;
-  if thesound.volume <> VolumeBar.Position / 100.0 then
+  if VolumeBar.Position / 100.0 <> thesound.volume then
   begin
     thesound.SetVolume(VolumeBar.Position / 100.0);
-    Sound_Changed := True;
+    Sound_SetChanged(theindex);
     ischanged := True;
   end;
 end;
@@ -192,10 +231,10 @@ procedure TSoundForm.PanBarChange(Sender: TObject);
 begin
   if updating then
     Exit;
-  if thesound.pan <> PanBar.Position / 50.0 then
+  if PanBar.Position / 50.0 <> thesound.pan then
   begin
     thesound.SetPan(PanBar.Position / 50.0);
-    Sound_Changed := True;
+    Sound_SetChanged(theindex);
     ischanged := True;
   end;
 end;
@@ -245,16 +284,16 @@ begin
   end;
   fn := File_TempFile(thesound.ftype);
   thesound.SaveToFile(fn);
-  {$IFDEF DARWIN}
-  File_ShellExecute('open', '-W -n -a "' + ed + '" "' + fn + '"', '', True);
-  {$ELSE}
-  File_ShellExecute(ed, '"' + fn + '"', '', True);
-  {$ENDIF}
+  Hide;
+  File_Execute(ed, '"' + fn + '"', ExtractFilePath(ed), True);
+  Show;
   if FileExists(fn) then
   begin
     thesound.LoadFromFile(fn);
     FillInForm;
     DeleteFile(fn);
+    Sound_SetChanged(theindex);
+    ischanged := True;
   end
   else
     ShowMessage('Failed to read back the sound file.');
@@ -264,8 +303,9 @@ procedure TSoundForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 var
   res: Integer;
 begin
-  thesound.Stop;
-  if ischanged and Sound_Changed and (ModalResult <> mrOK) then
+  if thesound <> nil then
+    thesound.Stop;
+  if ischanged and pref_warning and (ModalResult <> mrOk) then
   begin
     res := MessageDlg(
       StringReplace('Save the changes to sound \1?', '\1', Sound_Name(theindex), [rfReplaceAll]),
@@ -277,42 +317,47 @@ begin
     end;
     if res = mrNo then
     begin
-      thesound.Assign(backupsound);
+      if (thesound <> nil) and (backupsound <> nil) then
+        thesound.Assign(backupsound);
       Sound_SetName(theindex, backupname);
     end;
   end;
   CloseAction := caFree;
-  backupsound.Free;
+  FreeAndNil(backupsound);
   Sound_Properties_Closed(theindex);
 end;
 
 procedure TSoundForm.OKBtnClick(Sender: TObject);
 begin
-  ModalResult := mrOK;
+  ModalResult := mrOk;
   Close;
 end;
 
 procedure TSoundForm.PlayBtnClick(Sender: TObject);
 begin
-  thesound.Stop;
-  if thesound.GetSoundId < 0 then
-    thesound.Restore;
-  thesound.Play(-1);
+  if thesound <> nil then
+  begin
+    thesound.Stop;
+    thesound.Play;
+  end;
 end;
 
 procedure TSoundForm.StopBtnClick(Sender: TObject);
 begin
-  thesound.Stop;
+  if thesound <> nil then
+    thesound.Stop;
 end;
 
 procedure TSoundForm.FormDeactivate(Sender: TObject);
 begin
-  thesound.Stop;
+  if thesound <> nil then
+    thesound.Stop;
 end;
 
 procedure TSoundForm.FormDestroy(Sender: TObject);
 begin
-  thesound.Stop;
+  if thesound <> nil then
+    thesound.Stop;
 end;
 
 end.

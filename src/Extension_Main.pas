@@ -8,9 +8,10 @@ uses
   Classes, Support_Stream;
 
 var
-  extension_changed: Boolean;
-  Extension_Directory: string;
+  extension_changed: Boolean = False;
+  Extension_Directory: string = '';
 
+procedure Extension_InitDirectories;
 procedure Extension_Read;
 procedure Extension_Init;
 function Extension_Load(str: CStream): Boolean;
@@ -21,15 +22,19 @@ procedure Extension_Delete(ind: Integer);
 function Extension_Used(ind: Integer): Boolean;
 function Extension_Hidden(ind: Integer): Boolean;
 function Extension_Number: Integer;
+function Extension_Exists(ind: Integer): Boolean;
 function Extension_Name(ind: Integer): string;
+function Extension_Path(ind: Integer): string;
 function Extension_Find(nm: string): Integer;
 function Extension_Function_Exists(nm: string): Boolean;
 function Extension_Constant_Exists(nm: string): Boolean;
 function Extension_Function_GetId(nm: string): Integer;
 function Extension_Function_GetArguments(fid: Integer): Integer;
+function Extension_Function_GetHelpLine(fid: Integer): string;
 procedure Extension_Function_Names(var list: TStringList);
 procedure Extension_Constant_Names(var list: TStringList);
-procedure Extension_HelpLines(str: string; var lst: TStringList);
+procedure Extension_HelpLines(var lst: TStringList); overload;
+procedure Extension_HelpLines(str: string; var lst: TStringList); overload;
 function Extension_HelpFiles(var list: array of Integer): Integer;
 function Extension_HelpFile(ind: Integer): string;
 function Extension_Description(ind: Integer): string;
@@ -45,72 +50,106 @@ procedure Extension_Uninstall_Package(ind: Integer);
 implementation
 
 uses
+  {$IFDEF MSWINDOWS}
+  Windows, ShlObj,
+  {$ENDIF}
   SysUtils, Forms, Dialogs, Controls,
-  Extension_Class, Extension_Form, Maker_Pro;
+  Extension_Class, Extension_Form, Maker_Registration, Library_Main;
 
 var
   items: array of CExtensionPackage = nil;
   number: Integer = 0;
-  used: array of Boolean;
+  used: array of Boolean = nil;
   usedname: array[0..10000] of string;
-  usedcount: Integer;
+  usedcount: Integer = 0;
+
+procedure Extension_InitDirectories;
+var
+  baseDir: string;
+  {$IFDEF MSWINDOWS}
+  pidl: PItemIDList;
+  buf: array[0..MAX_PATH] of WideChar;
+  {$ENDIF}
+begin
+  baseDir := '';
+  {$IFDEF MSWINDOWS}
+  pidl := nil;
+  if SHGetSpecialFolderLocation(0, CSIDL_LOCAL_APPDATA, pidl) = S_OK then
+  begin
+    if SHGetPathFromIDListW(pidl, buf) then
+      baseDir := string(WideString(buf));
+  end;
+  {$ELSE}
+  baseDir := GetAppConfigDir(False);
+  {$ENDIF}
+  if baseDir <> '' then
+  begin
+    baseDir := IncludeTrailingPathDelimiter(baseDir) + 'GameMaker8.1' + DirectorySeparator;
+    ForceDirectories(baseDir + 'extensions');
+    ForceDirectories(baseDir + 'lib');
+    if Extension_Directory = '' then
+      Extension_Directory := baseDir + 'extensions' + DirectorySeparator;
+    if Library_Directory = '' then
+      Library_Directory := baseDir + 'lib' + DirectorySeparator;
+  end;
+end;
 
 procedure Extension_Read;
 var
-  i, fid: Integer;
+  i, d, fid: Integer;
+  dirs, list: TStringList;
   dir: string;
   sr: TSearchRec;
-  list: TStringList;
 begin
   if number > 0 then
     for i := 0 to number - 1 do
-      items[i].Free;
+      FreeAndNil(items[i]);
   SetLength(items, 0);
   SetLength(used, 0);
   number := 0;
   fid := 0;
 
+  dirs := TStringList.Create;
   list := TStringList.Create;
-  {$IFDEF DARWIN}
-  dir := ExtractFilePath(Application.ExeName) + '../Resources/extensions/';
-  {$ELSE}
-  dir := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator;
-  {$ENDIF}
-  if DirectoryExists(dir) then
-  begin
-    if FindFirst(dir + '*.ged', 0, sr) = 0 then
-    begin
-      repeat
-        list.Add(dir + sr.Name);
-      until FindNext(sr) <> 0;
-      FindClose(sr);
-    end;
-  end;
+  try
+    dir := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator;
+    if DirectoryExists(dir) then
+      dirs.Add(dir);
 
-  if (Extension_Directory <> '') and (not SameText(dir, Extension_Directory)) then
-  begin
-    dir := Extension_Directory;
-    if FindFirst(dir + '*.ged', 0, sr) = 0 then
-    begin
-      repeat
-        list.Add(dir + sr.Name);
-      until FindNext(sr) <> 0;
-      FindClose(sr);
-    end;
-  end;
+    if (Extension_Directory <> '') and DirectoryExists(Extension_Directory) and
+       (not SameText(dir, IncludeTrailingPathDelimiter(Extension_Directory))) then
+      dirs.Add(IncludeTrailingPathDelimiter(Extension_Directory));
 
-  list.Sort;
-  number := list.Count;
-  SetLength(items, number);
-  SetLength(used, number);
-  for i := 0 to number - 1 do
-  begin
-    items[i] := CExtensionPackage.Create;
-    if not items[i].LoadFromFile(list[i], fid) then
-      ShowMessage('Error loading extension package: ' + list[i]);
-    used[i] := False;
+    for d := 0 to dirs.Count - 1 do
+    begin
+      if FindFirst(dirs[d] + '*.ged', 0, sr) = 0 then
+      begin
+        try
+          repeat
+            list.Add(dirs[d] + sr.Name);
+          until FindNext(sr) <> 0;
+        finally
+          SysUtils.FindClose(sr);
+        end;
+      end;
+    end;
+
+    list.Sort;
+    number := list.Count;
+    SetLength(items, number);
+    SetLength(used, number);
+    for i := 0 to number - 1 do
+    begin
+      items[i] := CExtensionPackage.Create;
+      items[i].path := ExtractFilePath(list[i]);
+      if not items[i].LoadFromFile(list[i], fid) then
+        ShowMessage('Error loading extension package: ' + list[i]);
+      used[i] := False;
+    end;
+  finally
+    list.Free;
+    dirs.Free;
   end;
-  list.Free;
 end;
 
 procedure Extension_Init;
@@ -252,11 +291,23 @@ begin
   Result := number;
 end;
 
+function Extension_Exists(ind: Integer): Boolean;
+begin
+  Result := (ind >= 0) and (ind < number) and (items[ind] <> nil);
+end;
+
 function Extension_Name(ind: Integer): string;
 begin
   Result := '';
   if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
     Result := items[ind].name;
+end;
+
+function Extension_Path(ind: Integer): string;
+begin
+  Result := '';
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+    Result := items[ind].path;
 end;
 
 function Extension_Find(nm: string): Integer;
@@ -330,6 +381,22 @@ begin
     end;
 end;
 
+function Extension_Function_GetHelpLine(fid: Integer): string;
+var
+  i: Integer;
+  f: CExtensionFunction;
+begin
+  Result := '';
+  for i := 0 to number - 1 do
+    if used[i] then
+    begin
+      f := items[i].FunctionFindId(fid, False);
+      if f <> nil then
+        Result := f.helpline;
+      if Result <> '' then Exit;
+    end;
+end;
+
 procedure Extension_Function_Names(var list: TStringList);
 var
   i: Integer;
@@ -348,6 +415,15 @@ begin
       items[i].ConstantNames(False, list);
 end;
 
+procedure Extension_HelpLines(var lst: TStringList);
+var
+  i: Integer;
+begin
+  for i := 0 to number - 1 do
+    if used[i] then
+      items[i].HelpLines(False, lst);
+end;
+
 procedure Extension_HelpLines(str: string; var lst: TStringList);
 var
   i: Integer;
@@ -363,7 +439,7 @@ var
 begin
   Result := 0;
   for i := 0 to number - 1 do
-    if items[i].helpfile <> '' then
+    if (items[i] <> nil) and (items[i].helpfile <> '') then
     begin
       list[Result] := i;
       Inc(Result);
@@ -426,7 +502,7 @@ begin
   if Pro_Check then
     Extension_ShowForm
   else
-    ShowMessage('Extension packages can only be used in the Pro Edition.');
+    ShowMessage('Extension packages can only be used in the Standard Edition.');
 end;
 
 procedure SaveUsed;
@@ -473,6 +549,7 @@ begin
   fid := 0;
   ext := nil;
   helpstr := nil;
+  SetLength(filestrs, 0);
   try
     if str.ReadInteger <> 1234321 then
     begin
@@ -518,13 +595,23 @@ begin
       filestrs[i] := str.ReadStreamC;
   except
     ShowMessage('An error occurred reading the extension package.');
-    ext.Free;
+    FreeAndNil(helpstr);
+    for i := 0 to Length(filestrs) - 1 do
+      FreeAndNil(filestrs[i]);
+    FreeAndNil(ext);
     str.Free;
     Exit;
   end;
   str.Free;
 
+  if Extension_Directory = '' then
+    Extension_InitDirectories;
   dir := Extension_Directory;
+  if dir = '' then
+    dir := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator;
+  dir := IncludeTrailingPathDelimiter(dir);
+  ForceDirectories(dir);
+
   try
     if (ext.helpfile <> '') and (helpstr <> nil) then
     begin
@@ -538,37 +625,40 @@ begin
         filestrs[i].SaveToFile(dir + ext.includes[i].filename);
       end;
     dstr := CStream.Create;
-    key := (Random(100) + 13) * 256 + Random(256);
-    dstr.WriteInteger(key);
-    p := dstr.Position;
-    for i := 0 to ext.cincludes - 1 do
-      if ext.includes[i].kind <> 3 then
-        dstr.WriteStreamC(filestrs[i]);
-    dstr.Encrypt(key, p + 1, 0);
-    dstr.SaveToFile(dir + ext.name + '.dat');
-    dstr.Free;
+    try
+      key := (Random(100) + 13) * 256 + Random(256);
+      dstr.WriteInteger(key);
+      p := dstr.Position;
+      for i := 0 to ext.cincludes - 1 do
+        if ext.includes[i].kind <> 3 then
+          dstr.WriteStreamC(filestrs[i]);
+      dstr.Encrypt(key, p + 1, 0);
+      dstr.SaveToFile(dir + ext.name + '.dat');
+    finally
+      dstr.Free;
+    end;
     if not ext.SaveToFile(dir + ext.name + '.ged') then
     begin
       ShowMessage('An error occurred installing the extension package.');
-      if helpstr <> nil then helpstr.Free;
+      FreeAndNil(helpstr);
       for i := 0 to ext.cincludes - 1 do
-        filestrs[i].Free;
-      ext.Free;
+        FreeAndNil(filestrs[i]);
+      FreeAndNil(ext);
       Exit;
     end;
   except
     ShowMessage('An error occurred installing the extension package.');
-    if helpstr <> nil then helpstr.Free;
+    FreeAndNil(helpstr);
     for i := 0 to ext.cincludes - 1 do
-      filestrs[i].Free;
-    ext.Free;
+      FreeAndNil(filestrs[i]);
+    FreeAndNil(ext);
     Exit;
   end;
 
-  if helpstr <> nil then helpstr.Free;
+  FreeAndNil(helpstr);
   for i := 0 to ext.cincludes - 1 do
-    filestrs[i].Free;
-  ext.Free;
+    FreeAndNil(filestrs[i]);
+  FreeAndNil(ext);
 
   Extension_Read;
   RestoreUsed;
@@ -576,30 +666,36 @@ end;
 
 procedure Extension_Uninstall_Package(ind: Integer);
 var
-  i: Integer;
-  list: TStringList;
+  i, d: Integer;
+  dirs, list: TStringList;
   dir: string;
 begin
   if (ind < 0) or (ind >= number) or (items[ind] = nil) then Exit;
   SaveUsed;
+  dirs := TStringList.Create;
   list := TStringList.Create;
-  items[ind].LibFiles(list);
-  dir := Extension_Directory;
-  if not FileExists(dir + items[ind].name + '.ged') then
-  begin
-    {$IFDEF DARWIN}
-    dir := ExtractFilePath(Application.ExeName) + '../Resources/extensions/';
-    {$ELSE}
-    dir := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator;
-    {$ENDIF}
+  try
+    if items[ind].path <> '' then
+      dirs.Add(IncludeTrailingPathDelimiter(items[ind].path));
+    if Extension_Directory <> '' then
+      dirs.Add(IncludeTrailingPathDelimiter(Extension_Directory));
+    dirs.Add(ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator);
+
+    items[ind].LibFiles(list);
+    for d := 0 to dirs.Count - 1 do
+    begin
+      dir := dirs[d];
+      for i := 0 to list.Count - 1 do
+        SysUtils.DeleteFile(dir + list[i]);
+      if items[ind].helpfile <> '' then
+        SysUtils.DeleteFile(dir + items[ind].helpfile);
+      SysUtils.DeleteFile(dir + items[ind].name + '.dat');
+      SysUtils.DeleteFile(dir + items[ind].name + '.ged');
+    end;
+  finally
+    list.Free;
+    dirs.Free;
   end;
-  for i := 0 to list.Count - 1 do
-    DeleteFile(dir + list[i]);
-  list.Free;
-  if items[ind].helpfile <> '' then
-    DeleteFile(dir + items[ind].helpfile);
-  DeleteFile(dir + items[ind].name + '.dat');
-  DeleteFile(dir + items[ind].name + '.ged');
   Extension_Read;
   RestoreUsed;
 end;

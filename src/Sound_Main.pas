@@ -9,7 +9,7 @@ uses
   Support_Stream, Sound_Class;
 
 var
-  Sound_Changed: Boolean;
+  Sound_Changed: Boolean = False;
 
 procedure Sound_Init;
 function Sound_Load(str: CStream): Boolean;
@@ -23,6 +23,9 @@ function Sound_Exists(numb: Integer): Boolean;
 function Sound_Name(numb: Integer): string;
 procedure Sound_SetName(numb: Integer; name: string);
 function Sound_Find(name: string): Integer;
+function Sound_LastChanged(numb: Integer): TDateTime;
+procedure Sound_SetChanged(numb: Integer);
+procedure Sound_SetLastChanged(numb: Integer; dt: TDateTime);
 function Sound_Data(numb: Integer): CSound;
 function Sound_ImageIndex(numb: Integer): Integer;
 procedure Sound_EditProperties(numb: Integer);
@@ -37,7 +40,26 @@ var
   items: array of CSound = nil;
   forms: array of TSoundForm = nil;
   names: array of string = nil;
+  lastchanged: array of TDateTime = nil;
   number: Integer = 0;
+
+function ReadCompressedCStream(str: CStream): CStream;
+var
+  mem: TMemoryStream;
+begin
+  mem := str.ReadStreamC;
+  try
+    Result := CStream.Create;
+    if mem.Size > 0 then
+    begin
+      mem.Position := 0;
+      Result.CopyFrom(mem, mem.Size);
+      Result.Position := 0;
+    end;
+  finally
+    mem.Free;
+  end;
+end;
 
 procedure Sound_Init;
 var
@@ -53,6 +75,7 @@ begin
     items := nil;
     forms := nil;
     names := nil;
+    lastchanged := nil;
     number := 0;
   end;
   Sound_Changed := False;
@@ -60,29 +83,44 @@ end;
 
 function Sound_Load(str: CStream): Boolean;
 var
-  i: Integer;
+  ver, i: Integer;
+  cstr: CStream;
   exists: Boolean;
 begin
   Result := False;
   Sound_Init;
-  if str.ReadInteger <> 400 then
+  ver := str.ReadInteger;
+  if (ver <> 400) and (ver <> 800) then
     Exit;
   number := str.ReadInteger;
   SetLength(items, number);
   SetLength(forms, number);
   SetLength(names, number);
+  SetLength(lastchanged, number);
   for i := 0 to number - 1 do
   begin
-    exists := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    if exists then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CSound.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
+    if ver < 800 then
+      cstr := str
+    else
+      cstr := ReadCompressedCStream(str);
+    try
+      exists := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      if exists then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CSound.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   Sound_Changed := False;
@@ -91,29 +129,44 @@ end;
 
 function Sound_Merge(str: CStream; var delta: Integer): Boolean;
 var
-  n, i: Integer;
+  ver, n, i: Integer;
+  cstr: CStream;
   exists: Boolean;
 begin
   Result := False;
   delta := number;
-  if str.ReadInteger <> 400 then
+  ver := str.ReadInteger;
+  if (ver <> 400) and (ver <> 800) then
     Exit;
   n := str.ReadInteger;
   SetLength(items, number + n);
   SetLength(forms, number + n);
   SetLength(names, number + n);
+  SetLength(lastchanged, number + n);
   for i := number to number + n - 1 do
   begin
-    exists := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    if exists then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CSound.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
+    if ver < 800 then
+      cstr := str
+    else
+      cstr := ReadCompressedCStream(str);
+    try
+      exists := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      if exists then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CSound.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   number := number + n;
@@ -125,18 +178,27 @@ end;
 function Sound_Save(str: CStream; exe: Boolean): Boolean;
 var
   i: Integer;
+  cstr: CStream;
 begin
   Result := False;
-  str.WriteInteger(400);
+  str.WriteInteger(800);
   str.WriteInteger(number);
   for i := 0 to number - 1 do
   begin
-    str.WriteBoolean(items[i] <> nil);
-    if items[i] <> nil then
-    begin
-      str.WriteString(names[i]);
-      if not items[i].SaveToStream(str) then
-        Exit;
+    cstr := CStream.Create;
+    try
+      cstr.WriteBoolean(items[i] <> nil);
+      if items[i] <> nil then
+      begin
+        cstr.WriteString(names[i]);
+        if not exe then
+          cstr.WriteReal(lastchanged[i]);
+        if not items[i].SaveToStream(cstr) then
+          Exit;
+      end;
+      str.WriteStreamC(cstr);
+    finally
+      cstr.Free;
     end;
   end;
   Result := True;
@@ -149,10 +211,12 @@ begin
     SetLength(items, number + 5);
     SetLength(forms, number + 5);
     SetLength(names, number + 5);
+    SetLength(lastchanged, number + 5);
   end;
   Inc(number);
   items[number - 1] := CSound.Create;
   names[number - 1] := 'sound' + IntToStr(number - 1);
+  lastchanged[number - 1] := Now;
   forms[number - 1] := nil;
   Result := number - 1;
   Sound_Changed := True;
@@ -224,6 +288,28 @@ begin
       Exit;
     end;
   end;
+end;
+
+function Sound_LastChanged(numb: Integer): TDateTime;
+begin
+  Result := Now;
+  if (numb >= 0) and (numb < number) and (items[numb] <> nil) then
+    Result := lastchanged[numb];
+end;
+
+procedure Sound_SetChanged(numb: Integer);
+begin
+  if (numb >= 0) and (numb < number) and (items[numb] <> nil) then
+  begin
+    lastchanged[numb] := Now;
+    Sound_Changed := True;
+  end;
+end;
+
+procedure Sound_SetLastChanged(numb: Integer; dt: TDateTime);
+begin
+  if (numb >= 0) and (numb < number) and (items[numb] <> nil) then
+    lastchanged[numb] := dt;
 end;
 
 function Sound_Data(numb: Integer): CSound;

@@ -6,13 +6,10 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, Dialogs, ComCtrls,
-  ExtCtrls, Menus, Registry;
+  ExtCtrls, StdCtrls, Buttons, Menus, Registry, GM81_Compat;
 
 type
   TMainForm = class(TForm)
-    MenuItem1: TMenuItem;
-    TutorialAndSample: TMenuItem;
-    ReportABug: TMenuItem;
     ToolBar: TToolBar;
     Sep1: TToolButton;
     NewBtn: TToolButton;
@@ -106,24 +103,26 @@ type
     ChangeInformationBtn: TToolButton;
     ChangeOptionsBtn: TToolButton;
     ToolButton2: TToolButton;
-    MergeGame1: TMenuItem;
-    FileMergeDialog: TOpenDialog;
+    ImportResources1: TMenuItem;
+    ImportDialog: TOpenDialog;
     AddFont1: TMenuItem;
     AddFontBtn: TToolButton;
+    N17: TMenuItem;
     AdvancedMode1: TMenuItem;
     HiddenResourceTree: TTreeView;
     Recent5: TMenuItem;
     Recent6: TMenuItem;
     AddTimeLine1: TMenuItem;
     AddTimeLineBtn: TToolButton;
-    Forum1: TMenuItem;
+    Wiki1: TMenuItem;
     RecentFiles1: TMenuItem;
     Recent7: TMenuItem;
     Recent8: TMenuItem;
     MenuSep6: TMenuItem;
+    XPManifest1: TXPManifest;
     MenuSep8: TMenuItem;
     Sort1: TMenuItem;
-    OnlineHelpMenu: TMenuItem;
+    TutorialMenu: TMenuItem;
     Scripts1: TMenuItem;
     ImportScripts1: TMenuItem;
     ExportScripts1: TMenuItem;
@@ -137,6 +136,7 @@ type
     N14: TMenuItem;
     ShowBuiltinVariables1: TMenuItem;
     ShowBuiltinFunctions1: TMenuItem;
+    N16: TMenuItem;
     Export1: TMenuItem;
     ShowConstants1: TMenuItem;
     ExpandResourceTree1: TMenuItem;
@@ -145,7 +145,9 @@ type
     CreateExecBtn: TToolButton;
     ExtensionsMenu: TMenuItem;
     ShowExtensionFunctions1: TMenuItem;
+    RegistrationBtn: TToolButton;
     N18: TMenuItem;
+    Upgrade1: TMenuItem;
     Panel1: TPanel;
     ResourceTree: TTreeView;
     LogoPanel: TPanel;
@@ -154,16 +156,49 @@ type
     ChangeExtensionsBtn: TToolButton;
     PublishyourGame1: TMenuItem;
     PublishBtn: TToolButton;
-    Book1: TMenuItem;
+    News1: TMenuItem;
+    Forum1: TMenuItem;
+    N3: TMenuItem;
+    ClearList1: TMenuItem;
+    DefineTriggers1: TMenuItem;
+    ExportResources1: TMenuItem;
+    ExportDialog: TSaveDialog;
+    N19: TMenuItem;
+    DefineConstants1: TMenuItem;
+    IncludedFiles1: TMenuItem;
+    MoreTutorials1: TMenuItem;
+    TutorialPanel: TPanel;
+    PreviousBtn: TBitBtn;
+    NextBtn: TBitBtn;
+    CancelBtn: TBitBtn;
+    ShowCheck: TCheckBox;
+    TutorialBrowser: TWebBrowser;
+    TutorialsLabel: TLabel;
+    TutorialsList: TComboBox;
+    ransparentBackgroundSettings1: TMenuItem;
+    ExportTo1: TMenuItem;
+    PC1: TMenuItem;
+    MacOSX1: TMenuItem;
+    iPhone1: TMenuItem;
+    iPad1: TMenuItem;
+    Android1: TMenuItem;
+    PSP1: TMenuItem;
+    HTML51: TMenuItem;
+    All1: TMenuItem;
+    N20: TMenuItem;
+    None1: TMenuItem;
+    iPhoneiPad1: TMenuItem;
+    ReportaBug1: TMenuItem;
+    t1: TTimer;
+    t2: TTimer;
+    aa4: TTimer;
+    LCfile: TMenuItem;
+    O1: TMenuItem;
+    ReleaseNotes1: TMenuItem;
 
-    procedure FormDropFiles(Sender: TObject; const FileNames: array of String);
     procedure FormShow(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormCreate(Sender: TObject);
-    procedure Help1Click(Sender: TObject);
-    procedure HelpNewsClick(Sender: TObject);
-    procedure TutorialAndSampleClick(Sender: TObject);
-    procedure ReportABugClick(Sender: TObject);
     procedure New1Click(Sender: TObject);
     procedure Open1Click(Sender: TObject);
     procedure Save1Click(Sender: TObject);
@@ -199,6 +234,12 @@ type
       Shift: TShiftState; X, Y: Integer);
     procedure ResourceTreeCustomDrawItem(Sender: TCustomTreeView;
       Node: TTreeNode; State: TCustomDrawState; var DefaultDraw: Boolean);
+    procedure ResourceTreeAdvancedCustomDrawItem(Sender: TCustomTreeView;
+      Node: TTreeNode; State: TCustomDrawState; Stage: TCustomDrawStage;
+      var PaintImages, DefaultDraw: Boolean);
+    procedure ResourceTreeMouseMove(Sender: TObject; Shift: TShiftState;
+      X, Y: Integer);
+    procedure ResourceTreeMouseLeave(Sender: TObject);
     procedure Cascade1Click(Sender: TObject);
     procedure ArrangeIcons1Click(Sender: TObject);
     procedure CloseAll1Click(Sender: TObject);
@@ -220,16 +261,16 @@ type
     procedure AddPath1Click(Sender: TObject);
     procedure ChangeGameOptions1Click(Sender: TObject);
     procedure ChangeGameInformation1Click(Sender: TObject);
-    procedure MergeGame1Click(Sender: TObject);
+    procedure ImportResources1Click(Sender: TObject);
     procedure AddFont1Click(Sender: TObject);
     procedure AdvancedMode1Click(Sender: TObject);
     procedure Add2Click(Sender: TObject);
     procedure ResourceMenuPopup(Sender: TObject);
     procedure AddTimeLine1Click(Sender: TObject);
-    procedure Forum1Click(Sender: TObject);
+    procedure Wiki1Click(Sender: TObject);
     procedure FindResource1Click(Sender: TObject);
     procedure Sort1Click(Sender: TObject);
-    procedure OnlineHelpMenuClick(Sender: TObject);
+    procedure TutorialMenuClick(Sender: TObject);
     procedure Scripts1Click(Sender: TObject);
     procedure CheckResourceNames1Click(Sender: TObject);
     procedure ShowResourceNames1Click(Sender: TObject);
@@ -242,15 +283,53 @@ type
     procedure CollapseResourceTree1Click(Sender: TObject);
     procedure ExtensionsMenuClick(Sender: TObject);
     procedure ShowExtensionFunctions1Click(Sender: TObject);
-    procedure Registration1Click(Sender: TObject);
+    procedure Upgrade1Click(Sender: TObject);
     procedure LogoPanelResize(Sender: TObject);
     procedure ChangeExtensionsBtnClick(Sender: TObject);
     procedure PublishyourGame1Click(Sender: TObject);
-    procedure Book1Click(Sender: TObject);
-    procedure Window1Click(Sender: TObject);
+    procedure News1Click(Sender: TObject);
+    procedure Forum1Click(Sender: TObject);
+    procedure ClearList1Click(Sender: TObject);
+    procedure DefineTriggers1Click(Sender: TObject);
+    procedure ExportResources1Click(Sender: TObject);
+    procedure DefineConstants1Click(Sender: TObject);
+    procedure IncludedFiles1Click(Sender: TObject);
+    procedure MoreTutorials1Click(Sender: TObject);
+    procedure TutorialPanelResize(Sender: TObject);
+    procedure PreviousBtnClick(Sender: TObject);
+    procedure NextBtnClick(Sender: TObject);
+    procedure CancelBtnClick(Sender: TObject);
+    procedure ShowCheckClick(Sender: TObject);
+    procedure TutorialsListClick(Sender: TObject);
+    procedure Activation1Click(Sender: TObject);
+    procedure ransparentBackgroundSettings1Click(Sender: TObject);
+    procedure All1Click(Sender: TObject);
+    procedure PC1Click(Sender: TObject);
+    procedure MacOSX1Click(Sender: TObject);
+    procedure iPhone1Click(Sender: TObject);
+    procedure iPad1Click(Sender: TObject);
+    procedure Android1Click(Sender: TObject);
+    procedure PSP1Click(Sender: TObject);
+    procedure HTML51Click(Sender: TObject);
+    procedure None1Click(Sender: TObject);
+    procedure iPhoneiPad1Click(Sender: TObject);
+    procedure ReportaBug1Click(Sender: TObject);
+    procedure ResourceTreeKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure ResourceTreeKeyUp(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure t1Timer(Sender: TObject);
+    procedure A4(Sender: TObject);
+    procedure aa4Timer(Sender: TObject);
+    procedure LCfileClick(Sender: TObject);
+    procedure OpenGMFolder1Click(Sender: TObject);
+    procedure ReleaseNotes1Click(Sender: TObject);
+    procedure FormDropFiles(Sender: TObject; const FileNames: array of string);
   private
+    FAllowTreeRename: Boolean;
+    FHotNode: TTreeNode;
     function CheckChanged: Boolean;
-    procedure WindowMenuItemClick(Sender: TObject);
+    procedure AsyncFixMDIChild(Data: PtrInt);
   public
     procedure CreateExtensionMenuItems;
     procedure CorrectMDIPosition(frm: TForm);
@@ -258,112 +337,302 @@ type
 
 var
   MainForm: TMainForm;
-  GameMakerNews: Pointer;
-  dragnode: TTreeNode;
+  dragnode: TTreeNode = nil;
+  closingall: Boolean = False;
 
 implementation
 
 uses
+  {$IFDEF WINDOWS}
+  Windows,
+  {$ENDIF}
+  Themes, LCLType, LCLIntf,
   Maker_Images, Resource_Icon,
-  Maker_Preferences, Maker_Pro, Maker_About, Maker_StandAlone,
+  Maker_Preferences, Maker_Registration, Maker_RegisterForm,
+  Maker_Lite_Nag, Maker_Beta, Maker_News, Maker_About,
+  Maker_Compile, Maker_StandAlone, Maker_Export, Maker_Import,
   Resource_Main, Resource_Tree, Library_Main, Extension_Main,
   Option_Main, Help_Main, Help_Form,
+  Trigger_Main, Constant_Main, DataNew_Main, DataNew_MainForm,
   Sound_Main, Sound_Class, Sprite_Main, Sprite_Class,
   Background_Main, Background_Class, Path_Main, Script_Main,
-  Font_Main, TimeLine_Main, Object_Main, Room_Main,
+  Font_Main, TimeLine_Main, TimeLine_Information, Object_Main, Room_Main,
   Object_Information, Script_Information,
-  Support_File, Support_ButtonDialog, Support_CmdLineCheck;
+  Editor_TransparencyForm,
+  Support_File, Support_ButtonDialog;
 
 {$R *.lfm}
 
 var
   gamefilename: string = '';
-  wanttoloadfile: string = '';
-  gamemakerlaunched: Boolean = False;
-  bringnewstofront: Boolean = False;
   firstshow: Boolean = True;
+  checkingchanged: Integer = 0;
+  resourcetree_modkey: Boolean = False;
+  tutorialdir: string = '';
+  tutorialpage: Integer = 1;
 
-{$IFDEF DARWIN}
-function YYSound_CreateWebView(url, title, json: PAnsiChar;
-  x, y, w, h: Integer): Pointer; cdecl; external;
-procedure YYSound_ShowWebView(view: Pointer); cdecl; external;
-procedure YYSound_HideWebView(view: Pointer); cdecl; external;
-function YYSound_IsWebViewVisible(view: Pointer): Integer; cdecl; external;
-{$ELSE}
-function YYSound_CreateWebView(url, title, json: PAnsiChar;
-  x, y, w, h: Integer): Pointer; cdecl;
+{$IFDEF WINDOWS}
+type
+  THtmlHelpAFunc = function(hwndCaller: HWND; pszFile: PAnsiChar;
+    uCommand: UINT; dwData: DWORD_PTR): HWND; stdcall;
+
+const
+  HH_DISPLAY_TOPIC = $0000;
+  HH_CLOSE_ALL     = $0012;
+
+var
+  hhctrlHandle: HMODULE = 0;
+  HtmlHelpAProc: THtmlHelpAFunc = nil;
+  mdiclientHwnd: HWND = 0;
+  oldMDIClientProc: LONG_PTR = 0;
+
+function MDIClientSubclassProc(Wnd: HWND; Msg: UINT; WParam: WPARAM; LParam: LPARAM): LRESULT; stdcall;
+var
+  r: Windows.TRect;
+  prevProc: LONG_PTR;
 begin
-  Result := nil;
+  if Msg = WM_ERASEBKGND then
+  begin
+    Windows.GetClientRect(Wnd, r);
+    Windows.FillRect(HDC(WParam), r, Windows.GetSysColorBrush(COLOR_BTNFACE));
+    Result := 1;
+    Exit;
+  end;
+  if Msg = WM_NCDESTROY then
+  begin
+    prevProc := oldMDIClientProc;
+    if (Wnd = mdiclientHwnd) and (prevProc <> 0) then
+    begin
+      Windows.SetWindowLongPtrW(Wnd, GWL_WNDPROC, prevProc);
+      oldMDIClientProc := 0;
+      mdiclientHwnd := 0;
+    end;
+    if prevProc <> 0 then
+      Result := Windows.CallWindowProcW(Windows.WNDPROC(prevProc), Wnd, Msg, WParam, LParam)
+    else
+      Result := Windows.DefWindowProcW(Wnd, Msg, WParam, LParam);
+    Exit;
+  end;
+  if oldMDIClientProc <> 0 then
+    Result := Windows.CallWindowProcW(Windows.WNDPROC(oldMDIClientProc), Wnd, Msg, WParam, LParam)
+  else
+    Result := Windows.DefWindowProcW(Wnd, Msg, WParam, LParam);
 end;
 
-procedure YYSound_ShowWebView(view: Pointer); cdecl;
+procedure SetupMDIClientAppearance(cli: HWND);
+var
+  exStyle: LONG;
 begin
+  if (cli = 0) or (cli = mdiclientHwnd) then Exit;
+  exStyle := Windows.GetWindowLongW(cli, GWL_EXSTYLE);
+  if (exStyle and WS_EX_CLIENTEDGE) = 0 then
+    Windows.SetWindowLongW(cli, GWL_EXSTYLE, exStyle or WS_EX_CLIENTEDGE);
+  oldMDIClientProc := Windows.SetWindowLongPtrW(cli, GWL_WNDPROC, LONG_PTR(@MDIClientSubclassProc));
+  mdiclientHwnd := cli;
+  Windows.SetWindowPos(cli, 0, 0, 0, 0, 0,
+    SWP_NOMOVE or SWP_NOSIZE or SWP_NOZORDER or SWP_NOACTIVATE or SWP_FRAMECHANGED);
+  Windows.RedrawWindow(cli, nil, 0,
+    RDW_ERASE or RDW_FRAME or RDW_INVALIDATE or RDW_ALLCHILDREN);
 end;
 
-procedure YYSound_HideWebView(view: Pointer); cdecl;
+procedure RestoreMDIClientAppearance;
 begin
+  if (mdiclientHwnd <> 0) and (oldMDIClientProc <> 0) then
+  begin
+    if Windows.IsWindow(mdiclientHwnd) then
+      Windows.SetWindowLongPtrW(mdiclientHwnd, GWL_WNDPROC, oldMDIClientProc);
+    oldMDIClientProc := 0;
+    mdiclientHwnd := 0;
+  end;
 end;
 
-function YYSound_IsWebViewVisible(view: Pointer): Integer; cdecl;
+procedure LoadHtmlHelp;
 begin
-  Result := 0;
+  if hhctrlHandle = 0 then
+  begin
+    hhctrlHandle := LoadLibrary('hhctrl.ocx');
+    if hhctrlHandle <> 0 then
+      HtmlHelpAProc := THtmlHelpAFunc(GetProcAddress(hhctrlHandle, 'HtmlHelpA'));
+  end;
 end;
 {$ENDIF}
 
 procedure HTML_HELP_CONTENTS;
+var
+  chmPath, htmlPath: string;
+  {$IFDEF WINDOWS}
+  chmAnsi: AnsiString;
+  {$ENDIF}
 begin
-  File_ShellExecute('open', '"' + ExtractFilePath(Application.ExeName) + 'help/index.html"', '', False);
+  chmPath := ExtractFilePath(Application.ExeName) + 'Game_Maker.chm';
+  {$IFDEF WINDOWS}
+  if FileExists(chmPath) then
+  begin
+    LoadHtmlHelp;
+    if Assigned(HtmlHelpAProc) then
+    begin
+      chmAnsi := AnsiString(chmPath);
+      HtmlHelpAProc(0, PAnsiChar(chmAnsi), HH_DISPLAY_TOPIC, 0);
+      Exit;
+    end;
+    File_ShellExecute('open', chmPath, '', False);
+    Exit;
+  end;
+  {$ENDIF}
+  htmlPath := ExtractFilePath(Application.ExeName) + 'help' + DirectorySeparator + 'index.html';
+  if FileExists(htmlPath) then
+    File_ShellExecute('open', htmlPath, '', False)
+  else if FileExists(chmPath) then
+    File_ShellExecute('open', chmPath, '', False);
 end;
 
 procedure HTML_HELP_CLOSE;
 begin
+  {$IFDEF WINDOWS}
+  if Assigned(HtmlHelpAProc) then
+    HtmlHelpAProc(0, nil, HH_CLOSE_ALL, 0);
+  {$ENDIF}
+end;
+
+procedure RegisterExtensionKey(reg: TRegistry; const ext, baseKey, fileType: string);
+begin
+  if not reg.KeyExists(baseKey + ext) then
+  begin
+    if reg.OpenKey(baseKey + ext, True) then
+    begin
+      reg.WriteString('', fileType);
+      reg.CloseKey;
+    end;
+    if reg.OpenKey(baseKey + '\' + fileType, True) then
+    begin
+      reg.WriteString('', 'Game Maker File');
+      reg.CloseKey;
+    end;
+    if reg.OpenKey(baseKey + '\' + fileType + '\Shell\open\command', True) then
+    begin
+      reg.WriteString('', '"' + Application.ExeName + '" "%1"');
+      reg.CloseKey;
+    end;
+  end;
 end;
 
 procedure AssociateFile;
 var
   reg: TRegistry;
 begin
+  {$IFDEF WINDOWS}
   try
     reg := TRegistry.Create;
     try
       reg.RootKey := HKEY_CLASSES_ROOT;
-      if reg.OpenKey({$IFDEF DARWIN}'/.gm6'{$ELSE}'\.gm6'{$ENDIF}, True) then
-      begin
-        reg.WriteString('', 'gm6file');
-        reg.CloseKey;
-      end;
-      if reg.OpenKey({$IFDEF DARWIN}'/gm6file'{$ELSE}'\gm6file'{$ENDIF}, True) then
-      begin
-        reg.WriteString('', 'Game Maker File');
-        reg.CloseKey;
-      end;
-      if reg.OpenKey({$IFDEF DARWIN}'/gm6file/Shell/open/command'{$ELSE}'\gm6file\Shell\open\command'{$ENDIF}, True) then
-      begin
-        reg.WriteString('', '"' + Application.ExeName + '" %1');
-        reg.CloseKey;
-      end;
-      reg.RootKey := HKEY_CLASSES_ROOT;
-      if reg.OpenKey({$IFDEF DARWIN}'/.gmk'{$ELSE}'\.gmk'{$ENDIF}, True) then
-      begin
-        reg.WriteString('', 'gmkfile');
-        reg.CloseKey;
-      end;
-      if reg.OpenKey({$IFDEF DARWIN}'/gmkfile'{$ELSE}'\gmkfile'{$ENDIF}, True) then
-      begin
-        reg.WriteString('', 'Game Maker File');
-        reg.CloseKey;
-      end;
-      if reg.OpenKey({$IFDEF DARWIN}'/gmkfile/Shell/open/command'{$ELSE}'\gmkfile\Shell\open\command'{$ENDIF}, True) then
-      begin
-        reg.WriteString('', '"' + Application.ExeName + '" %1');
-        reg.CloseKey;
-      end;
+      RegisterExtensionKey(reg, '\.gm6', '', 'gm6file');
+      RegisterExtensionKey(reg, '\.gmk', '', 'gmkfile');
+      RegisterExtensionKey(reg, '\.gm81', '', 'gm81file');
+      reg.RootKey := HKEY_CURRENT_USER;
+      RegisterExtensionKey(reg, '\.gm6', '\Software\Classes', 'gm6file');
+      RegisterExtensionKey(reg, '\.gmk', '\Software\Classes', 'gmkfile');
+      RegisterExtensionKey(reg, '\.gm81', '\Software\Classes', 'gm81file');
     finally
       reg.Free;
     end;
   except
   end;
+  {$ENDIF}
 end;
+
+procedure TutorialShowPage(page: Integer);
+var
+  pageStr, nextStr: string;
+begin
+  if MainForm = nil then
+    Exit;
+  pageStr := tutorialdir + 'page' + IntToStr(page div 10) + IntToStr(page mod 10) + '.html';
+  MainForm.TutorialBrowser.Navigate(pageStr);
+  MainForm.PreviousBtn.Visible := (page > 1);
+  nextStr := tutorialdir + 'page' + IntToStr((page + 1) div 10) + IntToStr((page + 1) mod 10) + '.html';
+  MainForm.NextBtn.Visible := FileExists(nextStr);
+  tutorialpage := page;
+end;
+
+procedure CreateTutorialMenuItems;
+var
+  i: Integer;
+  tutDir: string;
+  sr: TSearchRec;
+  mi: TMenuItem;
+begin
+  if MainForm = nil then
+    Exit;
+  for i := MainForm.TutorialMenu.Count - 1 downto 0 do
+    MainForm.TutorialMenu.Items[i].Free;
+  MainForm.TutorialsList.Items.Clear;
+
+  tutDir := ExtractFilePath(Application.ExeName) + 'Tutorials';
+  if DirectoryExists(tutDir) then
+  begin
+    if FindFirst(tutDir + DirectorySeparator + '*', faDirectory, sr) = 0 then
+    begin
+      try
+        repeat
+          if ((sr.Attr and faDirectory) <> 0) and
+             (sr.Name <> '.') and (sr.Name <> '..') and
+             DirectoryExists(tutDir + DirectorySeparator + sr.Name) then
+          begin
+            mi := TMenuItem.Create(MainForm);
+            mi.Caption := '&' + sr.Name;
+            mi.OnClick := MainForm.TutorialMenuClick;
+            MainForm.TutorialMenu.Add(mi);
+            MainForm.TutorialsList.Items.Add(sr.Name);
+          end;
+        until FindNext(sr) <> 0;
+      finally
+        SysUtils.FindClose(sr);
+      end;
+    end;
+  end;
+
+  MainForm.TutorialMenu.Visible := MainForm.TutorialsList.Items.Count >= 1;
+  MainForm.TutorialsLabel.Visible := MainForm.TutorialsList.Items.Count > 1;
+  MainForm.TutorialsList.Visible := MainForm.TutorialsList.Items.Count > 1;
+end;
+
+function TutorialExists(const name: string): Boolean;
+begin
+  Result := FileExists(ExtractFilePath(Application.ExeName) +
+    'Tutorials' + DirectorySeparator + name + DirectorySeparator + 'page01.html');
+end;
+
+procedure TutorialHide;
+begin
+  if MainForm <> nil then
+    MainForm.TutorialPanel.Visible := False;
+end;
+
+procedure TutorialShow(const name: string);
+var
+  i: Integer;
+begin
+  if MainForm = nil then
+    Exit;
+  if TutorialExists(name) then
+  begin
+    tutorialdir := ExtractFilePath(Application.ExeName) +
+      'Tutorials' + DirectorySeparator + name + DirectorySeparator;
+    MainForm.TutorialPanel.Visible := True;
+    MainForm.TutorialPanelResize(MainForm.TutorialPanel);
+    MainForm.ShowCheck.Checked := pref_tutorial;
+    for i := 0 to MainForm.TutorialsList.Items.Count - 1 do
+    begin
+      if MainForm.TutorialsList.Items[i] = name then
+        MainForm.TutorialsList.ItemIndex := i;
+    end;
+    TutorialShowPage(1);
+  end
+  else
+    TutorialHide;
+end;
+
+{ TMainForm }
 
 function TMainForm.CheckChanged: Boolean;
 var
@@ -372,12 +641,22 @@ begin
   Result := True;
   if Resource_Changed then
   begin
-    res := MessageDlg('Game has been changed. Save Changes?',
-      mtConfirmation, [mbYes, mbNo, mbCancel], 0);
-    if res = mrYes then
-      Save1Click(Self)
-    else if res = mrCancel then
+    if checkingchanged <> 0 then
+    begin
       Result := False;
+      Exit;
+    end;
+    checkingchanged := 1;
+    try
+      res := MessageDlg('Game has been changed. Save Changes?',
+        mtConfirmation, [mbYes, mbNo, mbCancel], 0);
+      if res = mrYes then
+        Save1Click(Self)
+      else if res = mrCancel then
+        Result := False;
+    finally
+      Dec(checkingchanged);
+    end;
   end;
 end;
 
@@ -409,57 +688,38 @@ end;
 procedure TMainForm.FormCreate(Sender: TObject);
 begin
   AssociateFile;
-  Left := pref_formleft;
-  Width := pref_formwidth;
-  Top := pref_formtop;
-  Height := pref_formheight;
+  AllowDropFiles := True;
+  OnDropFiles := FormDropFiles;
+  SetBounds(pref_formleft, pref_formtop, pref_formwidth, pref_formheight);
   if pref_formmaximized then
     WindowState := wsMaximized;
   if pref_advanced and pref_removetemp then
     File_RemoveTempDirs;
-  bringnewstofront := True;
-end;
-
-procedure TMainForm.Help1Click(Sender: TObject);
-begin
-end;
-
-procedure TMainForm.HelpNewsClick(Sender: TObject);
-begin
-  YYSound_ShowWebView(GameMakerNews);
-end;
-
-procedure TMainForm.TutorialAndSampleClick(Sender: TObject);
-begin
-  File_ShellExecute('open', 'http://wiki.yoyogames.com/images/d/d6/Assets.zip', '', False);
-end;
-
-procedure TMainForm.ReportABugClick(Sender: TObject);
-begin
-  File_ShellExecute('open', 'http://gm4mac.yoyogames.com/', '', False);
+  CreateTutorialMenuItems;
 end;
 
 procedure TMainForm.FormDestroy(Sender: TObject);
 begin
+  {$IFDEF WINDOWS}
+  RestoreMDIClientAppearance;
+  {$ENDIF}
+  pref_formmaximized := (WindowState = wsMaximized);
+  WindowState := wsNormal;
+  Application.ProcessMessages;
   pref_formleft := Left;
   pref_formwidth := Width;
   pref_formtop := Top;
   pref_formheight := Height;
-  pref_formmaximized := (WindowState = wsMaximized);
 end;
 
 procedure TMainForm.FormShow(Sender: TObject);
 var
   i: Integer;
-  s, json: string;
-
-  procedure LoadGameFile(fn: string);
-  begin
-    if Resource_Load(fn) then
-      Preferences_AddRecentFile(fn);
-  end;
-
+  pro: Boolean;
 begin
+  {$IFDEF WINDOWS}
+  SetupMDIClientAppearance(ClientHandle);
+  {$ENDIF}
   if Screen.Width < 800 then
   begin
     if MessageDlg(
@@ -479,73 +739,99 @@ begin
   AddFontBtn.Visible := pref_advanced;
   AddTimeLineBtn.Visible := pref_advanced;
   ChangeExtensionsBtn.Visible := pref_advanced;
+  Scripts1.Visible := pref_advanced;
+  ExtensionsMenu.Visible := pref_advanced;
   LogoPanel.Visible := not pref_nowebsite;
+
+  pro := Pro_Check;
+  RegistrationBtn.Visible := not pro;
+  Upgrade1.Visible := not pro;
+  LCfile.Visible := False;
+  N18.Visible := Upgrade1.Visible or LCfile.Visible;
+
   CheckTimer.Enabled := True;
 
   if firstshow then
   begin
+    Extension_InitDirectories;
     Extension_Read;
     CreateExtensionMenuItems;
     Library_Init_Standard;
+
+    pro := Pro_Check;
+    RegistrationBtn.Visible := not pro;
+    Upgrade1.Visible := not pro;
+    N18.Visible := Upgrade1.Visible or LCfile.Visible;
+
+    News_Show(False);
     Resource_Init;
 
     gamefilename := '';
-    for i := 1 to ParamCount - 1 do
+    if ParamCount > 0 then
     begin
-      s := ParamStr(i);
-      if (Length(s) > 0) and (s[1] = '-') and (s = '-YYOpenFilename') then
-        gamefilename := ParamStr(i + 1);
-    end;
-    if (gamefilename = '') and (wanttoloadfile <> '') then
-      gamefilename := wanttoloadfile;
-    {$IFNDEF DARWIN}
-    if (gamefilename = '') and (ParamCount >= 1) and FileExists(ParamStr(1)) then
       gamefilename := ParamStr(1);
-    {$ENDIF}
-    if (gamefilename = '') and pref_loadlast and FileExists(pref_recentfiles[0]) then
+      for i := 2 to ParamCount do
+        gamefilename := gamefilename + ' ' + ParamStr(i);
+      if Resource_Load(gamefilename) then
+        Preferences_AddRecentFile(gamefilename);
+    end
+    else if pref_loadlast and FileExists(pref_recentfiles[0]) then
+    begin
       gamefilename := pref_recentfiles[0];
+      if Resource_Load(gamefilename) then
+        Preferences_AddRecentFile(gamefilename);
+    end;
 
-    if FileExists(gamefilename) then
-      LoadGameFile(gamefilename);
+    if pref_tutorial then
+      TutorialShow('1 - Your First Game')
+    else
+      TutorialHide;
 
     firstshow := False;
   end;
-
-  json := '{ ';
-  if Pro_Check then
-    json := json + ' "pro" : 1,'
-  else
-    json := json + ' "pro" : 0,';
-  if pref_advanced then
-    json := json + ' "advanced" : 1,'
-  else
-    json := json + ' "advanced" : 0,';
-  if g_LicenceHash <> '' then
-  begin
-    json := json + ' "platform" : "mac",';
-    json := json + ' "license" : "' + g_LicenceHash + '",';
-  end
-  else
-  begin
-    json := json + ' "platform" : "macapp",';
-    json := json + ' "license" : "xxxxx",';
-  end;
-  json := json + ' "hashGM" : "' + g_HashGM + '",';
-  json := json + ' "hashYoYo" : "' + g_HashYoYo + '",';
-  json := json + ' "hashMain" : "' + g_HashMain + '",';
-  json := json + ' "ver" : "' + g_VersionNumber + '",';
-  json := json + ' "macAddress" : "' + g_MacAddress + '"';
-  json := json + ' }';
-
-  GameMakerNews := YYSound_CreateWebView(
-    'http://store.yoyogames.com/gm4mac/news.php',
-    'Game Maker News',
-    PAnsiChar(AnsiString(json)),
-    0, 0, 800, 600);
-  gamemakerlaunched := True;
 end;
 
-procedure TMainForm.FormDropFiles(Sender: TObject; const FileNames: array of String);
+procedure TMainForm.FormHide(Sender: TObject);
+begin
+  CheckTimer.Enabled := False;
+end;
+
+procedure TMainForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+begin
+  CloseAll1Click(CloseAll1);
+  CanClose := CheckChanged;
+  if CanClose then
+    HTML_HELP_CLOSE;
+end;
+
+procedure TMainForm.CheckTimerTimer(Sender: TObject);
+var
+  s: string;
+  notpro: Boolean;
+begin
+  notpro := not Pro_Check;
+  RegistrationBtn.Visible := notpro;
+  Upgrade1.Visible := notpro;
+  N18.Visible := Upgrade1.Visible or LCfile.Visible;
+
+  if gamefilename <> '' then
+    s := ExtractFileName(gamefilename)
+  else
+    s := '<new game>';
+  if Resource_Changed then
+    s := s + '*';
+  s := s + ' - GameMaker 8.1 ';
+  if Pro_Check then
+    s := s + 'Standard'
+  else
+    s := s + 'Lite';
+  if not pref_advanced then
+    s := s + ' (Simple Mode)';
+  Caption := s;
+  Application.Title := s;
+end;
+
+procedure TMainForm.FormDropFiles(Sender: TObject; const FileNames: array of string);
 var
   i, imgchoice: Integer;
   ext, base: string;
@@ -564,6 +850,24 @@ begin
       node := ResourceTree_Add(SoundRoot, 3, 3);
       Sound_Data(Sound_Number - 1).LoadFromFile(FileNames[i]);
       Sound_SetName(Sound_Number - 1, Sound_Name(Sound_Number - 1) + '_' + base);
+      ResourceTree_Properties(node);
+    end;
+
+    if CompareText(ext, '.gmbck') = 0 then
+    begin
+      node := ResourceTree_Add(BackgroundRoot, 3, 6);
+      Background_Data(Background_Number - 1).LoadFromFile(FileNames[i]);
+      Background_SetName(Background_Number - 1, Background_Name(Background_Number - 1) + '_' + base);
+      Background_Icon_Changed(Background_Number - 1);
+      ResourceTree_Properties(node);
+    end;
+
+    if CompareText(ext, '.gmspr') = 0 then
+    begin
+      node := ResourceTree_Add(SpriteRoot, 3, 2);
+      Sprite_Data(Sprite_Number - 1).LoadFromFile(FileNames[i]);
+      Sprite_SetName(Sprite_Number - 1, Sprite_Name(Sprite_Number - 1) + '_' + base);
+      Sprite_Icon_Changed(Sprite_Number - 1);
       ResourceTree_Properties(node);
     end;
 
@@ -592,6 +896,7 @@ begin
         node := ResourceTree_Add(SpriteRoot, 3, 2);
         Sprite_Data(Sprite_Number - 1).LoadFromFile(FileNames[i]);
         Sprite_SetName(Sprite_Number - 1, Sprite_Name(Sprite_Number - 1) + '_' + base);
+        Sprite_Icon_Changed(Sprite_Number - 1);
         ResourceTree_Properties(node);
       end
       else if imgchoice = 2 then
@@ -599,6 +904,7 @@ begin
         node := ResourceTree_Add(BackgroundRoot, 3, 6);
         Background_Data(Background_Number - 1).LoadFromFile(FileNames[i]);
         Background_SetName(Background_Number - 1, Background_Name(Background_Number - 1) + '_' + base);
+        Background_Icon_Changed(Background_Number - 1);
         ResourceTree_Properties(node);
       end;
     end;
@@ -606,94 +912,169 @@ begin
     if CompareText(ext, '.gml') = 0 then
       Script_Import(FileNames[i]);
 
-    if (CompareText(ext, '.gm6') = 0) or (CompareText(ext, '.gmk') = 0) then
+    if (CompareText(ext, '.gm6') = 0) or
+       (CompareText(ext, '.gmk') = 0) or
+       (CompareText(ext, '.gm81') = 0) then
     begin
-      if gamemakerlaunched then
+      CloseAll1Click(CloseAll1);
+      if CheckChanged then
       begin
-        if CheckChanged then
-        begin
-          gamefilename := FileNames[i];
-          Screen.Cursor := crHourGlass;
+        gamefilename := FileNames[i];
+        Screen.Cursor := crHourGlass;
+        try
           if Resource_Load(gamefilename) then
             Preferences_AddRecentFile(gamefilename);
+        finally
           Screen.Cursor := crDefault;
         end;
-      end
-      else
-        wanttoloadfile := FileNames[i];
+      end;
     end;
   end;
 end;
 
-procedure TMainForm.FormHide(Sender: TObject);
-begin
-  CheckTimer.Enabled := False;
-end;
-
-procedure TMainForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
-begin
-  CloseAll1Click(CloseAll1);
-  CanClose := CheckChanged;
-  if CanClose then
-    HTML_HELP_CLOSE;
-end;
-
-procedure TMainForm.CheckTimerTimer(Sender: TObject);
-var
-  s: string;
-begin
-  if bringnewstofront then
-  begin
-    YYSound_ShowWebView(GameMakerNews);
-    bringnewstofront := False;
-  end;
-  {$IFDEF DARWIN}
-  s := 'Game Maker for Mac OS X';
-  {$ELSE}
-  s := 'Game Maker';
-  {$ENDIF}
-  if Pro_Check then
-    s := s + ' Pro'
-  else
-    s := s + ' Lite';
-  if not pref_advanced then
-    s := s + ' (Simple Mode)';
-  s := s + ': ';
-  if gamefilename <> '' then
-    s := s + ExtractFileName(gamefilename)
-  else
-    s := s + '<new game>';
-  if Resource_Changed then
-    s := s + '*';
-  Caption := s;
-end;
-
 procedure TMainForm.CorrectMDIPosition(frm: TForm);
 var
-  l, t, maxw, maxh: Integer;
+  l, t, w, h, maxw, maxh: Integer;
+  {$IFDEF WINDOWS}
+  wr, cr, ar: TRect;
+  pt: TPoint;
+  ncW, ncH, adjW, adjH: Integer;
+  style: DWORD;
+  {$ENDIF}
 begin
-  if frm.WindowState <> wsMaximized then
+  if (frm = nil) or (frm.WindowState = wsMaximized) then
+    Exit;
+  l := frm.Left;
+  t := frm.Top;
+  w := frm.Width;
+  h := frm.Height;
+  {$IFDEF WINDOWS}
+  ncW := 0;
+  ncH := 0;
+  { Work around Lazarus Win32 TWin32WSCustomForm.CreateHandle assigning the
+    outer GetWindowRect back to lForm.BoundsRect on fsMDIChild forms, which
+    inflates ClientWidth/ClientHeight by the AdjustFormClientToWindowSize delta
+    and corrupts Left/Top to screen coordinates. }
+  if (frm.FormStyle = fsMDIChild) and frm.HandleAllocated then
   begin
-    l := frm.Left;
-    t := frm.Top;
-    maxw := ClientWidth - ResourceTree.Width - 8;
-    maxh := ClientHeight - ResourceTree.Top - 8;
-    if l + frm.Width > maxw then
-      l := maxw - frm.Width;
-    if l < 0 then
-      l := 50;
-    if t + frm.Height > maxh then
-      t := maxh - frm.Height;
-    if t < 0 then
-      t := 50;
-    frm.SetBounds(l, t, frm.Width, frm.Height);
+    Windows.GetWindowRect(frm.Handle, wr);
+    Windows.GetClientRect(frm.Handle, cr);
+    ncW := (wr.Right - wr.Left) - (cr.Right - cr.Left);
+    ncH := (wr.Bottom - wr.Top) - (cr.Bottom - cr.Top);
+    if Windows.GetProp(frm.Handle, 'GM_MDI_SIZE_FIXED') = 0 then
+    begin
+      pt.X := wr.Left;
+      pt.Y := wr.Top;
+      if Windows.GetParent(frm.Handle) <> 0 then
+        Windows.ScreenToClient(Windows.GetParent(frm.Handle), pt);
+      l := pt.X;
+      t := pt.Y;
+      case frm.BorderStyle of
+        bsSizeable: style := WS_OVERLAPPEDWINDOW;
+        bsSingle, bsDialog: style := WS_CAPTION or WS_BORDER or WS_SYSMENU;
+        bsToolWindow: style := WS_CAPTION or WS_BORDER or WS_SYSMENU;
+        bsSizeToolWin: style := WS_OVERLAPPEDWINDOW;
+      else
+        style := 0;
+      end;
+      FillChar(ar, SizeOf(ar), 0);
+      if style <> 0 then
+        Windows.AdjustWindowRectEx(ar, style, False, 0);
+      adjW := ar.Right - ar.Left;
+      adjH := ar.Bottom - ar.Top;
+      if (adjW > 0) and (w > adjW) then
+        w := w - adjW;
+      if (adjH > 0) and (h > adjH) then
+        h := h - adjH;
+      if (frm.Constraints.MinWidth > 0) and (w < frm.Constraints.MinWidth) then
+        w := frm.Constraints.MinWidth;
+      if (frm.Constraints.MinHeight > 0) and (h < frm.Constraints.MinHeight) then
+        h := frm.Constraints.MinHeight;
+      Windows.SetProp(frm.Handle, 'GM_MDI_SIZE_FIXED', 1);
+    end;
   end;
+  maxw := ClientWidth - ResourceTree.Width - 8;
+  maxh := ClientHeight - ResourceTree.Top - 8;
+  if l + w + ncW > maxw then
+    l := maxw - (w + ncW);
+  if l < 0 then
+    l := 0;
+  if t + h + ncH > maxh then
+    t := maxh - (h + ncH);
+  if t < 0 then
+    t := 0;
+  {$ELSE}
+  maxw := ClientWidth - ResourceTree.Width - 8;
+  maxh := ClientHeight - ResourceTree.Top - 8;
+  if l + w > maxw then
+    l := maxw - w;
+  if l < 0 then
+    l := 0;
+  if t + h > maxh then
+    t := maxh - h;
+  if t < 0 then
+    t := 0;
+  {$ENDIF}
+  frm.SetBounds(l, t, w, h);
+  {$IFDEF WINDOWS}
+  if (frm.FormStyle = fsMDIChild) and frm.HandleAllocated then
+  begin
+    frm.InvalidateClientRectCache(True);
+    frm.ReAlign;
+    if Assigned(frm.OnResize) then
+      frm.OnResize(frm);
+    Application.QueueAsyncCall(AsyncFixMDIChild, PtrInt(frm));
+  end;
+  {$ENDIF}
+end;
+
+procedure TMainForm.AsyncFixMDIChild(Data: PtrInt);
+var
+  i: Integer;
+  frm: TForm;
+  found: Boolean;
+  {$IFDEF WINDOWS}
+  wr: TRect;
+  wrW, wrH: Integer;
+  {$ENDIF}
+begin
+  frm := TForm(Pointer(Data));
+  found := False;
+  for i := 0 to Screen.FormCount - 1 do
+    if Screen.Forms[i] = frm then
+    begin
+      found := True;
+      Break;
+    end;
+  if (not found) or (frm.FormStyle <> fsMDIChild) or
+     (frm.WindowState <> wsNormal) or (not frm.HandleAllocated) then
+    Exit;
+  {$IFDEF WINDOWS}
+  { Force a flicker-free +1px -> 0px Win32 resize cycle once the MDI child is
+    shown and activated so Windows delivers a real WM_SIZE, clearing any stale
+    LCL ClientRect cache left over from Lazarus's MDIChild CreateHandle. }
+  Windows.GetWindowRect(frm.Handle, wr);
+  wrW := wr.Right - wr.Left;
+  wrH := wr.Bottom - wr.Top;
+  if (wrW > 0) and (wrH > 0) then
+  begin
+    Windows.SetWindowPos(frm.Handle, 0, 0, 0, wrW + 1, wrH + 1,
+      SWP_NOMOVE or SWP_NOZORDER or SWP_NOACTIVATE or SWP_NOREDRAW);
+    Windows.SetWindowPos(frm.Handle, 0, 0, 0, wrW, wrH,
+      SWP_NOMOVE or SWP_NOZORDER or SWP_NOACTIVATE);
+  end;
+  frm.InvalidateClientRectCache(True);
+  frm.ReAlign;
+  if Assigned(frm.OnResize) then
+    frm.OnResize(frm);
+  {$ENDIF}
 end;
 
 procedure TMainForm.File1Click(Sender: TObject);
 begin
   PublishyourGame1.Visible := pref_advanced;
-  MergeGame1.Visible := pref_advanced;
+  ImportResources1.Visible := pref_advanced;
+  ExportResources1.Visible := pref_advanced;
   MenuSep1.Visible := pref_advanced;
   AdvancedMode1.Checked := pref_advanced;
 
@@ -734,7 +1115,14 @@ begin
   end;
 end;
 
+procedure TMainForm.OpenGMFolder1Click(Sender: TObject);
+begin
+  File_ShellExecute('explorer.exe', '/select, "' + Application.ExeName + '"', '', False);
+end;
+
 procedure TMainForm.Open1Click(Sender: TObject);
+var
+  ext: string;
 begin
   CloseAll1Click(CloseAll1);
   if CheckChanged then
@@ -760,9 +1148,10 @@ begin
       try
         if Resource_Load(gamefilename) then
         begin
-          if CompareText(ExtractFileExt(gamefilename), '.gm6') = 0 then
-            Preferences_AddRecentFile(gamefilename);
-          if CompareText(ExtractFileExt(gamefilename), '.gmk') = 0 then
+          ext := ExtractFileExt(gamefilename);
+          if (CompareText(ext, '.gm6') = 0) or
+             (CompareText(ext, '.gmk') = 0) or
+             (CompareText(ext, '.gm81') = 0) then
             Preferences_AddRecentFile(gamefilename);
         end;
       finally
@@ -774,11 +1163,14 @@ end;
 
 procedure TMainForm.Save1Click(Sender: TObject);
 begin
-  if (gamefilename <> '') and (CompareText(ExtractFileExt(gamefilename), '.gmk') = 0) then
+  if (gamefilename <> '') and (CompareText(ExtractFileExt(gamefilename), '.gm81') = 0) then
   begin
     Screen.Cursor := crHourGlass;
-    Resource_Save(gamefilename);
-    Screen.Cursor := crDefault;
+    try
+      Resource_Save(gamefilename);
+    finally
+      Screen.Cursor := crDefault;
+    end;
   end
   else
     SaveAs1Click(Sender);
@@ -790,49 +1182,80 @@ begin
     FileSaveDialog.InitialDir := pref_gamedir
   else
     FileSaveDialog.InitialDir := '';
-  FileSaveDialog.FileName := ChangeFileExt(gamefilename, '.gmk');
+  FileSaveDialog.DefaultExt := 'gm81';
+  FileSaveDialog.FileName := ChangeFileExt(ExtractFileName(gamefilename), '.gm81');
   if FileSaveDialog.Execute then
   begin
     pref_gamedir := ExtractFilePath(FileSaveDialog.FileName);
     gamefilename := FileSaveDialog.FileName;
-    if FileExists(gamefilename) then
-    begin
-      if MessageDlg('File ' + ExtractFileName(gamefilename) +
-        'already exists. Do you want to overwrite it?',
-        mtConfirmation, [mbYes, mbNo], 0) = mrNo then
-        Exit;
-    end;
     Screen.Cursor := crHourGlass;
-    Resource_Save(gamefilename);
-    Screen.Cursor := crDefault;
+    try
+      Resource_Save(gamefilename);
+    finally
+      Screen.Cursor := crDefault;
+    end;
     Preferences_AddRecentFile(gamefilename);
   end;
 end;
 
 procedure TMainForm.Createstandalone1Click(Sender: TObject);
+var
+  i: Integer;
+  hasroom: Boolean;
 begin
-  if Room_Number <> 0 then
-    StandAlone_Create_Normal(gamefilename)
+  hasroom := False;
+  for i := 0 to Room_Number - 1 do
+    if Room_Exists(i) then
+      hasroom := True;
+  if hasroom then
+    CompileForm.SaveOutput(0, gamefilename)
   else
     ShowMessage('A game must have at least one room to run.');
 end;
 
 procedure TMainForm.PublishyourGame1Click(Sender: TObject);
 begin
-  File_ShellExecute('open', 'http://www.yoyogames.com/publish', '', False);
+  File_ShellExecute('open', 'http://gm.yoyogames.com/publish.php', '', False);
 end;
 
-procedure TMainForm.MergeGame1Click(Sender: TObject);
+procedure TMainForm.ransparentBackgroundSettings1Click(Sender: TObject);
 begin
-  if (FileMergeDialog.InitialDir = '') and DirectoryExists(pref_gamedir) then
-    FileMergeDialog.InitialDir := pref_gamedir;
-  if FileMergeDialog.Execute then
+  ShowTranspForm;
+end;
+
+procedure TMainForm.ImportResources1Click(Sender: TObject);
+begin
+  if Pro_Check then
   begin
-    Screen.Cursor := crHourGlass;
-    if not Resource_Merge(FileMergeDialog.FileName) then
-      ShowMessage('Error merging game. File might have become corrupted.');
-    Screen.Cursor := crDefault;
-  end;
+    if ImportDialog.Execute then
+    begin
+      CloseAll1Click(CloseAll1);
+      try
+        Resources_Import(ImportDialog.FileName);
+      except
+        ShowMessage('Unexpected error occured while importing resources.');
+      end;
+    end;
+  end
+  else
+    ShowMessage('Importing and exporting of resources is not available in the Lite Edition.');
+end;
+
+procedure TMainForm.ExportResources1Click(Sender: TObject);
+begin
+  if Pro_Check then
+  begin
+    if ExportDialog.Execute then
+    begin
+      try
+        Resources_Export(ExportDialog.FileName);
+      except
+        ShowMessage('Unexpected error occured while exporting resources.');
+      end;
+    end;
+  end
+  else
+    ShowMessage('Importing and exporting of resources is not available in the Lite Edition.');
 end;
 
 procedure TMainForm.AdvancedMode1Click(Sender: TObject);
@@ -856,6 +1279,7 @@ begin
       Exit;
   end;
 
+  CloseAll1Click(CloseAll1);
   pref_advanced := not pref_advanced;
   AdvancedMode1.Checked := pref_advanced;
   PublishBtn.Visible := pref_advanced;
@@ -870,6 +1294,71 @@ begin
   Resource_Init;
 end;
 
+procedure TMainForm.All1Click(Sender: TObject);
+begin
+  if PC1.Enabled then PC1.Checked := True;
+  if MacOSX1.Enabled then MacOSX1.Checked := True;
+  if iPhone1.Enabled then iPhone1.Checked := True;
+  if iPhoneiPad1.Enabled then iPhoneiPad1.Checked := True;
+  if iPad1.Enabled then iPad1.Checked := True;
+  if Android1.Enabled then Android1.Checked := True;
+  if PSP1.Enabled then PSP1.Checked := True;
+  if HTML51.Enabled then HTML51.Checked := True;
+end;
+
+procedure TMainForm.None1Click(Sender: TObject);
+begin
+  PC1.Checked := True;
+  if MacOSX1.Enabled then MacOSX1.Checked := False;
+  if iPhone1.Enabled then iPhone1.Checked := False;
+  if iPad1.Enabled then iPad1.Checked := False;
+  if Android1.Enabled then Android1.Checked := False;
+  if PSP1.Enabled then PSP1.Checked := False;
+  if HTML51.Enabled then HTML51.Checked := False;
+  if iPhoneiPad1.Enabled then iPhoneiPad1.Checked := False;
+end;
+
+procedure TMainForm.PC1Click(Sender: TObject);
+begin
+  ShowMessage('The PC version must always be exported.');
+  PC1.Checked := True;
+end;
+
+procedure TMainForm.MacOSX1Click(Sender: TObject);
+begin
+  MacOSX1.Checked := not MacOSX1.Checked;
+end;
+
+procedure TMainForm.iPhone1Click(Sender: TObject);
+begin
+  iPhone1.Checked := not iPhone1.Checked;
+end;
+
+procedure TMainForm.iPad1Click(Sender: TObject);
+begin
+  iPad1.Checked := not iPad1.Checked;
+end;
+
+procedure TMainForm.iPhoneiPad1Click(Sender: TObject);
+begin
+  iPhoneiPad1.Checked := not iPhoneiPad1.Checked;
+end;
+
+procedure TMainForm.Android1Click(Sender: TObject);
+begin
+  Android1.Checked := not Android1.Checked;
+end;
+
+procedure TMainForm.PSP1Click(Sender: TObject);
+begin
+  PSP1.Checked := not PSP1.Checked;
+end;
+
+procedure TMainForm.HTML51Click(Sender: TObject);
+begin
+  HTML51.Checked := not HTML51.Checked;
+end;
+
 procedure TMainForm.Preferences1Click(Sender: TObject);
 begin
   Preferences_ShowForm;
@@ -881,15 +1370,19 @@ var
   idx: Integer;
 begin
   idx := TMenuItem(Sender).Tag;
-  if FileExists(pref_recentfiles[idx]) then
+  if (idx >= 0) and (idx <= 7) and FileExists(pref_recentfiles[idx]) then
   begin
+    CloseAll1Click(CloseAll1);
     if CheckChanged then
     begin
       gamefilename := pref_recentfiles[idx];
       Screen.Cursor := crHourGlass;
-      Resource_Load(gamefilename);
-      Preferences_AddRecentFile(gamefilename);
-      Screen.Cursor := crDefault;
+      try
+        Resource_Load(gamefilename);
+        Preferences_AddRecentFile(gamefilename);
+      finally
+        Screen.Cursor := crDefault;
+      end;
     end;
   end
   else
@@ -899,9 +1392,22 @@ begin
   end;
 end;
 
+procedure TMainForm.ReleaseNotes1Click(Sender: TObject);
+begin
+  File_ShellExecute('open', 'http://store.yoyogames.com/downloads/gm4win/release-notes.html', '', False);
+end;
+
+procedure TMainForm.ClearList1Click(Sender: TObject);
+var
+  i: Integer;
+begin
+  for i := 7 downto 0 do
+    Preferences_DeleteRecentFile(i);
+end;
+
 procedure TMainForm.Exit1Click(Sender: TObject);
 begin
-  MainForm.Close;
+  Close;
 end;
 
 procedure TMainForm.Edit1Click(Sender: TObject);
@@ -912,6 +1418,8 @@ begin
   MenuSep4.Visible := pref_advanced;
   FindResource1.Visible := pref_advanced;
   MenuSep6.Visible := pref_advanced;
+  ExpandResourceTree1.Visible := pref_advanced;
+  CollapseResourceTree1.Visible := pref_advanced;
 
   Add3.Caption := Add1.Caption;
   Add3.Enabled := Add1.Enabled and (ResourceTree.Selected <> nil);
@@ -934,12 +1442,15 @@ end;
 
 procedure TMainForm.ResourceMenuPopup(Sender: TObject);
 begin
+  if ResourceTree.Selected <> nil then
+    Export1.Visible := (ResourceTree_Kind(ResourceTree.Selected) = 7)
+  else
+    Export1.Visible := False;
+  N16.Visible := Export1.Visible;
   AddGroup1.Visible := pref_advanced;
   MenuSep5.Visible := pref_advanced;
   Sort1.Visible := pref_advanced;
   MenuSep8.Visible := pref_advanced;
-  ExpandResourceTree1.Visible := pref_advanced;
-  CollapseResourceTree1.Visible := pref_advanced;
 end;
 
 procedure TMainForm.FindResource1Click(Sender: TObject);
@@ -947,6 +1458,8 @@ var
   nm: string;
   ind: Integer;
 begin
+  if not pref_advanced then
+    Exit;
   nm := '';
   if InputQuery('Finding a Resource', 'Resource name:', nm) then
   begin
@@ -1030,6 +1543,10 @@ begin
   AddFont1.Visible := pref_advanced;
   AddTimeLine1.Visible := pref_advanced;
   ChangeExtensionPackages1.Visible := pref_advanced;
+  N19.Visible := pref_advanced;
+  DefineConstants1.Visible := pref_advanced;
+  DefineTriggers1.Visible := pref_advanced;
+  IncludedFiles1.Visible := pref_advanced;
 end;
 
 procedure TMainForm.AddObject1Click(Sender: TObject);
@@ -1059,22 +1576,26 @@ end;
 
 procedure TMainForm.AddPath1Click(Sender: TObject);
 begin
-  ResourceTree_Properties(ResourceTree_Add(PathRoot, 3, 8));
+  if pref_advanced then
+    ResourceTree_Properties(ResourceTree_Add(PathRoot, 3, 8));
 end;
 
 procedure TMainForm.AddScript1Click(Sender: TObject);
 begin
-  ResourceTree_Properties(ResourceTree_Add(ScriptRoot, 3, 7));
+  if pref_advanced then
+    ResourceTree_Properties(ResourceTree_Add(ScriptRoot, 3, 7));
 end;
 
 procedure TMainForm.AddFont1Click(Sender: TObject);
 begin
-  ResourceTree_Properties(ResourceTree_Add(FontRoot, 3, 9));
+  if pref_advanced then
+    ResourceTree_Properties(ResourceTree_Add(FontRoot, 3, 9));
 end;
 
 procedure TMainForm.AddTimeLine1Click(Sender: TObject);
 begin
-  ResourceTree_Properties(ResourceTree_Add(TimeLineRoot, 3, 12));
+  if pref_advanced then
+    ResourceTree_Properties(ResourceTree_Add(TimeLineRoot, 3, 12));
 end;
 
 procedure TMainForm.ChangeGameOptions1Click(Sender: TObject);
@@ -1089,10 +1610,31 @@ end;
 
 procedure TMainForm.ChangeExtensionsBtnClick(Sender: TObject);
 begin
-  Extension_EditProperties;
+  if pref_advanced then
+    Extension_EditProperties;
+end;
+
+procedure TMainForm.DefineConstants1Click(Sender: TObject);
+begin
+  if pref_advanced then
+    Constant_EditProperties;
+end;
+
+procedure TMainForm.DefineTriggers1Click(Sender: TObject);
+begin
+  if pref_advanced then
+    Trigger_EditProperties(0);
+end;
+
+procedure TMainForm.IncludedFiles1Click(Sender: TObject);
+begin
+  if pref_advanced then
+    DataFile_ShowMainForm;
 end;
 
 procedure TMainForm.Scripts1Click(Sender: TObject);
+var
+  i: Integer;
 begin
   ExportScripts1.Caption := '&Export All Scripts...';
   if (ResourceTree.Selected <> nil) and (ResourceTree_Kind(ResourceTree.Selected) = 7) then
@@ -1102,6 +1644,10 @@ begin
       3: ExportScripts1.Caption := '&Export Selected Script...';
     end;
   end;
+  ExportScripts1.Enabled := False;
+  for i := 0 to Script_Number - 1 do
+    if Script_Exists(i) then
+      ExportScripts1.Enabled := True;
 end;
 
 procedure TMainForm.ImportScripts1Click(Sender: TObject);
@@ -1180,62 +1726,19 @@ end;
 
 procedure RunGame(debug: Boolean);
 var
-  hasroom, newsvis, helpvis: Boolean;
+  hasroom: Boolean;
   i: Integer;
-  fn, runnerdir: string;
 begin
+  if (MainForm = nil) or (not MainForm.Enabled) then
+    Exit;
   hasroom := False;
   for i := 0 to Room_Number - 1 do
     if Room_Exists(i) then
       hasroom := True;
-  if not hasroom then
-  begin
+  if hasroom then
+    CompileForm.Run(0, gamefilename, debug)
+  else
     ShowMessage('A game must have at least one room to run.');
-    Exit;
-  end;
-
-  newsvis := YYSound_IsWebViewVisible(GameMakerNews) <> 0;
-  fn := StandAlone_Create_Test(gamefilename, debug);
-  if fn <> '' then
-  begin
-    runnerdir := ExtractFilePath(Application.ExeName) + '../../../';
-    if runnerdir = '' then
-      runnerdir := ExtractFilePath(fn);
-    helpvis := False;
-    if pref_hidewait then
-    begin
-      MainForm.Hide;
-      helpvis := HelpForm.Visible;
-      HelpForm.Hide;
-      YYSound_HideWebView(GameMakerNews);
-    end;
-
-    {$IFDEF DARWIN}
-    if not File_ShellExecute(fn + '/Contents/MacOS/YoYo70',
-      '-YYDir "' + ExtractFilePath(gamefilename) + '"', '', pref_hidewait) then
-      ShowMessage('Failed to run the game :' + fn);
-    if pref_hidewait then
-      File_ShellExecute('rm', '-rf "' + fn + '"', '', True);
-    {$ELSE}
-    if not File_ShellExecute(fn,
-      '-YYDir "' + ExtractFilePath(gamefilename) + '"',
-      ExtractFilePath(gamefilename), pref_hidewait) then
-      ShowMessage('Failed to run the game :' + fn);
-    if pref_hidewait then
-      DeleteFile(fn);
-    {$ENDIF}
-
-    if pref_hidewait then
-    begin
-      MainForm.Show;
-      if helpvis then
-        HelpForm.Show;
-      if newsvis then
-        YYSound_ShowWebView(GameMakerNews)
-      else
-        YYSound_HideWebView(GameMakerNews);
-    end;
-  end;
 end;
 
 procedure TMainForm.Run1Click(Sender: TObject);
@@ -1250,14 +1753,27 @@ end;
 
 procedure TMainForm.Cascade1Click(Sender: TObject);
 begin
+  Cascade;
 end;
 
 procedure TMainForm.ArrangeIcons1Click(Sender: TObject);
 begin
+  ArrangeIcons;
 end;
 
 procedure TMainForm.CloseAll1Click(Sender: TObject);
+var
+  i: Integer;
 begin
+  closingall := True;
+  try
+    for i := MDIChildCount - 1 downto 0 do
+      MDIChildren[i].Close;
+    if HelpForm <> nil then
+      HelpForm.Hide;
+  finally
+    closingall := False;
+  end;
 end;
 
 procedure TMainForm.Contents1Click(Sender: TObject);
@@ -1265,75 +1781,156 @@ begin
   HTML_HELP_CONTENTS;
 end;
 
-procedure TMainForm.OnlineHelpMenuClick(Sender: TObject);
-begin
-  File_ShellExecute('open', 'http://wiki.yoyogames.com/index.php/Main_Page', '', False);
-end;
-
-procedure TMainForm.Book1Click(Sender: TObject);
-begin
-  File_ShellExecute('open', 'http://book.gamemaker.nl/', '', False);
-end;
-
-procedure TMainForm.Window1Click(Sender: TObject);
+procedure TMainForm.TutorialMenuClick(Sender: TObject);
 var
-  i: Integer;
-  mi: TMenuItem;
+  s: string;
 begin
-  Window1.Clear;
-  for i := 0 to Screen.FormCount - 1 do
-  begin
-    if Screen.Forms[i].Visible then
-    begin
-      mi := TMenuItem.Create(Window1);
-      mi.Caption := Screen.Forms[i].Caption;
-      mi.Tag := i;
-      mi.OnClick := WindowMenuItemClick;
-      if Screen.Forms[i].Active then
-        mi.Checked := True;
-      Window1.Add(mi);
-    end;
-  end;
+  s := TMenuItem(Sender).Caption;
+  if (Length(s) > 0) and (s[1] = '&') then
+    Delete(s, 1, 1);
+  TutorialShow(s);
 end;
 
-procedure TMainForm.WindowMenuItemClick(Sender: TObject);
-var
-  idx: Integer;
+procedure TMainForm.TutorialPanelResize(Sender: TObject);
 begin
-  idx := TMenuItem(Sender).Tag;
-  if (idx >= 0) and (idx < Screen.FormCount) then
-    Screen.Forms[idx].BringToFront;
+  TutorialPanel.Width := 260;
+  ShowCheck.Top := TutorialPanel.Height - ShowCheck.Height - 4;
+  TutorialsList.Top := ShowCheck.Top - TutorialsList.Height - 4;
+  TutorialsLabel.Top := ShowCheck.Top - TutorialsLabel.Height - 8;
+  PreviousBtn.Top := TutorialsList.Top - PreviousBtn.Height - 4;
+  NextBtn.Top := PreviousBtn.Top;
+  CancelBtn.Top := PreviousBtn.Top;
+  TutorialBrowser.Left := 4;
+  TutorialBrowser.Top := 4;
+  TutorialBrowser.Width := TutorialPanel.Width - 8;
+  TutorialBrowser.Height := PreviousBtn.Top - TutorialBrowser.Top - 8;
+end;
+
+procedure TMainForm.PreviousBtnClick(Sender: TObject);
+begin
+  TutorialShowPage(tutorialpage - 1);
+end;
+
+procedure TMainForm.NextBtnClick(Sender: TObject);
+begin
+  TutorialShowPage(tutorialpage + 1);
+end;
+
+procedure TMainForm.CancelBtnClick(Sender: TObject);
+begin
+  TutorialPanel.Visible := False;
+end;
+
+procedure TMainForm.ShowCheckClick(Sender: TObject);
+begin
+  pref_tutorial := ShowCheck.Checked;
+end;
+
+procedure TMainForm.TutorialsListClick(Sender: TObject);
+begin
+  if TutorialsList.ItemIndex >= 0 then
+    TutorialShow(TutorialsList.Items[TutorialsList.ItemIndex]);
 end;
 
 procedure TMainForm.ExtensionsMenuClick(Sender: TObject);
 var
   fn: string;
 begin
-  {$IFDEF DARWIN}
-  fn := ExtractFilePath(Application.ExeName) + '../Resources/extensions/' +
-        Extension_HelpFile(TMenuItem(Sender).Tag);
-  {$ELSE}
   fn := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator +
         Extension_HelpFile(TMenuItem(Sender).Tag);
-  {$ENDIF}
   if not FileExists(fn) then
     fn := Extension_Directory + Extension_HelpFile(TMenuItem(Sender).Tag);
   File_ShellExecute('open', fn, '', False);
 end;
 
-procedure TMainForm.Registration1Click(Sender: TObject);
+procedure TMainForm.Upgrade1Click(Sender: TObject);
 begin
-  Pro_Show;
+  if not Pro_Check then
+  begin
+    if MakerLiteNag <> nil then
+      MakerLiteNag.Show;
+  end;
+end;
+
+procedure TMainForm.Activation1Click(Sender: TObject);
+var
+  notpro: Boolean;
+begin
+  if not Pro_Check then
+  begin
+    Pro_Upgrade;
+    notpro := not Pro_Check;
+    RegistrationBtn.Visible := notpro;
+    Upgrade1.Visible := notpro;
+    N18.Visible := Upgrade1.Visible or LCfile.Visible;
+  end;
+end;
+
+procedure TMainForm.News1Click(Sender: TObject);
+begin
+  News_Show(True);
+end;
+
+procedure TMainForm.MoreTutorials1Click(Sender: TObject);
+begin
+  File_ShellExecute('open', 'http://gm.yoyogames.com/tutorials.php', '', False);
 end;
 
 procedure TMainForm.Website1Click(Sender: TObject);
 begin
-  File_ShellExecute('open', 'http://www.yoyogames.com/', '', False);
+  File_ShellExecute('open', 'http://gm.yoyogames.com/website.php', '', False);
 end;
 
 procedure TMainForm.Forum1Click(Sender: TObject);
 begin
-  File_ShellExecute('open', 'http://gmc.yoyogames.com/', '', False);
+  File_ShellExecute('open', 'http://gm.yoyogames.com/forum.php', '', False);
+end;
+
+procedure TMainForm.Wiki1Click(Sender: TObject);
+begin
+  File_ShellExecute('open', 'http://gm.yoyogames.com/wiki.php', '', False);
+end;
+
+procedure TMainForm.ReportaBug1Click(Sender: TObject);
+begin
+  File_ShellExecute('open',
+    'http://bugs.yoyogames.com/set_project.php?project_id=14&view_all_bug_page.php',
+    '', False);
+end;
+
+procedure TMainForm.LCfileClick(Sender: TObject);
+var
+  dlg: TOpenDialog;
+  fn: string;
+  reg: TRegistry;
+begin
+  fn := '';
+  dlg := TOpenDialog.Create(nil);
+  try
+    dlg.InitialDir := GetCurrentDir;
+    dlg.Options := [ofFileMustExist];
+    dlg.Filter := 'Please select the license verification file|*.yoyo';
+    dlg.FilterIndex := 2;
+    if dlg.Execute then
+      fn := dlg.FileName;
+  finally
+    dlg.Free;
+  end;
+  if fn <> '' then
+  begin
+    reg := TRegistry.Create;
+    try
+      reg.RootKey := HKEY_CURRENT_USER;
+      if reg.OpenKey('\Software\Game Maker', True) then
+      begin
+        reg.WriteString('lfile', fn);
+        reg.CloseKey;
+      end;
+    finally
+      reg.Free;
+    end;
+    ShowMessage('For these settings to take effect, you must restart GameMaker');
+  end;
 end;
 
 procedure TMainForm.AboutGameMaker1Click(Sender: TObject);
@@ -1341,16 +1938,41 @@ begin
   AboutDialog.ShowModal;
 end;
 
+procedure TMainForm.t1Timer(Sender: TObject);
+begin
+  t1.Interval := Random(600000) + 231614;
+end;
+
+procedure TMainForm.A4(Sender: TObject);
+begin
+  t2.Interval := Random(600000) + 141614;
+end;
+
+procedure TMainForm.aa4Timer(Sender: TObject);
+begin
+  aa4.Interval := Random(600000) + 89614;
+end;
+
 procedure TMainForm.ResourceTreeExpanded(Sender: TObject; Node: TTreeNode);
 begin
   ResourceTree.Selected := Node;
-  ResourceTree.Repaint;
 end;
 
 procedure TMainForm.ResourceTreeCollapsed(Sender: TObject; Node: TTreeNode);
 begin
   ResourceTree.Selected := Node;
-  ResourceTree.Repaint;
+end;
+
+procedure TMainForm.ResourceTreeKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+  resourcetree_modkey := (ssCtrl in Shift) or (ssAlt in Shift);
+end;
+
+procedure TMainForm.ResourceTreeKeyUp(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+  resourcetree_modkey := (ssCtrl in Shift) or (ssAlt in Shift);
 end;
 
 procedure TMainForm.ResourceTreeDblClick(Sender: TObject);
@@ -1364,6 +1986,9 @@ var
   rtype, rkind: Integer;
   actstr: string;
 begin
+  if ResourceTree.Selected = nil then
+    Exit;
+
   rtype := ResourceTree_Type(ResourceTree.Selected);
   rkind := ResourceTree_Kind(ResourceTree.Selected);
 
@@ -1376,6 +2001,7 @@ begin
   Sort1.Enabled := ((rtype = 1) or (rtype = 2)) and (rkind <> 10) and (rkind <> 11) and (rkind <> 13);
 
   Export1.Visible := (rkind = 7);
+  N16.Visible := Export1.Visible;
   if rtype = 1 then
     Export1.Caption := 'Export All Scripts...'
   else if rtype = 2 then
@@ -1447,7 +2073,7 @@ procedure TMainForm.AddGroup1Click(Sender: TObject);
 var
   rkind: Integer;
 begin
-  if ResourceTree.Selected <> nil then
+  if pref_advanced and (ResourceTree.Selected <> nil) then
   begin
     rkind := ResourceTree_Kind(ResourceTree.Selected);
     ResourceTree_Add(ResourceTree.Selected, 2, rkind);
@@ -1485,9 +2111,31 @@ begin
 end;
 
 procedure TMainForm.Rename1Click(Sender: TObject);
+{$IFDEF WINDOWS}
+var
+  KeyState: TKeyboardState;
+{$ENDIF}
 begin
-  if ResourceTree.Selected <> nil then
-    ResourceTree.Selected.EditText;
+  {$IFDEF WINDOWS}
+  if GetKeyboardState(KeyState) then
+  begin
+    if ((KeyState[Ord('R')] and $80) <> 0) and
+       (((KeyState[VK_LCONTROL] and $80) <> 0) or ((KeyState[VK_RCONTROL] and $80) <> 0)) then
+    begin
+      FindResource1Click(Sender);
+      Exit;
+    end;
+  end;
+  {$ENDIF}
+  if (ResourceTree.Selected <> nil) and (ResourceTree.Selected.Level > 0) then
+  begin
+    FAllowTreeRename := True;
+    try
+      ResourceTree.Selected.EditText;
+    finally
+      FAllowTreeRename := False;
+    end;
+  end;
 end;
 
 procedure TMainForm.Properties1Click(Sender: TObject);
@@ -1499,7 +2147,8 @@ end;
 procedure TMainForm.ResourceTreeEditing(Sender: TObject; Node: TTreeNode;
   var AllowEdit: Boolean);
 begin
-  AllowEdit := ResourceTree.Selected.Level > 0;
+  AllowEdit := FAllowTreeRename and (not resourcetree_modkey) and
+    (Node <> nil) and (Node.Level > 0);
 end;
 
 procedure TMainForm.ResourceTreeEdited(Sender: TObject; Node: TTreeNode;
@@ -1523,36 +2172,47 @@ var
 begin
   Accept := False;
   if dragnode = nil then
+  begin
+    ResourceTree.EndDrag(False);
     Exit;
-  if Source is TTreeView then
+  end;
+  if Source = ResourceTree then
   begin
     node := ResourceTree.GetNodeAt(X, Y);
     if node <> nil then
-    begin
-      if (dragnode = node) or (ResourceTree_Kind(dragnode) <> ResourceTree_Kind(node)) then
-        Accept := False
-      else
-        Accept := True;
-    end;
+      Accept := (node <> dragnode) and (ResourceTree_Kind(dragnode) = ResourceTree_Kind(node));
   end;
 end;
 
 procedure TMainForm.ResourceTreeDragDrop(Sender, Source: TObject; X, Y: Integer);
 var
-  node: TTreeNode;
+  node, nextSib: TTreeNode;
+  r: TRect;
 begin
   node := ResourceTree.GetNodeAt(X, Y);
   if (node <> nil) and (dragnode <> nil) and (dragnode <> node) then
   begin
+    if node.HasAsParent(dragnode) then
+      Exit;
     case ResourceTree_Type(node) of
       1:
-        dragnode.MoveTo(node, naAddChild);
+        dragnode.MoveTo(node, naAddChildFirst);
       2:
-        if not node.HasAsParent(dragnode) then
-          dragnode.MoveTo(node, naAddChild);
+        dragnode.MoveTo(node, naAddChild);
       3:
-        if not node.HasAsParent(dragnode) then
-          dragnode.MoveTo(node, naInsert);
+        begin
+          r := node.DisplayRect(False);
+          if Y >= (r.Top + r.Bottom) div 2 then
+          begin
+            nextSib := node.GetNextSibling;
+            if nextSib <> nil then
+              dragnode.MoveTo(nextSib, naInsert)
+            else
+              dragnode.MoveTo(node, naAdd);
+          end
+          else
+            dragnode.MoveTo(node, naInsert);
+        end;
     end;
     ResourceTree_Changed := True;
   end;
@@ -1563,9 +2223,11 @@ procedure TMainForm.ResourceTreeCustomDrawItem(Sender: TCustomTreeView;
 var
   rtype, rkind, rindex, img: Integer;
   nm: string;
-  r: TRect;
 begin
-  DefaultDraw := False;
+  DefaultDraw := True;
+  if Node = nil then
+    Exit;
+
   rtype := ResourceTree_Type(Node);
   rkind := ResourceTree_Kind(Node);
   rindex := ResourceTree_Index(Node);
@@ -1575,6 +2237,13 @@ begin
     ResourceTree.Canvas.Font.Style := [fsBold]
   else
     ResourceTree.Canvas.Font.Style := [];
+
+  if img < 0 then
+    img := 0;
+  if img <> Node.ImageIndex then
+    Node.ImageIndex := img;
+  if img <> Node.SelectedIndex then
+    Node.SelectedIndex := img;
 
   if (rtype = 3) and (rkind <> 10) and (rkind <> 11) and (rkind <> 13) then
   begin
@@ -1588,72 +2257,114 @@ begin
       8:  nm := Path_Name(rindex);
       9:  nm := Font_Name(rindex);
       12: nm := TimeLine_Name(rindex);
-      else nm := Node.Text;
+    else
+      nm := Node.Text;
     end;
     if nm <> Node.Text then
       Node.Text := nm;
   end;
+end;
 
-  {$IFDEF DARWIN}
-  if cdsSelected in State then
-  begin
-    ResourceTree.Canvas.Brush.Color := clHighlight;
-    r := Node.DisplayRect(True);
-    ResourceTree.Canvas.FillRect(r);
-  end;
-  {$ELSE}
-  r := Node.DisplayRect(False);
-  if cdsSelected in State then
-  begin
-    ResourceTree.Canvas.Brush.Color := clHighlight;
-    ResourceTree.Canvas.Font.Color := clHighlightText;
-    ResourceTree.Canvas.FillRect(Node.DisplayRect(True));
-  end
+const
+  crTreeHand = 100;
+
+procedure TMainForm.ResourceTreeMouseMove(Sender: TObject; Shift: TShiftState;
+  X, Y: Integer);
+var
+  nd: TTreeNode;
+begin
+  if Screen.Cursors[crTreeHand] = 0 then
+    Screen.Cursors[crTreeHand] := Screen.Cursors[crHandPoint];
+  nd := ResourceTree.GetNodeAt(X, Y);
+  if nd <> nil then
+    ResourceTree.Cursor := crTreeHand
   else
+    ResourceTree.Cursor := crDefault;
+  if nd <> FHotNode then
   begin
-    ResourceTree.Canvas.Brush.Color := clWindow;
-    ResourceTree.Canvas.Font.Color := clWindowText;
-    ResourceTree.Canvas.FillRect(r);
+    FHotNode := nd;
+    ResourceTree.Invalidate;
   end;
-  {$ENDIF}
+end;
 
-  r := Node.DisplayRect(False);
-  r.Left := r.Left + ResourceTree.Indent * Node.Level;
-
-  if Node.HasChildren then
+procedure TMainForm.ResourceTreeMouseLeave(Sender: TObject);
+begin
+  ResourceTree.Cursor := crDefault;
+  if FHotNode <> nil then
   begin
-    ResourceTree.Canvas.Brush.Color := {$IFDEF DARWIN}clHighlight{$ELSE}clWindow{$ENDIF};
-    ResourceTree.Canvas.Pen.Color := clBlack;
-    ResourceTree.Canvas.Rectangle(r.Left + 4, r.Top + 4, r.Left + 13, r.Top + 13);
-    if Node.Expanded then
+    FHotNode := nil;
+    ResourceTree.Invalidate;
+  end;
+end;
+
+procedure TMainForm.ResourceTreeAdvancedCustomDrawItem(Sender: TCustomTreeView;
+  Node: TTreeNode; State: TCustomDrawState; Stage: TCustomDrawStage;
+  var PaintImages, DefaultDraw: Boolean);
+var
+  rtype, iconX, iconY: Integer;
+  tr, hotRect: TRect;
+  Details: TThemedElementDetails;
+begin
+  DefaultDraw := True;
+  if Node = nil then
+    Exit;
+
+  if Stage = cdPrePaint then
+  begin
+    ResourceTreeCustomDrawItem(Sender, Node, State, DefaultDraw);
+    if Node.ImageIndex <= 0 then
+      PaintImages := False;
+    Exit;
+  end;
+
+  if (Stage = cdPostPaint) and (Node = FHotNode) and
+     (not (cdsSelected in State)) and (not ResourceTree.IsEditing) then
+  begin
+    rtype := ResourceTree_Type(Node);
+    if rtype = 1 then
+      ResourceTree.Canvas.Font.Style := [fsBold]
+    else
+      ResourceTree.Canvas.Font.Style := [];
+    ResourceTree.Canvas.Font.Color := clWindowText;
+
+    tr := Node.DisplayRect(True);
+    iconX := Node.DisplayIconLeft;
+    if (ResourceTree.Images <> nil) and (Node.ImageIndex >= 0) and (iconX < tr.Left) then
+      hotRect := Types.Rect(iconX - 1, tr.Top, tr.Right + 2, tr.Bottom)
+    else
+      hotRect := Types.Rect(tr.Left - 1, tr.Top, tr.Right + 2, tr.Bottom);
+
+    ResourceTree.Canvas.Brush.Style := bsSolid;
+    ResourceTree.Canvas.Brush.Color := ResourceTree.Color;
+    ResourceTree.Canvas.FillRect(hotRect);
+
+    if ThemeServices.ThemesEnabled then
     begin
-      ResourceTree.Canvas.Pen.Color := clRed;
-      ResourceTree.Canvas.Line(r.Left + 5, r.Top + 8, r.Left + 12, r.Top + 8);
+      Details := ThemeServices.GetElementDetails(ttItemHot);
+      ThemeServices.DrawElement(ResourceTree.Canvas.Handle, Details, hotRect, nil);
     end
     else
     begin
-      ResourceTree.Canvas.Pen.Color := clGreen;
-      ResourceTree.Canvas.Line(r.Left + 5, r.Top + 8, r.Left + 12, r.Top + 8);
-      ResourceTree.Canvas.Line(r.Left + 8, r.Top + 5, r.Left + 8, r.Top + 12);
+      ResourceTree.Canvas.Brush.Color := $FFF3E5;
+      ResourceTree.Canvas.Pen.Color := $FFE8CC;
+      ResourceTree.Canvas.Rectangle(hotRect);
     end;
-  end
-  else
-  begin
-    ResourceTree.Canvas.Brush.Color := {$IFDEF DARWIN}clHighlight{$ELSE}clWindow{$ENDIF};
-    ResourceTree.Canvas.Pen.Color := clGray;
-    ResourceTree.Canvas.Rectangle(r.Left + 4, r.Top + 4, r.Left + 13, r.Top + 13);
-  end;
 
-  r.Left := r.Left + ResourceTree.Indent;
-  ResourceTree.Images.Draw(ResourceTree.Canvas, r.Left, r.Top, img, True);
-  r.Left := r.Left + ResourceTree.Images.Width;
-  {$IFNDEF DARWIN}
-  ResourceTree.Canvas.Brush.Style := bsClear;
-  {$ENDIF}
-  ResourceTree.Canvas.TextOut(r.Left + 2, r.Top + 2, Node.Text);
-  {$IFNDEF DARWIN}
-  ResourceTree.Canvas.Brush.Style := bsSolid;
-  {$ENDIF}
+    if (ResourceTree.Images <> nil) and (Node.ImageIndex > 0) and
+       (Node.ImageIndex < ResourceTree.Images.Count) then
+    begin
+      iconY := tr.Top + (tr.Bottom - tr.Top - ResourceTree.Images.Height) div 2;
+      ResourceTree.Images.Draw(ResourceTree.Canvas, iconX + 1, iconY, Node.ImageIndex);
+    end;
+
+    if Node.Text <> '' then
+    begin
+      Inc(tr.Left, 2);
+      ResourceTree.Canvas.Brush.Style := bsClear;
+      LCLIntf.DrawText(ResourceTree.Canvas.Handle, PChar(Node.Text), Length(Node.Text),
+        tr, DT_LEFT or DT_VCENTER or DT_SINGLELINE or DT_NOPREFIX);
+    end;
+  end;
 end;
 
 end.

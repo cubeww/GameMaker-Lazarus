@@ -1,0 +1,78 @@
+object RegisterForm: TRegisterForm
+  Left = 0
+  Top = 0
+  Caption = 'Registration...'
+  ClientHeight = 179
+  ClientWidth = 635
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  object LicenseKeyLabel: TLabel
+    Left = 8
+    Top = 51
+    Width = 87
+    Height = 18
+    Caption = 'License Key'
+    Font.Color = clWindowText
+    Font.Height = -15
+    Font.Name = 'Arial'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object EmailLabel: TLabel
+    Left = 8
+    Top = 99
+    Width = 99
+    Height = 18
+    Caption = 'Email Address'
+    Font.Color = clWindowText
+    Font.Height = -15
+    Font.Name = 'Arial'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object Label1: TLabel
+    Left = 8
+    Top = 8
+    Width = 407
+    Height = 26
+    Caption = 'Please enter the License Key and the Email Address that the License Key was sent to'#13#10'You will be sent this after you have successfully bought Game Maker.'
+  end
+  object LicenseEdit: TEdit
+    Left = 144
+    Top = 51
+    Width = 467
+    Height = 21
+    Hint = 'Enter License Key sent to you via email when you purchased Game Maker'
+    TabOrder = 0
+  end
+  object EmailEdit: TEdit
+    Left = 144
+    Top = 99
+    Width = 467
+    Height = 21
+    Hint = 'Enter the email address to which the license key was sent'
+    TabOrder = 1
+  end
+  object OKButton: TButton
+    Left = 424
+    Top = 136
+    Width = 75
+    Height = 25
+    Caption = 'OK'
+    Default = True
+    TabOrder = 2
+    OnClick = OKButtonClick
+  end
+  object CancelButton: TButton
+    Left = 536
+    Top = 136
+    Width = 75
+    Height = 25
+    Caption = 'Cancel'
+    TabOrder = 3
+    OnClick = CancelButtonClick
+  end
+end

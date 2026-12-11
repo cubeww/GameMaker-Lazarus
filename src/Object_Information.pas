@@ -6,11 +6,10 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ComCtrls, StdCtrls,
-  ExtCtrls, PrintersDlgs;
+  ExtCtrls, PrintersDlgs, RichMemo;
 
 type
   TObjectInformationForm = class(TForm)
-    TextObj: TMemo;
     ToolBar: TToolBar;
     OKBtn: TToolButton;
     ToolButton2: TToolButton;
@@ -20,6 +19,7 @@ type
     ToolButton3: TToolButton;
     SaveDialog1: TSaveDialog;
     RefreshTimer: TTimer;
+    TextObj: TRichMemo;
     procedure OKBtnClick(Sender: TObject);
     procedure PrintBtnClick(Sender: TObject);
     procedure SaveBtnClick(Sender: TObject);
@@ -33,7 +33,7 @@ type
   end;
 
 var
-  ObjectInformationForm: TObjectInformationForm;
+  ObjectInformationForm: TObjectInformationForm = nil;
 
 procedure Object_ShowInformation(ind: Integer);
 procedure Object_ShowAllInformation;
@@ -41,6 +41,7 @@ procedure Object_ShowAllInformation;
 implementation
 
 uses
+  Printers,
   Maker_Form, Maker_Images,
   Object_Class, Object_Main, Sprite_Main,
   Event_Class, Event_Name,
@@ -50,8 +51,9 @@ uses
 
 var
   theindex: Integer = -1;
+  htmltext: string = '';
 
-function BoolToStr(b: Boolean): string;
+function BoolToStrLower(b: Boolean): string;
 begin
   if b then
     Result := 'true'
@@ -59,12 +61,19 @@ begin
     Result := 'false';
 end;
 
+function EscapeHtml(const s: string): string;
+begin
+  Result := StringReplace(s, '&', '&amp;', [rfReplaceAll]);
+  Result := StringReplace(Result, '<', '&lt;', [rfReplaceAll]);
+  Result := StringReplace(Result, '>', '&gt;', [rfReplaceAll]);
+end;
+
 procedure AddEventInformation(obj: CObject; evtype, evnumb: Integer);
 var
   indent, i, j: Integer;
   prevq: Boolean;
   ev: CEvent;
-  str: string;
+  str, prefix: string;
 begin
   indent := 0;
   prevq := False;
@@ -79,12 +88,14 @@ begin
       Dec(indent)
     else
     begin
-      str := Action_HintText(ev.actions[i]);
+      str := Action_HintTextFull(ev.actions[i]);
+      prefix := '';
       for j := 1 to indent do
-        str := '      ' + str;
+        prefix := prefix + '      ';
       if prevq then
-        str := '      ' + str;
-      ObjectInformationForm.TextObj.Lines.Add(str);
+        prefix := prefix + '      ';
+      ObjectInformationForm.TextObj.Lines.Add(prefix + str);
+      htmltext := htmltext + '<pre>' + EscapeHtml(prefix + str) + '</pre>';
     end;
     prevq := False;
     if (ev.actions[i].kind = ACT_ELSE) or
@@ -98,38 +109,62 @@ procedure CreateInformation(ind: Integer);
 var
   obj: CObject;
   i, j: Integer;
+  sprName, parName, maskName, evName: string;
 begin
   obj := Object_Data(ind);
   if obj = nil then
     Exit;
   with ObjectInformationForm.TextObj do
   begin
-    Lines.Add('');
+    Lines.Add('Information about object: ' + Object_Name(ind));
+    htmltext := htmltext + '<b>Information about object: ' +
+      EscapeHtml(Object_Name(ind)) + '</b><br>';
+
     if obj.sprite_index >= 0 then
-      Lines.Add('Sprite: ' + Sprite_Name(obj.sprite_index))
+      sprName := Sprite_Name(obj.sprite_index)
     else
-      Lines.Add('Sprite: <no sprite>');
-    Lines.Add('Solid: ' + BoolToStr(obj.solid));
-    Lines.Add('Visible: ' + BoolToStr(obj.visible));
+      sprName := '<no sprite>';
+    Lines.Add('Sprite: ' + sprName);
+    htmltext := htmltext + 'Sprite: ' + EscapeHtml(sprName) + '<br>';
+
+    Lines.Add('Solid: ' + BoolToStrLower(obj.solid));
+    htmltext := htmltext + 'Solid: ' + BoolToStrLower(obj.solid) + '<br>';
+
+    Lines.Add('Visible: ' + BoolToStrLower(obj.visible));
+    htmltext := htmltext + 'Visible: ' + BoolToStrLower(obj.visible) + '<br>';
+
     Lines.Add('Depth: ' + IntToStr(obj.depth));
-    Lines.Add('Persistent: ' + BoolToStr(obj.persistent));
+    htmltext := htmltext + 'Depth: ' + IntToStr(obj.depth) + '<br>';
+
+    Lines.Add('Persistent: ' + BoolToStrLower(obj.persistent));
+    htmltext := htmltext + 'Persistent: ' + BoolToStrLower(obj.persistent) + '<br>';
+
     if obj.parent >= 0 then
-      Lines.Add('Parent: ' + Object_Name(obj.parent))
+      parName := Object_Name(obj.parent)
     else
-      Lines.Add('Parent: <no parent>');
+      parName := '<no parent>';
+    Lines.Add('Parent: ' + parName);
+    htmltext := htmltext + 'Parent: ' + EscapeHtml(parName) + '<br>';
+
     if obj.mask >= 0 then
-      Lines.Add('Mask: ' + Sprite_Name(obj.mask))
+      maskName := Sprite_Name(obj.mask)
     else
-      Lines.Add('Mask: <same as sprite>');
-    for i := 0 to 10 do
+      maskName := '<same as sprite>';
+    Lines.Add('Mask: ' + maskName);
+    htmltext := htmltext + 'Mask: ' + EscapeHtml(maskName) + '<br><br>';
+
+    for i := 0 to EV_NUMBER - 1 do
     begin
       for j := 0 to 5000 do
       begin
         if obj.EventExistsDirect(i, j) then
         begin
+          evName := Get_Event_Name(i, j);
           Lines.Add('');
-          Lines.Add(Get_Event_Name(i, j) + ':');
+          Lines.Add(evName + ':');
+          htmltext := htmltext + '<br>' + EscapeHtml(evName) + ':<br>';
           AddEventInformation(obj, i, j);
+          htmltext := htmltext + '<br>';
         end;
       end;
     end;
@@ -141,10 +176,18 @@ procedure Object_ShowInformation(ind: Integer);
 begin
   if ObjectInformationForm = nil then
     ObjectInformationForm := TObjectInformationForm.Create(nil);
-  MainForm.CorrectMDIPosition(ObjectInformationForm);
+  if MainForm <> nil then
+    MainForm.CorrectMDIPosition(ObjectInformationForm);
   ObjectInformationForm.ActiveControl := nil;
-  ObjectInformationForm.TextObj.Lines.Clear;
-  CreateInformation(ind);
+  ObjectInformationForm.TextObj.Lines.BeginUpdate;
+  try
+    ObjectInformationForm.TextObj.Lines.Clear;
+    htmltext := '<html><body>';
+    CreateInformation(ind);
+    htmltext := htmltext + '</body></html>';
+  finally
+    ObjectInformationForm.TextObj.Lines.EndUpdate;
+  end;
   ObjectInformationForm.Caption := 'Information about: ' + Object_Name(ind);
   ObjectInformationForm.BringToFront;
   ObjectInformationForm.Show;
@@ -156,16 +199,31 @@ var
 begin
   if ObjectInformationForm = nil then
     ObjectInformationForm := TObjectInformationForm.Create(nil);
+  if MainForm <> nil then
+    MainForm.CorrectMDIPosition(ObjectInformationForm);
   ObjectInformationForm.ActiveControl := nil;
-  ObjectInformationForm.TextObj.Lines.Clear;
-  for i := 0 to Object_Number - 1 do
-  begin
-    if Object_Exists(i) then
+  ObjectInformationForm.TextObj.Lines.BeginUpdate;
+  try
+    ObjectInformationForm.TextObj.Lines.Clear;
+    htmltext := '<html><body>';
+    if Object_Number = 0 then
     begin
-      CreateInformation(i);
-      ObjectInformationForm.TextObj.Lines.Append('______________________________________________________');
-      ObjectInformationForm.TextObj.Lines.Append('');
+      ObjectInformationForm.TextObj.Lines.Add('No objects defined.');
+      htmltext := htmltext + 'No objects defined.<br>';
     end;
+    for i := 0 to Object_Number - 1 do
+    begin
+      if Object_Exists(i) then
+      begin
+        CreateInformation(i);
+        ObjectInformationForm.TextObj.Lines.Add('______________________________________________________');
+        ObjectInformationForm.TextObj.Lines.Add('');
+        htmltext := htmltext + '<hr><br>';
+      end;
+    end;
+    htmltext := htmltext + '</body></html>';
+  finally
+    ObjectInformationForm.TextObj.Lines.EndUpdate;
   end;
   theindex := -1;
   ObjectInformationForm.Caption := 'Information about all Objects';
@@ -179,14 +237,57 @@ begin
 end;
 
 procedure TObjectInformationForm.PrintBtnClick(Sender: TObject);
+var
+  i, y, lineH, margin: Integer;
 begin
-  PrintDialog1.Execute;
+  if PrintDialog1.Execute then
+  begin
+    Printer.Title := Caption;
+    Printer.BeginDoc;
+    try
+      Printer.Canvas.Font.Assign(TextObj.Font);
+      lineH := Printer.Canvas.TextHeight('Ag') + 4;
+      if lineH <= 0 then
+        lineH := 20;
+      margin := 100;
+      y := margin;
+      for i := 0 to TextObj.Lines.Count - 1 do
+      begin
+        if y + lineH > Printer.PageHeight - margin then
+        begin
+          Printer.NewPage;
+          y := margin;
+        end;
+        Printer.Canvas.TextOut(margin, y, TextObj.Lines[i]);
+        Inc(y, lineH);
+      end;
+    finally
+      Printer.EndDoc;
+    end;
+  end;
 end;
 
 procedure TObjectInformationForm.SaveBtnClick(Sender: TObject);
+var
+  fs: TFileStream;
+  ext: string;
 begin
   if SaveDialog1.Execute then
-    TextObj.Lines.SaveToFile(SaveDialog1.FileName);
+  begin
+    ext := LowerCase(ExtractFileExt(SaveDialog1.FileName));
+    if (ext = '.html') or (ext = '.htm') then
+    begin
+      fs := TFileStream.Create(SaveDialog1.FileName, fmCreate);
+      try
+        if Length(htmltext) > 0 then
+          fs.WriteBuffer(htmltext[1], Length(htmltext));
+      finally
+        fs.Free;
+      end;
+    end
+    else
+      TextObj.Lines.SaveToFile(SaveDialog1.FileName);
+  end;
 end;
 
 procedure TObjectInformationForm.FormActivate(Sender: TObject);

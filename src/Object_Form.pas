@@ -6,13 +6,13 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ExtCtrls, ComCtrls, Menus, Buttons, Spin, LCLType,
-  Object_Class, Event_Class;
+  ExtCtrls, ComCtrls, Menus, Buttons, LCLType,
+  MOcomponents, Object_Class, Event_Class;
 
 type
   TObjectForm = class(TForm)
     Panel1: TPanel;
-    OKBtn: TButton;
+    OKBtn: TBitBtn;
     ActionPanel: TPanel;
     ActionList: TListBox;
     ListMenu: TPopupMenu;
@@ -41,7 +41,6 @@ type
     ChangeEvent1: TMenuItem;
     ActionPages: TPageControl;
     SolidCheck: TCheckBox;
-    DepthValue: TSpinEdit;
     VisibleCheck: TCheckBox;
     AdvancedPanel: TPanel;
     ParentMenu: TSpeedButton;
@@ -49,10 +48,11 @@ type
     Label1: TLabel;
     Label6: TLabel;
     Label7: TLabel;
+    DepthValue: TValueEdit;
     ParentName: TPanel;
     PersistentCheck: TCheckBox;
     MaskName: TPanel;
-    ShowInformationBtn: TButton;
+    ShowInformationBtn: TBitBtn;
     GroupBox1: TGroupBox;
     SpriteMenu: TSpeedButton;
     SpriteName: TPanel;
@@ -60,9 +60,9 @@ type
     NewSpriteBtn: TButton;
     EditSpriteBtn: TButton;
     DuplicateEvent1: TMenuItem;
-    procedure ActionListStartDrag(Sender: TObject; var DragObject: TDragObject);
-    procedure EventListDragOver(Sender, Source: TObject; X, Y: Integer;
-      State: TDragState; var Accept: Boolean);
+    Splitter1: TSplitter;
+    EventPanel2: TPanel;
+    ActionPanel3: TPanel;
     procedure OKBtnClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure SpriteNameClick(Sender: TObject);
@@ -147,26 +147,31 @@ function Object_ShowForm(ind: Integer): TObjectForm;
 implementation
 
 uses
+  LCLIntf,
   Maker_Form, Maker_Images, Maker_Preferences,
   Resource_Icon, Resource_Tree,
   Sprite_Class, Sprite_Main,
   Object_Main, Object_Information,
+  Trigger_Main,
   Event_Form, Event_Name,
   Action_Class, Action_Form, Action_Main,
-  Library_Actions, Library_Main,
-  Graphics_SimpleImage;
+  Library_Actions, Library_Main;
 
 {$R *.lfm}
 
+const
+  TCM_GETROWCOUNT = $132C;
+
 var
-  dragitem: Integer;
-  dragcopy: Boolean;
-  dragform: TObjectForm;
+  dragitem: Integer = -1;
+  dragcopy: Boolean = False;
+  dragform: TObjectForm = nil;
 
 function Object_ShowForm(ind: Integer): TObjectForm;
 begin
   Result := TObjectForm.Create(nil);
-  MainForm.CorrectMDIPosition(Result);
+  if MainForm <> nil then
+    MainForm.CorrectMDIPosition(Result);
   Result.AdvancedPanel.Visible := pref_advanced;
   Result.theobj := Object_Data(ind);
   Result.theindex := ind;
@@ -181,6 +186,7 @@ begin
   Result.FillInActions;
   Result.ModalResult := mrCancel;
   Result.inmenu := False;
+  Result.FormResize(Result);
   Result.Visible := True;
   Result.BringToFront;
 end;
@@ -195,7 +201,10 @@ end;
 procedure TObjectForm.FillInProperties;
 begin
   NameEdit.Text := Object_Name(theindex);
+  Caption := 'Object Properties: ' + NameEdit.Text;
   FillInSpriteInfo;
+  if theobj = nil then
+    Exit;
   SolidCheck.Checked := theobj.solid;
   VisibleCheck.Checked := theobj.visible;
   DepthValue.Value := theobj.depth;
@@ -220,9 +229,12 @@ begin
   begin
     SpriteName.Caption := Sprite_Name(theobj.sprite_index);
     bmp := Sprite_Data(theobj.sprite_index).GetIcon;
-    SpriteImg.Picture.Assign(bmp);
-    SpriteImg.Transparent := bmp.Transparent;
-    bmp.Free;
+    try
+      SpriteImg.Picture.Assign(bmp);
+      SpriteImg.Transparent := bmp.Transparent;
+    finally
+      bmp.Free;
+    end;
     SpriteImg.Visible := True;
     EditSpriteBtn.Visible := True;
   end
@@ -238,9 +250,10 @@ procedure TObjectForm.NameEditChange(Sender: TObject);
 begin
   if NameEdit.Text <> Object_Name(theindex) then
   begin
+    Caption := 'Object Properties: ' + NameEdit.Text;
     Object_SetName(theindex, NameEdit.Text);
     ResourceTree_Repaint;
-    object_changed := True;
+    Object_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -252,11 +265,11 @@ begin
   inmenu := True;
   res := ResourceTree_ShowPopupMenu(2, '<no sprite>');
   inmenu := False;
-  if (res >= -1) and (theobj.sprite_index <> res) then
+  if (res >= -1) and (theobj <> nil) and (theobj.sprite_index <> res) then
   begin
     theobj.sprite_index := res;
     FillInSpriteInfo;
-    object_changed := True;
+    Object_SetChanged(theindex);
     changed := True;
     ResourceTree_Repaint;
   end;
@@ -265,14 +278,17 @@ end;
 procedure TObjectForm.NewSpriteBtnClick(Sender: TObject);
 begin
   ResourceTree_Add(SpriteRoot, 3, 2);
-  theobj.sprite_index := Sprite_Number - 1;
-  Sprite_EditProperties(theobj.sprite_index);
-  FillInSpriteInfo;
+  if theobj <> nil then
+  begin
+    theobj.sprite_index := Sprite_Number - 1;
+    Sprite_EditProperties(theobj.sprite_index);
+    FillInSpriteInfo;
+  end;
 end;
 
 procedure TObjectForm.EditSpriteBtnClick(Sender: TObject);
 begin
-  if theobj.sprite_index >= 0 then
+  if (theobj <> nil) and (theobj.sprite_index >= 0) then
   begin
     Sprite_EditProperties(theobj.sprite_index);
     FillInSpriteInfo;
@@ -281,40 +297,40 @@ end;
 
 procedure TObjectForm.SolidCheckClick(Sender: TObject);
 begin
-  if SolidCheck.Checked <> theobj.solid then
+  if (theobj <> nil) and (SolidCheck.Checked <> theobj.solid) then
   begin
     theobj.solid := SolidCheck.Checked;
-    object_changed := True;
+    Object_SetChanged(theindex);
     changed := True;
   end;
 end;
 
 procedure TObjectForm.VisibleCheckClick(Sender: TObject);
 begin
-  if VisibleCheck.Checked <> theobj.visible then
+  if (theobj <> nil) and (VisibleCheck.Checked <> theobj.visible) then
   begin
     theobj.visible := VisibleCheck.Checked;
-    object_changed := True;
+    Object_SetChanged(theindex);
     changed := True;
   end;
 end;
 
 procedure TObjectForm.DepthValueChange(Sender: TObject);
 begin
-  if DepthValue.Value <> theobj.depth then
+  if (theobj <> nil) and (DepthValue.Value <> theobj.depth) then
   begin
     theobj.depth := DepthValue.Value;
-    object_changed := True;
+    Object_SetChanged(theindex);
     changed := True;
   end;
 end;
 
 procedure TObjectForm.PersistentCheckClick(Sender: TObject);
 begin
-  if PersistentCheck.Checked <> theobj.persistent then
+  if (theobj <> nil) and (PersistentCheck.Checked <> theobj.persistent) then
   begin
     theobj.persistent := PersistentCheck.Checked;
-    object_changed := True;
+    Object_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -326,7 +342,7 @@ begin
   inmenu := True;
   res := ResourceTree_ShowPopupMenu(1, '<no parent>');
   inmenu := False;
-  if (res >= -1) and (theobj.parent <> res) then
+  if (res >= -1) and (theobj <> nil) and (theobj.parent <> res) then
   begin
     old := theobj.parent;
     theobj.parent := res;
@@ -339,7 +355,7 @@ begin
       ParentName.Caption := Object_Name(theobj.parent)
     else
       ParentName.Caption := '<no parent>';
-    object_changed := True;
+    Object_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -356,14 +372,14 @@ begin
   inmenu := True;
   res := ResourceTree_ShowPopupMenu(2, '<same as sprite>');
   inmenu := False;
-  if (res >= -1) and (theobj.mask <> res) then
+  if (res >= -1) and (theobj <> nil) and (theobj.mask <> res) then
   begin
     theobj.mask := res;
     if theobj.mask >= 0 then
       MaskName.Caption := Sprite_Name(theobj.mask)
     else
       MaskName.Caption := '<same as sprite>';
-    object_changed := True;
+    Object_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -379,20 +395,25 @@ begin
   EventList.Items.Clear;
   if theobj = nil then
     Exit;
-  for i := 0 to 10 do
+  for i := 0 to EV_NUMBER - 1 do
   begin
     if i = EV_COLLISION then
       maxj := Object_Number - 1
+    else if (i = EV_TRIGGER) and (Trigger_Number - 1 > 1000) then
+      maxj := Trigger_Number - 1
     else
       maxj := 1000;
     for j := 0 to maxj do
     begin
       if theobj.EventExistsDirect(i, j) then
       begin
-        evtype[evcount] := i;
-        evnumb[evcount] := j;
-        Inc(evcount);
-        EventList.Items.Add('');
+        if evcount < Length(evtype) then
+        begin
+          evtype[evcount] := i;
+          evnumb[evcount] := j;
+          Inc(evcount);
+          EventList.Items.Add('');
+        end;
       end;
     end;
   end;
@@ -407,7 +428,7 @@ end;
 
 procedure TObjectForm.EventListClick(Sender: TObject);
 begin
-  if EventList.ItemIndex >= 0 then
+  if (EventList.ItemIndex >= 0) and (EventList.ItemIndex < evcount) and (theobj <> nil) then
   begin
     curtype := evtype[EventList.ItemIndex];
     curnumb := evnumb[EventList.ItemIndex];
@@ -421,7 +442,7 @@ var
   i, pos: Integer;
 begin
   Result := -1;
-  if et < 0 then
+  if (et < 0) or (evcount >= Length(evtype)) then
     Exit;
   pos := 0;
   for i := 0 to evcount - 1 do
@@ -451,7 +472,7 @@ var
   i: Integer;
 begin
   Result := False;
-  if (ind < 0) or (ind >= evcount) then
+  if (ind < 0) or (ind >= evcount) or (theobj = nil) then
     Exit;
   ev := theobj.GetEventDirect(evtype[ind], evnumb[ind]);
   if ev = nil then
@@ -515,7 +536,7 @@ begin
     begin
       EventList.Repaint;
       FillInActions;
-      object_changed := True;
+      Object_SetChanged(theindex);
       changed := True;
     end;
   end;
@@ -527,35 +548,34 @@ var
   tmpev: CEvent;
 begin
   oldpos := EventList.ItemIndex;
-  if EventList.ItemIndex < 0 then
-    Exit;
-  if theevent = nil then
+  if (oldpos < 0) or (theevent = nil) then
     Exit;
   tmpev := CEvent.Create;
-  tmpev.Assign(theevent);
-  Get_Event(et, en);
-  if et >= 0 then
-  begin
-    pos := AddEvent(et, en);
-    if pos >= 0 then
+  try
+    tmpev.Assign(theevent);
+    Get_Event(et, en);
+    if et >= 0 then
     begin
-      EventList.ItemIndex := pos;
-      curtype := evtype[pos];
-      curnumb := evnumb[pos];
-      theevent := theobj.GetEventDirect(curtype, curnumb);
-      theevent.Assign(tmpev);
-      tmpev.Free;
-      if pos <= oldpos then
-        Inc(oldpos);
-      DeleteEvent(oldpos);
-      EventList.Repaint;
-      FillInActions;
-      object_changed := True;
-      changed := True;
-      Exit;
+      pos := AddEvent(et, en);
+      if pos >= 0 then
+      begin
+        EventList.ItemIndex := pos;
+        curtype := evtype[pos];
+        curnumb := evnumb[pos];
+        theevent := theobj.GetEventDirect(curtype, curnumb);
+        theevent.Assign(tmpev);
+        if pos <= oldpos then
+          Inc(oldpos);
+        DeleteEvent(oldpos);
+        EventList.Repaint;
+        FillInActions;
+        Object_SetChanged(theindex);
+        changed := True;
+      end;
     end;
+  finally
+    tmpev.Free;
   end;
-  tmpev.Free;
 end;
 
 procedure TObjectForm.DuplicateEventBtnClick(Sender: TObject);
@@ -563,32 +583,31 @@ var
   et, en, pos: Integer;
   tmpev: CEvent;
 begin
-  if EventList.ItemIndex < 0 then
-    Exit;
-  if theevent = nil then
+  if (EventList.ItemIndex < 0) or (theevent = nil) then
     Exit;
   tmpev := CEvent.Create;
-  tmpev.Assign(theevent);
-  Get_Event(et, en);
-  if et >= 0 then
-  begin
-    pos := AddEvent(et, en);
-    if pos >= 0 then
+  try
+    tmpev.Assign(theevent);
+    Get_Event(et, en);
+    if et >= 0 then
     begin
-      EventList.ItemIndex := pos;
-      curtype := evtype[pos];
-      curnumb := evnumb[pos];
-      theevent := theobj.GetEventDirect(curtype, curnumb);
-      theevent.Assign(tmpev);
-      tmpev.Free;
-      EventList.Repaint;
-      FillInActions;
-      object_changed := True;
-      changed := True;
-      Exit;
+      pos := AddEvent(et, en);
+      if pos >= 0 then
+      begin
+        EventList.ItemIndex := pos;
+        curtype := evtype[pos];
+        curnumb := evnumb[pos];
+        theevent := theobj.GetEventDirect(curtype, curnumb);
+        theevent.Assign(tmpev);
+        EventList.Repaint;
+        FillInActions;
+        Object_SetChanged(theindex);
+        changed := True;
+      end;
     end;
+  finally
+    tmpev.Free;
   end;
-  tmpev.Free;
 end;
 
 procedure TObjectForm.CorrectEventList;
@@ -599,7 +618,8 @@ begin
   sel := EventList.ItemIndex;
   for i := 0 to evcount - 1 do
   begin
-    if (evtype[i] = EV_COLLISION) and (not Object_Exists(evnumb[i])) then
+    if ((evtype[i] = EV_COLLISION) and (not Object_Exists(evnumb[i]))) or
+       ((evtype[i] = EV_TRIGGER) and (not Trigger_Exists(evnumb[i]))) then
     begin
       EventList.Items.Delete(n);
       if sel >= i then
@@ -626,7 +646,10 @@ begin
     EventList.ItemIndex := sel;
     curtype := evtype[sel];
     curnumb := evnumb[sel];
-    theevent := theobj.GetEventDirect(curtype, curnumb);
+    if theobj <> nil then
+      theevent := theobj.GetEventDirect(curtype, curnumb)
+    else
+      theevent := nil;
   end;
   FillInActions;
   EventList.Repaint;
@@ -639,11 +662,16 @@ var
 begin
   lb := Control as TListBox;
   lb.Canvas.FillRect(ARect);
-  ImagesForm.EventImages.Draw(lb.Canvas, ARect.Left, ARect.Top + 2, evtype[Index]);
+  if (Index < 0) or (Index >= evcount) then
+    Exit;
+  if (ImagesForm <> nil) and (evtype[Index] >= 0) and
+     (evtype[Index] < ImagesForm.EventImages.Count) then
+    ImagesForm.EventImages.Draw(lb.Canvas, ARect.Left, ARect.Top + 2, evtype[Index]);
   if evtype[Index] = EV_COLLISION then
   begin
-    ResourceIconForm.TheIcons.Draw(lb.Canvas, ARect.Left + 20, ARect.Top + 2,
-      Object_ImageIndex(evnumb[Index]));
+    if ResourceIconForm <> nil then
+      ResourceIconForm.TheIcons.Draw(lb.Canvas, ARect.Left + 20, ARect.Top + 2,
+        Object_ImageIndex(evnumb[Index]));
     lb.Canvas.TextOut(ARect.Left + 40, ARect.Top + 2,
       Get_Event_Name_Short(evtype[Index], evnumb[Index]));
   end
@@ -664,11 +692,14 @@ begin
   if pref_actionhints then
   begin
     ind := EventList.ItemAtPos(Point(X, Y), True);
-    if ind >= 0 then
-      str := Get_Event_Name(evtype[ind], evnumb[ind])
+    if (ind >= 0) and (ind < evcount) then
+    begin
+      str := Get_Event_Name(evtype[ind], evnumb[ind]);
+      EventList.Hint := str;
+      SetHintStr(str);
+    end
     else
-      str := 'List of defined events';
-    SetHintStr(str);
+      EventList.ShowHint := False;
   end;
 end;
 
@@ -676,7 +707,7 @@ procedure TObjectForm.EventListContextPopup(Sender: TObject; MousePos: TPoint;
   var Handled: Boolean);
 begin
   EventList.ItemIndex := EventList.ItemAtPos(MousePos, True);
-  if EventList.ItemIndex < 0 then
+  if (EventList.ItemIndex < 0) or (EventList.ItemIndex >= evcount) then
   begin
     curtype := -1;
     curnumb := 0;
@@ -704,6 +735,8 @@ begin
   if (theobj = nil) or (curtype < 0) then
     Exit;
   theevent := theobj.GetEventDirect(curtype, curnumb);
+  if theevent = nil then
+    Exit;
   for i := 0 to theevent.numb - 1 do
     ActionList.Items.Add('');
 end;
@@ -729,11 +762,20 @@ begin
   if pref_actionhints then
   begin
     ind := ActionList.ItemAtPos(Point(X, Y), True);
-    if ind >= 0 then
-      str := Action_HintText(theevent.actions[ind])
-    else
+    if (ind >= 0) and (theevent <> nil) and (ind < theevent.numb) then
+    begin
+      str := Action_HintText(theevent.actions[ind]);
+      ActionList.Hint := str;
+      SetHintStr(str);
+    end
+    else if ActionList.Items.Count = 0 then
+    begin
       str := 'Drag actions here';
-    SetHintStr(str);
+      ActionList.Hint := str;
+      SetHintStr(str);
+    end
+    else
+      ActionList.ShowHint := False;
   end;
 end;
 
@@ -745,11 +787,7 @@ begin
   if Button = mbLeft then
   begin
     dragitem := ActionList.ItemAtPos(Point(X, Y), True);
-    {$IFDEF DARWIN}
-    dragcopy := ssAlt in Shift;
-    {$ELSE}
-    dragcopy := ssCtrl in Shift;
-    {$ENDIF}
+    dragcopy := (ssCtrl in Shift) or (ssAlt in Shift);
     dragform := Self;
   end
   else
@@ -766,7 +804,7 @@ begin
     Cut1.Enabled := ActionList.SelCount > 0;
     Copy1.Enabled := ActionList.SelCount > 0;
     Delete1.Enabled := ActionList.SelCount > 0;
-    Paste1.Enabled := Object_ClipEvent.numb > 0;
+    Paste1.Enabled := (Object_ClipEvent <> nil) and (Object_ClipEvent.numb > 0);
     SelectAll1.Enabled := ActionList.Items.Count > 0;
     Clear1.Enabled := ActionList.Items.Count > 0;
     ListMenu.Popup(Mouse.CursorPos.X, Mouse.CursorPos.Y);
@@ -809,12 +847,13 @@ begin
     lb.ItemIndex := pos;
     if not Action_EditProperties(act) then
     begin
-      theevent.Delete(lb.ItemIndex);
+      theevent.Delete(pos);
       FillInActions;
     end;
-    ActionList.Repaint;
+    ActionList.Invalidate;
   end
-  else if (Source is TListBox) and (Source <> EventList) and (dragitem >= 0) then
+  else if (Source is TListBox) and (Source <> EventList) and (dragitem >= 0) and
+          (dragform <> nil) and (dragform.theevent <> nil) then
   begin
     act := theevent.Insert(pos, 0, 0);
     if (pos <= dragitem) and (dragform = Self) then
@@ -831,7 +870,7 @@ begin
       pos := lb.Items.Count - 1;
     lb.ItemIndex := pos;
   end;
-  object_changed := True;
+  Object_SetChanged(theindex);
   changed := True;
 end;
 
@@ -852,6 +891,11 @@ begin
     begin
       theevent.Delete(ActionList.Items.Count - 1);
       FillInActions;
+    end
+    else
+    begin
+      Object_SetChanged(theindex);
+      changed := True;
     end;
     ActionList.Invalidate;
   end
@@ -867,12 +911,12 @@ begin
     Exit;
   if Source is TSimpleImage then
     Accept := True
-  else if Source is TListBox then
+  else if (Source is TListBox) and (Source <> EventList) then
   begin
     if dragitem >= 0 then
-      Accept := (Source as TListBox).Parent.Parent is TObjectForm
+      Accept := GetParentForm(Source as TListBox) is TObjectForm
     else
-      Accept := False;
+      ActionList.EndDrag(False);
   end;
 end;
 
@@ -891,13 +935,17 @@ begin
   lb.Canvas.FillRect(ARect);
   if (theevent = nil) or (Index < 0) or (Index >= theevent.numb) then
     Exit;
+  if theevent.actions[Index] = nil then
+    Exit;
   indent := 0;
   for i := 0 to Index do
-    if theevent.actions[i].kind = ACT_BEGIN then
+    if (theevent.actions[i] <> nil) and (theevent.actions[i].kind = ACT_BEGIN) then
       indent := indent + 16;
   for i := 0 to Index - 1 do
-    if theevent.actions[i].kind = ACT_END then
+    if (theevent.actions[i] <> nil) and (theevent.actions[i].kind = ACT_END) then
       indent := indent - 16;
+  if indent < 0 then
+    indent := 0;
   if indent >= 112 then
     indent := 112;
   Action_DrawImage(theevent.actions[Index], lb.Canvas, ARect.Left + indent + 2, ARect.Top + 1);
@@ -906,12 +954,13 @@ end;
 
 procedure TObjectForm.EditProperties1Click(Sender: TObject);
 begin
-  if (ActionList.ItemIndex >= 0) and (ActionList.ItemIndex < theevent.numb) then
+  if (theevent <> nil) and (ActionList.ItemIndex >= 0) and
+     (ActionList.ItemIndex < theevent.numb) then
   begin
     if Action_EditProperties(theevent.actions[ActionList.ItemIndex]) then
     begin
       ActionList.Invalidate;
-      object_changed := True;
+      Object_SetChanged(theindex);
       changed := True;
     end;
   end;
@@ -931,6 +980,8 @@ var
   i: Integer;
   act: CAction;
 begin
+  if (theevent = nil) or (Object_ClipEvent = nil) then
+    Exit;
   Object_ClipEvent.Clear;
   for i := 0 to ActionList.Count - 1 do
   begin
@@ -947,7 +998,7 @@ var
   pos, i: Integer;
   act: CAction;
 begin
-  if (Object_ClipEvent.numb = 0) or (theevent = nil) then
+  if (Object_ClipEvent = nil) or (Object_ClipEvent.numb = 0) or (theevent = nil) then
     Exit;
   pos := ActionList.ItemIndex;
   if pos < 0 then
@@ -959,7 +1010,7 @@ begin
   end;
   FillInActions;
   ActionList.ItemIndex := pos;
-  object_changed := True;
+  Object_SetChanged(theindex);
   changed := True;
 end;
 
@@ -967,6 +1018,8 @@ procedure TObjectForm.Delete1Click(Sender: TObject);
 var
   pos, i: Integer;
 begin
+  if theevent = nil then
+    Exit;
   pos := ActionList.ItemIndex;
   for i := ActionList.Count - 1 downto 0 do
     if ActionList.Selected[i] then
@@ -977,7 +1030,7 @@ begin
   ActionList.ItemIndex := pos;
   if pos >= 0 then
     ActionList.Selected[pos] := True;
-  object_changed := True;
+  Object_SetChanged(theindex);
   changed := True;
 end;
 
@@ -988,9 +1041,11 @@ end;
 
 procedure TObjectForm.Clear1Click(Sender: TObject);
 begin
+  if theevent = nil then
+    Exit;
   theevent.Clear;
   FillInActions;
-  object_changed := True;
+  Object_SetChanged(theindex);
   changed := True;
 end;
 
@@ -1000,7 +1055,6 @@ var
   hw: THintWindow;
   r: TRect;
 begin
-  Hint := str;
   if Application.Active then
   begin
     Application.HintHidePause := 100000;
@@ -1011,7 +1065,7 @@ begin
         hw := THintWindow(Application.Components[i]);
         if hw.Visible and (str <> hw.Caption) then
         begin
-          r := hw.CalcHintRect(400, str, nil);
+          r := hw.CalcHintRect(600, str, nil);
           r.Left := r.Left + Mouse.CursorPos.X;
           r.Right := r.Right + Mouse.CursorPos.X;
           r.Top := r.Top + Mouse.CursorPos.Y + 24;
@@ -1027,16 +1081,42 @@ begin
 end;
 
 procedure TObjectForm.FormCreate(Sender: TObject);
+var
+  tab: Integer;
 begin
   Library_Create_Panel(ActionPages, ActionImageMouseUp);
+  if ActionPages.PageCount > 0 then
+  begin
+    tab := pref_defaultobjecttab - 1;
+    if tab >= ActionPages.PageCount then
+    begin
+      pref_defaultobjecttab := ActionPages.PageCount;
+      tab := ActionPages.PageCount - 1;
+    end;
+    if tab < 0 then
+    begin
+      pref_defaultobjecttab := 1;
+      tab := 0;
+    end;
+    ActionPages.ActivePageIndex := tab;
+  end;
   FormResize(Sender);
 end;
 
 procedure TObjectForm.ActionPagesDrawTab(Control: TCustomTabControl;
   TabIndex: Integer; const Rect: TRect; Active: Boolean);
+var
+  s: string;
 begin
-  if TObject(Control) is TCustomControl then
-    TCustomControl(TObject(Control)).Canvas.FillRect(Rect);
+  if (TabIndex >= 0) and (TabIndex < ActionPages.PageCount) then
+  begin
+    s := ActionPages.Pages[TabIndex].Caption;
+    if TObject(Control) is TCustomControl then
+    begin
+      TCustomControl(TObject(Control)).Canvas.FillRect(Rect);
+      TCustomControl(TObject(Control)).Canvas.TextOut(Rect.Left + 4, Rect.Top + 4, s);
+    end;
+  end;
 end;
 
 procedure TObjectForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -1048,7 +1128,7 @@ begin
     CloseAction := caNone;
     Exit;
   end;
-  if changed and object_changed and (ModalResult <> mrOk) then
+  if changed and pref_warning and (ModalResult <> mrOk) then
   begin
     res := MessageDlg('Save the changes to ' + Object_Name(theindex) + '?',
       mtWarning, [mbYes, mbNo, mbCancel], 0);
@@ -1059,7 +1139,8 @@ begin
     end;
     if res = mrNo then
     begin
-      theobj.Assign(backup);
+      if theobj <> nil then
+        theobj.Assign(backup);
       Object_SetName(theindex, backupname);
     end;
   end;
@@ -1077,18 +1158,6 @@ begin
   Close;
 end;
 
-procedure TObjectForm.EventListDragOver(Sender, Source: TObject; X, Y: Integer;
-  State: TDragState; var Accept: Boolean);
-begin
-  Accept := True;
-end;
-
-procedure TObjectForm.ActionListStartDrag(Sender: TObject;
-  var DragObject: TDragObject);
-begin
-  dragitem := ActionList.ItemIndex;
-end;
-
 procedure TObjectForm.FormActivate(Sender: TObject);
 begin
   CorrectEventList;
@@ -1096,10 +1165,23 @@ begin
 end;
 
 procedure TObjectForm.FormResize(Sender: TObject);
+var
+  rows: Integer;
 begin
-  ActionList.Height := ActionPanel.Height - ActionList.Top - 7;
-  ActionList.Width := ActionPanel.Width - ActionList.Left - 6;
-  EventList.Height := ActionPanel.Height - EventList.Top - 2 * AddEventBtn.Height - 21;
+  rows := 1;
+  {$IFDEF WINDOWS}
+  if ActionPages.HandleAllocated then
+  begin
+    rows := SendMessage(ActionPages.Handle, TCM_GETROWCOUNT, 0, 0);
+    if rows < 1 then
+      rows := 1;
+  end;
+  {$ENDIF}
+  ActionPages.Width := 24 * rows + 96;
+  ActionPanel.ReAlign;
+  ActionList.Height := ActionPanel3.ClientHeight - ActionList.Top - 7;
+  ActionList.Width := ActionPanel3.ClientWidth - ActionList.Left - 6;
+  EventList.Height := EventPanel2.ClientHeight - EventList.Top - 2 * AddEventBtn.Height - 21;
   AddEventBtn.Top := EventList.Top + EventList.Height + 7;
   DeleteEventBtn.Top := EventList.Top + EventList.Height + AddEventBtn.Height + 14;
   ChangeEventBtn.Top := EventList.Top + EventList.Height + AddEventBtn.Height + 14;

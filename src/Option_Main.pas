@@ -23,7 +23,8 @@ var
   option_frequency: Integer = 0;
   option_nobuttons: Boolean = False;
   option_freeze: Boolean = False;
-  option_sync: Boolean = False;
+  option_sync: Integer = 0;
+  option_noscreensaver: Boolean = True;
   option_screenkey: Boolean = True;
   option_helpkey: Boolean = True;
   option_quitkey: Boolean = True;
@@ -45,13 +46,11 @@ var
   option_writeerrors: Boolean = False;
   option_aborterrors: Boolean = False;
   option_variableerrors: Boolean = False;
+  option_argumenterrors: Boolean = True;
   option_author: string = '';
   option_version: string = '100';
-  option_lastchanged: TDateTime;
+  option_lastchanged: TDateTime = 0;
   option_information: string = '';
-  option_const_numb: Integer = 0;
-  option_const_name: array of string;
-  option_const_val: array of string;
   option_version_major: Integer = 1;
   option_version_minor: Integer = 0;
   option_version_release: Integer = 0;
@@ -60,21 +59,69 @@ var
   option_version_product: string = '';
   option_version_copyright: string = '';
   option_version_description: string = '';
-  Option_Changed: Boolean;
+  option_gamemaker_version: Integer = 810;
+  Option_Changed: Boolean = False;
 
 procedure Option_Init;
 function Option_Load(str: CStream): Boolean;
 function Option_Merge(str: CStream): Boolean;
 function Option_Save(str: CStream; exe: Boolean): Boolean;
+function Option_GetLastChanged: TDateTime;
+procedure Option_SetChanged;
 procedure Option_EditProperties;
 
 implementation
 
 uses
-  Forms, base64,
-  Support_Bitmap24, Support_File,
+  Forms,
+  Support_Icon, Constant_Main,
   DataNew_Class, DataNew_Main,
   Option_Form;
+
+var
+  lastchanged: TDateTime = 0;
+
+function ReadCompressedCStream(str: CStream): CStream;
+var
+  mem: TMemoryStream;
+begin
+  mem := str.ReadStreamC;
+  try
+    Result := CStream.Create;
+    if mem.Size > 0 then
+    begin
+      mem.Position := 0;
+      Result.CopyFrom(mem, mem.Size);
+      Result.Position := 0;
+    end;
+  finally
+    mem.Free;
+  end;
+end;
+
+function ReadOldBitmap(str: CStream): TBitmap;
+var
+  flag: Integer;
+  mem: TMemoryStream;
+begin
+  Result := nil;
+  str.ReadBuffer(flag, 4);
+  if flag <> -1 then
+  begin
+    Result := TBitmap.Create;
+    mem := str.ReadStreamC;
+    try
+      try
+        mem.Position := 0;
+        Result.LoadFromStream(mem);
+      except
+        FreeAndNil(Result);
+      end;
+    finally
+      mem.Free;
+    end;
+  end;
+end;
 
 procedure Option_Init;
 begin
@@ -92,7 +139,8 @@ begin
   option_frequency := 0;
   option_nobuttons := False;
   option_freeze := False;
-  option_sync := False;
+  option_sync := 0;
+  option_noscreensaver := True;
   option_screenkey := True;
   option_helpkey := True;
   option_quitkey := True;
@@ -102,32 +150,26 @@ begin
   option_priority := 0;
   option_showprogress := 1;
   option_hasloadimage := False;
-  if option_loadimage <> nil then
-    option_loadimage.Free;
-  option_loadimage := nil;
-  if option_frontimage <> nil then
-    option_frontimage.Free;
-  option_frontimage := nil;
-  if option_backimage <> nil then
-    option_backimage.Free;
-  option_backimage := nil;
+  FreeAndNil(option_loadimage);
+  FreeAndNil(option_frontimage);
+  FreeAndNil(option_backimage);
   option_loadtransparent := False;
   option_loadalpha := 255;
   option_scaleprogress := True;
   if option_icon = nil then
     option_icon := TIcon.Create;
-  option_icon.Assign(OptionForm.DefaultGameIcon.Picture.Icon);
+  if OptionForm <> nil then
+    option_icon.Assign(OptionForm.DefaultGameIcon.Picture.Icon);
+  option_icon_path := '';
   option_displayerrors := True;
   option_writeerrors := False;
   option_aborterrors := False;
   option_variableerrors := False;
+  option_argumenterrors := True;
   option_author := '';
   option_version := '100';
   option_lastchanged := Now;
   option_information := '';
-  option_const_numb := 0;
-  SetLength(option_const_name, 0);
-  SetLength(option_const_val, 0);
   option_version_major := 1;
   option_version_minor := 0;
   option_version_release := 0;
@@ -137,22 +179,19 @@ begin
   option_version_copyright := '';
   option_version_description := '';
   Option_Changed := False;
+  lastchanged := Now;
 end;
 
-function Option_Load(str: CStream): Boolean;
+function Option_LoadOld(str: CStream; ver: Integer): Boolean;
 var
-  ver, i, n, ek: Integer;
+  i, n, ek: Integer;
   ow, rm: Boolean;
   mem: TMemoryStream;
-  ss: TStringStream;
-  b64dec: TBase64DecodingStream;
-  s: string;
   df: CDataFile;
   ind: array[0..10000] of Integer;
 begin
   Result := False;
   Option_Init;
-  ver := str.ReadInteger;
   if (ver < 500) or (ver > 702) then
     Exit;
 
@@ -162,17 +201,18 @@ begin
   option_noborder := str.ReadBoolean;
   option_showcursor := str.ReadBoolean;
   option_scale := str.ReadInteger;
-  if ver >= 540 then
-    option_sizeable := str.ReadBoolean;
-  if ver >= 540 then
-    option_stayontop := str.ReadBoolean;
-  if ver >= 540 then
-    option_windowcolor := str.ReadInteger;
   if ver < 540 then
   begin
     str.ReadInteger;
-    str.ReadBoolean;
+  end
+  else
+  begin
+    option_sizeable := str.ReadBoolean;
+    option_stayontop := str.ReadBoolean;
+    option_windowcolor := TColor(str.ReadInteger);
   end;
+  if ver < 540 then
+    str.ReadBoolean;
   option_changeresolution := str.ReadBoolean;
   if ver < 540 then
     str.ReadBoolean;
@@ -184,15 +224,14 @@ begin
     option_resolution := 0;
   option_frequency := str.ReadInteger;
   if ver < 540 then
-    option_frequency := 0;
-  if ver < 540 then
   begin
+    option_frequency := 0;
     str.ReadBoolean;
     str.ReadBoolean;
   end;
   option_nobuttons := str.ReadBoolean;
   if ver >= 542 then
-    option_sync := str.ReadBoolean;
+    option_sync := str.ReadInteger;
   option_screenkey := str.ReadBoolean;
   option_helpkey := str.ReadBoolean;
   option_quitkey := str.ReadBoolean;
@@ -212,12 +251,12 @@ begin
   option_showprogress := str.ReadInteger;
   if option_showprogress = 2 then
   begin
-    option_backimage := Bitmap24_LoadFromStream(str);
-    option_frontimage := Bitmap24_LoadFromStream(str);
+    option_backimage := ReadOldBitmap(str);
+    option_frontimage := ReadOldBitmap(str);
   end;
   option_hasloadimage := str.ReadBoolean;
   if option_hasloadimage then
-    option_loadimage := Bitmap24_LoadFromStream(str);
+    option_loadimage := ReadOldBitmap(str);
   if ver >= 510 then
   begin
     option_loadtransparent := str.ReadBoolean;
@@ -225,12 +264,16 @@ begin
     option_scaleprogress := str.ReadBoolean;
   end;
   mem := str.ReadStream;
-  option_icon.LoadFromStream(mem);
-  mem.Free;
+  try
+    Icon_LoadFromStream(option_icon, mem);
+  finally
+    mem.Free;
+  end;
   option_displayerrors := str.ReadBoolean;
   option_writeerrors := str.ReadBoolean;
   option_aborterrors := str.ReadBoolean;
   option_variableerrors := str.ReadBoolean;
+  option_argumenterrors := False;
   option_author := str.ReadString;
   if ver >= 700 then
     option_version := str.ReadString
@@ -240,41 +283,7 @@ begin
   option_information := str.ReadString;
 
   if ver >= 530 then
-  begin
-    option_icon_path := '';
-    option_const_numb := str.ReadInteger;
-    SetLength(option_const_name, option_const_numb);
-    SetLength(option_const_val, option_const_numb);
-    for i := 0 to option_const_numb - 1 do
-    begin
-      s := str.ReadString;
-      if s = '$$$MacIcon$$$' then
-      begin
-        s := str.ReadString;
-        ss := TStringStream.Create(s);
-        b64dec := TBase64DecodingStream.Create(ss);
-        mem := TMemoryStream.Create;
-        mem.CopyFrom(b64dec, b64dec.Size);
-        option_icon_path := File_TempFile('.icns');
-        mem.Position := 0;
-        mem.SaveToFile(option_icon_path);
-        mem.Free;
-        b64dec.Free;
-        ss.Free;
-        try
-          OptionForm.GameIcon.Picture.LoadFromFile(option_icon_path);
-        except
-        end;
-      end
-      else
-      begin
-        option_const_name[i] := s;
-        option_const_val[i] := str.ReadString;
-      end;
-    end;
-    if option_icon_path <> '' then
-      Dec(option_const_numb);
-  end;
+    Constant_LoadOld(str);
 
   if ver >= 702 then
   begin
@@ -317,9 +326,93 @@ begin
   Result := True;
 end;
 
+function Option_Load(str: CStream): Boolean;
+var
+  ver, errflags: Integer;
+  cstr: CStream;
+  mem: TMemoryStream;
+begin
+  Result := False;
+  ver := str.ReadInteger;
+  if ver < 800 then
+  begin
+    Result := Option_LoadOld(str, ver);
+    Exit;
+  end;
+
+  cstr := ReadCompressedCStream(str);
+  try
+    Option_Init;
+    option_fullscreen := cstr.ReadBoolean;
+    option_interpolate := cstr.ReadBoolean;
+    option_noborder := cstr.ReadBoolean;
+    option_showcursor := cstr.ReadBoolean;
+    option_scale := cstr.ReadInteger;
+    option_sizeable := cstr.ReadBoolean;
+    option_stayontop := cstr.ReadBoolean;
+    option_windowcolor := TColor(cstr.ReadInteger);
+    option_changeresolution := cstr.ReadBoolean;
+    option_colordepth := cstr.ReadInteger;
+    option_resolution := cstr.ReadInteger;
+    option_frequency := cstr.ReadInteger;
+    option_nobuttons := cstr.ReadBoolean;
+    option_sync := cstr.ReadInteger;
+    option_noscreensaver := cstr.ReadBoolean;
+    option_screenkey := cstr.ReadBoolean;
+    option_helpkey := cstr.ReadBoolean;
+    option_quitkey := cstr.ReadBoolean;
+    option_savekey := cstr.ReadBoolean;
+    option_screenshotkey := cstr.ReadBoolean;
+    option_closeesc := cstr.ReadBoolean;
+    option_priority := cstr.ReadInteger;
+    option_freeze := cstr.ReadBoolean;
+    option_showprogress := cstr.ReadInteger;
+    if option_showprogress = 2 then
+    begin
+      option_backimage := cstr.ReadBitmap;
+      option_frontimage := cstr.ReadBitmap;
+    end;
+    option_hasloadimage := cstr.ReadBoolean;
+    if option_hasloadimage then
+      option_loadimage := cstr.ReadBitmap;
+    option_loadtransparent := cstr.ReadBoolean;
+    option_loadalpha := cstr.ReadInteger;
+    option_scaleprogress := cstr.ReadBoolean;
+    mem := cstr.ReadStream;
+    try
+      Icon_LoadFromStream(option_icon, mem);
+    finally
+      mem.Free;
+    end;
+    option_displayerrors := cstr.ReadBoolean;
+    option_writeerrors := cstr.ReadBoolean;
+    option_aborterrors := cstr.ReadBoolean;
+    errflags := cstr.ReadInteger;
+    option_variableerrors := (errflags and 1) = 1;
+    option_argumenterrors := (errflags and 2) = 2;
+    option_author := cstr.ReadString;
+    option_version := cstr.ReadString;
+    option_lastchanged := cstr.ReadReal;
+    option_information := cstr.ReadString;
+    option_version_major := cstr.ReadInteger;
+    option_version_minor := cstr.ReadInteger;
+    option_version_release := cstr.ReadInteger;
+    option_version_build := cstr.ReadInteger;
+    option_version_company := cstr.ReadString;
+    option_version_product := cstr.ReadString;
+    option_version_copyright := cstr.ReadString;
+    option_version_description := cstr.ReadString;
+    lastchanged := cstr.ReadReal;
+    Option_Changed := False;
+    Result := True;
+  finally
+    cstr.Free;
+  end;
+end;
+
 function Option_Merge(str: CStream): Boolean;
 var
-  ver, i, j, n, ek: Integer;
+  ver, i, n, ek: Integer;
   ow, rm: Boolean;
   cname, cval: string;
   bmp: TBitmap;
@@ -329,6 +422,14 @@ var
 begin
   Result := False;
   ver := str.ReadInteger;
+  if ver >= 800 then
+  begin
+    mem := str.ReadStreamC;
+    mem.Free;
+    Result := True;
+    Exit;
+  end;
+
   if (ver < 600) or (ver > 702) then
     Exit;
 
@@ -345,7 +446,7 @@ begin
   str.ReadInteger;
   str.ReadInteger;
   str.ReadBoolean;
-  str.ReadBoolean;
+  str.ReadInteger;
   str.ReadBoolean;
   str.ReadBoolean;
   str.ReadBoolean;
@@ -358,14 +459,14 @@ begin
   str.ReadBoolean;
   if str.ReadInteger = 2 then
   begin
-    bmp := Bitmap24_LoadFromStream(str);
+    bmp := ReadOldBitmap(str);
     bmp.Free;
-    bmp := Bitmap24_LoadFromStream(str);
+    bmp := ReadOldBitmap(str);
     bmp.Free;
   end;
   if str.ReadBoolean then
   begin
-    bmp := Bitmap24_LoadFromStream(str);
+    bmp := ReadOldBitmap(str);
     bmp.Free;
   end;
   str.ReadBoolean;
@@ -390,17 +491,8 @@ begin
   begin
     cname := str.ReadString;
     cval := str.ReadString;
-    for j := 0 to option_const_numb - 1 do
-      if cname = option_const_name[j] then
-        cname := '';
-    if cname <> '' then
-    begin
-      Inc(option_const_numb);
-      SetLength(option_const_name, option_const_numb);
-      SetLength(option_const_val, option_const_numb);
-      option_const_name[option_const_numb - 1] := cname;
-      option_const_val[option_const_numb - 1] := cval;
-    end;
+    if (cname <> '') and (Constant_Find(cname) < 0) then
+      Constant_Add(cname, cval);
   end;
 
   if ver >= 702 then
@@ -444,139 +536,149 @@ end;
 
 function Option_Save(str: CStream; exe: Boolean): Boolean;
 var
+  cstr: CStream;
   mem: TMemoryStream;
-  ss: TStringStream;
-  b64enc: TBase64EncodingStream;
-  n, i: Integer;
+  errflags: Integer;
 begin
-  str.WriteInteger(702);
-  str.WriteBoolean(option_fullscreen);
-  str.WriteBoolean(option_interpolate);
-  str.WriteBoolean(option_noborder);
-  str.WriteBoolean(option_showcursor);
-  str.WriteInteger(option_scale);
-  str.WriteBoolean(option_sizeable);
-  str.WriteBoolean(option_stayontop);
-  str.WriteInteger(option_windowcolor);
-  str.WriteBoolean(option_changeresolution);
-  str.WriteInteger(option_colordepth);
-  str.WriteInteger(option_resolution);
-  str.WriteInteger(option_frequency);
-  str.WriteBoolean(option_nobuttons);
-  str.WriteBoolean(option_sync);
-  str.WriteBoolean(option_screenkey);
-  str.WriteBoolean(option_helpkey);
-  str.WriteBoolean(option_quitkey);
-  str.WriteBoolean(option_savekey);
-  str.WriteBoolean(option_screenshotkey);
-  str.WriteBoolean(option_closeesc);
-  str.WriteInteger(option_priority);
-  str.WriteBoolean(option_freeze);
+  str.WriteInteger(800);
+  cstr := CStream.Create;
+  try
+    cstr.WriteBoolean(option_fullscreen);
+    cstr.WriteBoolean(option_interpolate);
+    cstr.WriteBoolean(option_noborder);
+    cstr.WriteBoolean(option_showcursor);
+    cstr.WriteInteger(option_scale);
+    cstr.WriteBoolean(option_sizeable);
+    cstr.WriteBoolean(option_stayontop);
+    cstr.WriteInteger(Integer(option_windowcolor));
+    cstr.WriteBoolean(option_changeresolution);
+    cstr.WriteInteger(option_colordepth);
+    cstr.WriteInteger(option_resolution);
+    cstr.WriteInteger(option_frequency);
+    cstr.WriteBoolean(option_nobuttons);
+    cstr.WriteInteger(option_sync);
+    cstr.WriteBoolean(option_noscreensaver);
+    cstr.WriteBoolean(option_screenkey);
+    cstr.WriteBoolean(option_helpkey);
+    cstr.WriteBoolean(option_quitkey);
+    cstr.WriteBoolean(option_savekey);
+    cstr.WriteBoolean(option_screenshotkey);
+    cstr.WriteBoolean(option_closeesc);
+    cstr.WriteInteger(option_priority);
+    cstr.WriteBoolean(option_freeze);
 
-  if exe then
-  begin
-    str.WriteBoolean(option_showprogress > 0);
-    if option_showprogress = 1 then
+    if exe then
     begin
-      str.WriteBitmap(OptionForm.DefaultBackImage.Picture.Bitmap);
-      str.WriteBitmap(OptionForm.DefaultFrontImage.Picture.Bitmap);
-    end;
-    if option_showprogress = 2 then
-    begin
-      str.WriteBitmap(option_backimage);
-      str.WriteBitmap(option_frontimage);
-    end;
-    if option_hasloadimage then
-      str.WriteBitmap(option_loadimage)
+      cstr.WriteBoolean(option_showprogress > 0);
+      if option_showprogress = 1 then
+      begin
+        if OptionForm <> nil then
+        begin
+          cstr.WriteBitmap(OptionForm.DefaultBackImage.Picture.Bitmap);
+          cstr.WriteBitmap(OptionForm.DefaultFrontImage.Picture.Bitmap);
+        end
+        else
+        begin
+          cstr.WriteBitmap(nil);
+          cstr.WriteBitmap(nil);
+        end;
+      end;
+      if option_showprogress = 2 then
+      begin
+        cstr.WriteBitmap(option_backimage);
+        cstr.WriteBitmap(option_frontimage);
+      end;
+      if option_hasloadimage then
+        cstr.WriteBitmap(option_loadimage)
+      else if OptionForm <> nil then
+        cstr.WriteBitmap(OptionForm.DefaultLoadImage.Picture.Bitmap)
+      else
+        cstr.WriteBitmap(nil);
+    end
     else
-      str.WriteBitmap(OptionForm.DefaultLoadImage.Picture.Bitmap);
-  end
-  else
-  begin
-    str.WriteInteger(option_showprogress);
-    if option_showprogress = 2 then
-      Bitmap24_SaveToStream(option_backimage, str);
-    if option_showprogress = 2 then
-      Bitmap24_SaveToStream(option_frontimage, str);
-    str.WriteBoolean(option_hasloadimage);
-    if option_hasloadimage then
-      Bitmap24_SaveToStream(option_loadimage, str);
+    begin
+      cstr.WriteInteger(option_showprogress);
+      if option_showprogress = 2 then
+      begin
+        cstr.WriteBitmap(option_backimage);
+        cstr.WriteBitmap(option_frontimage);
+      end;
+      cstr.WriteBoolean(option_hasloadimage);
+      if option_hasloadimage then
+        cstr.WriteBitmap(option_loadimage);
+    end;
+
+    cstr.WriteBoolean(option_loadtransparent);
+    cstr.WriteInteger(option_loadalpha);
+    cstr.WriteBoolean(option_scaleprogress);
+
+    if not exe then
+    begin
+      mem := TMemoryStream.Create;
+      try
+        if option_icon <> nil then
+          Icon_SaveToStream(option_icon, mem);
+        mem.Position := 0;
+        cstr.WriteStream(mem);
+      finally
+        mem.Free;
+      end;
+    end;
+
+    cstr.WriteBoolean(option_displayerrors);
+    cstr.WriteBoolean(option_writeerrors);
+    cstr.WriteBoolean(option_aborterrors);
+    errflags := 0;
+    if option_variableerrors then
+      errflags := errflags or 1;
+    if option_argumenterrors then
+      errflags := errflags or 2;
+    cstr.WriteInteger(errflags);
+
+    if not exe then
+    begin
+      cstr.WriteString(option_author);
+      cstr.WriteString(option_version);
+      cstr.WriteReal(Now);
+      cstr.WriteString(option_information);
+      cstr.WriteInteger(option_version_major);
+      cstr.WriteInteger(option_version_minor);
+      cstr.WriteInteger(option_version_release);
+      cstr.WriteInteger(option_version_build);
+      cstr.WriteString(option_version_company);
+      cstr.WriteString(option_version_product);
+      cstr.WriteString(option_version_copyright);
+      cstr.WriteString(option_version_description);
+      cstr.WriteReal(lastchanged);
+    end;
+
+    str.WriteStreamC(cstr);
+  finally
+    cstr.Free;
   end;
-
-  str.WriteBoolean(option_loadtransparent);
-  str.WriteInteger(option_loadalpha);
-  str.WriteBoolean(option_scaleprogress);
-
-  if not exe then
-  begin
-    mem := TMemoryStream.Create;
-    {$IFDEF DARWIN}
-    mem.LoadFromFile(ExtractFilePath(Application.ExeName) + '../Resources/OptionIcon.ico');
-    {$ELSE}
-    if FileExists(ExtractFilePath(Application.ExeName) + 'OptionIcon.ico') then
-      mem.LoadFromFile(ExtractFilePath(Application.ExeName) + 'OptionIcon.ico')
-    else if option_icon <> nil then
-      option_icon.SaveToStream(mem);
-    {$ENDIF}
-    str.WriteStream(mem);
-    mem.Free;
-  end;
-
-  str.WriteBoolean(option_displayerrors);
-  str.WriteBoolean(option_writeerrors);
-  str.WriteBoolean(option_aborterrors);
-  str.WriteBoolean(option_variableerrors);
-
-  if not exe then
-  begin
-    str.WriteString(option_author);
-    str.WriteString(option_version);
-    str.WriteReal(Now);
-    str.WriteString(option_information);
-  end;
-
-  n := option_const_numb;
-  if (not exe) and (option_icon_path <> '') and FileExists(option_icon_path) then
-    Inc(n);
-  str.WriteInteger(n);
-  for i := 0 to option_const_numb - 1 do
-  begin
-    str.WriteString(option_const_name[i]);
-    str.WriteString(option_const_val[i]);
-  end;
-  if (not exe) and (option_icon_path <> '') and FileExists(option_icon_path) then
-  begin
-    ss := TStringStream.Create('');
-    b64enc := TBase64EncodingStream.Create(ss);
-    mem := TMemoryStream.Create;
-    mem.LoadFromFile(option_icon_path);
-    mem.SaveToStream(b64enc);
-    str.WriteString('$$$MacIcon$$$');
-    ss.Position := 0;
-    str.WriteString(ss.DataString);
-    mem.Free;
-    b64enc.Free;
-    ss.Free;
-  end;
-
-  if not exe then
-  begin
-    str.WriteInteger(option_version_major);
-    str.WriteInteger(option_version_minor);
-    str.WriteInteger(option_version_release);
-    str.WriteInteger(option_version_build);
-    str.WriteString(option_version_company);
-    str.WriteString(option_version_product);
-    str.WriteString(option_version_copyright);
-    str.WriteString(option_version_description);
-  end;
-
   Result := True;
+end;
+
+function Option_GetLastChanged: TDateTime;
+begin
+  Result := lastchanged;
+end;
+
+procedure Option_SetChanged;
+begin
+  lastchanged := Now;
+  Option_Changed := True;
 end;
 
 procedure Option_EditProperties;
 begin
   Option_ShowForm;
 end;
+
+finalization
+  FreeAndNil(option_loadimage);
+  FreeAndNil(option_frontimage);
+  FreeAndNil(option_backimage);
+  FreeAndNil(option_icon);
 
 end.

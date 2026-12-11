@@ -5,17 +5,18 @@ unit Extension_Install;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
+  Buttons;
 
 type
   TExtInstallForm = class(TForm)
     ExtList: TListBox;
     Label11: TLabel;
-    OKBtn: TButton;
-    FindMoreBtn: TButton;
-    HelpBtn: TButton;
-    InstallBtn: TButton;
-    UninstallBtn: TButton;
+    OKBtn: TBitBtn;
+    FindMoreBtn: TBitBtn;
+    HelpBtn: TBitBtn;
+    InstallBtn: TBitBtn;
+    UninstallBtn: TBitBtn;
     OpenPackageDialog: TOpenDialog;
     Timer1: TTimer;
     procedure FindMoreBtnClick(Sender: TObject);
@@ -49,7 +50,8 @@ begin
   ExtInstallForm.changed := False;
   ExtInstallForm.ShowModal;
   Result := ExtInstallForm.changed;
-  MainForm.CreateExtensionMenuItems;
+  if MainForm <> nil then
+    MainForm.CreateExtensionMenuItems;
 end;
 
 procedure TExtInstallForm.Timer1Timer(Sender: TObject);
@@ -98,7 +100,7 @@ end;
 
 procedure TExtInstallForm.FindMoreBtnClick(Sender: TObject);
 begin
-  File_ShellExecute('open', 'http://www.yoyogames.com/extensions', '', False);
+  File_ShellOpen('http://gm.yoyogames.com/extensions.php', '', '');
 end;
 
 procedure TExtInstallForm.HelpBtnClick(Sender: TObject);
@@ -108,14 +110,14 @@ var
 begin
   if ExtList.ItemIndex < 0 then Exit;
   ind := Extension_Find(ExtList.Items[ExtList.ItemIndex]);
-  {$IFDEF DARWIN}
-  fn := ExtractFilePath(Application.ExeName) + '../Resources/extensions/' + Extension_HelpFile(ind);
-  {$ELSE}
-  fn := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator + Extension_HelpFile(ind);
-  {$ENDIF}
+  if not Extension_Exists(ind) then Exit;
+  fn := Extension_Path(ind) + Extension_HelpFile(ind);
   if not FileExists(fn) then
-    fn := Extension_Directory + Extension_HelpFile(ind);
-  File_ShellExecute('open', fn, '', False);
+    fn := ExtractFilePath(Application.ExeName) + 'extensions' + DirectorySeparator + Extension_HelpFile(ind);
+  if (not FileExists(fn)) and (Extension_Directory <> '') then
+    fn := IncludeTrailingPathDelimiter(Extension_Directory) + Extension_HelpFile(ind);
+  if FileExists(fn) then
+    File_ShellOpen(fn, '', '');
 end;
 
 end.

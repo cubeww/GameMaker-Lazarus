@@ -6,12 +6,12 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  Spin;
+  Buttons, MOcomponents;
 
 type
   THelpOptionsForm = class(TForm)
-    OKBtn: TButton;
-    CancelBtn: TButton;
+    OKBtn: TBitBtn;
+    CancelBtn: TBitBtn;
     HelpSeparateCheck: TCheckBox;
     HelpPanel: TPanel;
     Label1: TLabel;
@@ -21,14 +21,14 @@ type
     Label2: TLabel;
     Label4: TLabel;
     Label5: TLabel;
+    HelpLeftValue: TValueEdit;
+    HelpTopValue: TValueEdit;
+    HelpWidthValue: TValueEdit;
+    HelpHeightValue: TValueEdit;
     HelpBorderCheck: TCheckBox;
     HelpOnTopCheck: TCheckBox;
     HelpSizeableCheck: TCheckBox;
     HelpModalCheck: TCheckBox;
-    HelpLeftValue: TSpinEdit;
-    HelpTopValue: TSpinEdit;
-    HelpWidthValue: TSpinEdit;
-    HelpHeightValue: TSpinEdit;
     procedure HelpSeparateCheckClick(Sender: TObject);
   private
     { Private declarations }
@@ -83,7 +83,7 @@ begin
     helpopt_sizeable := HelpOptionsForm.HelpSizeableCheck.Checked;
     helpopt_ontop := HelpOptionsForm.HelpOnTopCheck.Checked;
     helpopt_modal := HelpOptionsForm.HelpModalCheck.Checked;
-    help_changed := True;
+    Help_SetChanged;
   end;
 end;
 

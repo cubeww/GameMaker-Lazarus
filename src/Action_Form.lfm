@@ -1,39 +1,89 @@
 object ActionForm: TActionForm
-  Left = 274
-  Height = 379
-  Top = 174
-  Width = 379
-  ActiveControl = WhoSelf
+  Left = 345
+  Top = 345
   BorderIcons = []
+  BorderStyle = bsSingle
   Caption = 'ActionForm'
-  ClientHeight = 379
-  ClientWidth = 379
+  ClientHeight = 320
+  ClientWidth = 303
+  Color = clBtnFace
+  Font.Color = clWindowText
   Font.Height = -11
-  FormStyle = fsStayOnTop
-  KeyPreview = True
-  OnCreate = FormCreate
-  OnDestroy = FormDestroy
-  OnShow = FormShow
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Icon.Data = {
+    0000010001001010000001000800680500001600000028000000100000002000
+    0000010008000000000000000000000000000000000000000000000000000000
+    0000A63C3600AD3A3400AD3A3500A73F3900BE383200BE383300C7383200CA38
+    3300CC383300C9393400CB393400CA3C3500E1393300E2393300EE3A3600F039
+    3300F1393400F03A3600F43A3500F53B3600FB3E3A00A8413C00A9433E00CB43
+    3900F7413D00AB484200BE665C00BF6C5E00AE7B6E00F4464200FE4F4B00FD51
+    4C00FD534F00FD544F00F9555200F4595700FE585300FE5C5800C1706500C171
+    6600E76A6300FD6F6C00E4706500FD736F00EE7E7A00FD757000FC7F7B00B582
+    7200BB887500E0924100F7A64300C28F7900C8957C00FA807D00FE827D00EAB3
+    7700B5848400CF9C8000FE858100F08D8700F28C8600D5A28300D6A38400DCA9
+    8700DEAB8800FEA39F00E9BBA100E8B9A200F5B3AA00EAC0AB00EAC7AF00FAD0
+    AE00EFC2B000EECAB600F9D2B100FAD3B100FAD4B400FAD5B500FBD5B600FAD6
+    B800FBD7B800FBD7B900FAD8BB00FBD9BC00FADABE00FBDABF00FADBBF00FBDC
+    C200FBDCC300FBDDC300FBDEC400FBDEC600FBDFC700F7D6CA00FFD5CC00F7DA
+    CC00FBE0C800FBE0C900FCE1CB00FCE2CC00FCE4CF00FCE4D000FCE4D100FCE6
+    D400FCE7D400FCE8D800FCEBDD00FDEEE000FDEFE200FEF0E500FDF1E600FDF1
+    E700FEF2E900FDF3EA00FDF3EB00FDF3EC00FDF5ED00FEF4EC00FEF5ED00FEF5
+    EE00FEF6EE00FEF6F000FEF7F100FEF8F100FEF8F200FEF8F300FEF9F400FEFA
+    F500FFFAF700FFFBF700FFFBF800FFFDFB00FFFEFB00FFFFFF00000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000008787
+    878787878787878787878787878787871D393939393939393939393987878787
+    3063615B585553514D4B483987878787316564625C595654504E4C3987878787
+    346967461B01162743524F3987878787356A490C0B0905021A44533987878787
+    3A6B291214110D0703285739878787873E6C19212622150E06175A3987878787
+    406E232C3B2E201008045D398787878740723D2F423725130A1C633987878787
+    40755E2D362A1F0F1847663987878787407D78603C241E2B4A6A683987878787
+    40817E7A76716F6D5F5F4539878787874084827F7B7773703333323987878787
+    40868583807C79744038398787878787404040404040413F403987878787FFFF
+    0000C0030000C0030000C0030000C0030000C0030000C0030000C0030000C003
+    0000C0030000C0030000C0030000C0030000C0030000C0070000C00F0000
+  }
   Position = poScreenCenter
-  LCLVersion = '0.9.29'
+  OnShow = FormShow
+  object ActionImg: TSimpleImage
+    Left = 8
+    Top = 16
+    Width = 32
+    Height = 32
+    Brush.Style = bsClear
+    Pen.Style = psClear
+    ImageIndex = 1
+  end
   object MotionBox: TPanel
     Left = 8
-    Height = 220
-    Top = 116
-    Width = 360
+    Top = 96
+    Width = 289
+    Height = 185
     BevelInner = bvRaised
     BevelOuter = bvLowered
-    ClientHeight = 220
-    ClientWidth = 360
     TabOrder = 2
     object Motion7: TSpeedButton
       Tag = 7
       Left = 96
-      Height = 25
       Top = 16
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 1
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000130B0000130B00000000000000000000FF00FFFF00FF
@@ -134,17 +184,16 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 1
       NumGlyphs = 4
     end
     object Motion8: TSpeedButton
       Tag = 8
       Left = 120
-      Height = 25
       Top = 16
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 2
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000130B0000130B00000000000000000000FF00FFFF00FF
@@ -245,17 +294,16 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 2
       NumGlyphs = 4
     end
     object Motion9: TSpeedButton
       Tag = 9
       Left = 144
-      Height = 25
       Top = 16
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 3
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000220B0000220B00000000000000000000FF00FFFF00FF
@@ -356,17 +404,16 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 3
       NumGlyphs = 4
     end
     object Motion4: TSpeedButton
       Tag = 4
       Left = 96
-      Height = 25
       Top = 40
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 4
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000130B0000130B00000000000000000000FF00FFFF00FF
@@ -467,17 +514,16 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 4
       NumGlyphs = 4
     end
     object Motion5: TSpeedButton
       Tag = 5
       Left = 120
-      Height = 25
       Top = 40
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 5
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000130B0000130B00000000000000000000FF00FFFF00FF
@@ -578,17 +624,16 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 5
       NumGlyphs = 4
     end
     object Motion6: TSpeedButton
       Tag = 6
       Left = 144
-      Height = 25
       Top = 40
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 6
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000130B0000130B00000000000000000000FF00FFFF00FF
@@ -689,17 +734,16 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 6
       NumGlyphs = 4
     end
     object Motion1: TSpeedButton
       Tag = 1
       Left = 96
-      Height = 25
       Top = 64
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 7
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000130B0000130B00000000000000000000FF00FFFF00FF
@@ -800,17 +844,16 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 7
       NumGlyphs = 4
     end
     object Motion2: TSpeedButton
       Tag = 2
       Left = 120
-      Height = 25
       Top = 64
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 8
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000130B0000130B00000000000000000000FF00FFFF00FF
@@ -911,17 +954,16 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 8
       NumGlyphs = 4
     end
     object Motion3: TSpeedButton
       Tag = 3
       Left = 144
-      Height = 25
       Top = 64
       Width = 25
+      Height = 25
       AllowAllUp = True
-      Color = clBtnFace
+      GroupIndex = 9
       Glyph.Data = {
         360C0000424D360C000000000000360000002800000040000000100000000100
         180000000000000C0000130B0000130B00000000000000000000FF00FFFF00FF
@@ -1022,63 +1064,160 @@ object ActionForm: TActionForm
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      GroupIndex = 9
       NumGlyphs = 4
     end
     object MotionText: TStaticText
       Left = 8
-      Height = 17
       Top = 48
       Width = 81
+      Height = 17
       Alignment = taRightJustify
+      AutoSize = False
       Caption = 'Directions:'
       TabOrder = 0
     end
     object SpeedEdit: TEdit
       Left = 96
-      Height = 21
       Top = 104
-      Width = 232
+      Width = 161
+      Height = 21
       TabOrder = 1
     end
     object StaticText1: TStaticText
       Left = 8
-      Height = 17
       Top = 108
       Width = 81
+      Height = 17
       Alignment = taRightJustify
+      AutoSize = False
       Caption = 'Speed:'
-      FocusControl = SpeedEdit
       TabOrder = 2
     end
     object Relative2Btn: TCheckBox
       Left = 96
-      Height = 18
+      Top = 160
+      Width = 89
+      Height = 17
       Hint = 'Values are relative to current values'
-      Top = 196
-      Width = 69
       Caption = 'Relative'
       ParentShowHint = False
       ShowHint = True
       TabOrder = 3
     end
   end
+  object OKBtn: TBitBtn
+    Left = 8
+    Top = 288
+    Width = 73
+    Height = 25
+    Caption = 'OK'
+    Default = True
+    ModalResult = 1
+    TabOrder = 3
+    Glyph.Data = {
+      36050000424D3605000000000000360400002800000010000000100000000100
+      08000000000000010000230B0000230B00000001000000010000016D0100036F
+      04003D7B4B0015872100188F28001F8D2A00258834002590370025993A00259D
+      3C00259F3D0016A52B0016A72B001AAD300021B238003F874A003B8A500023AD
+      420026B3490026B4480028B74D0029BA4A0029BB4F002ABB510032BC510032C0
+      520032C55F0048D67600FF00FF0057E084000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000001C1C1C1C1C1C
+      1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C
+      1C1C1C1C1C1C1C1C1C1C1C1C1C1C00001C1C1C1C1C1C1C1C1C1C1C1C1C010B0D
+      031C1C1C1C1C1C1C1C1C1C1C000B151A17031C1C1C1C1C1C1C1C1C000C181B03
+      1214031C1C1C1C1C1C1C000E191D031C050F16031C1C1C1C1C1C001D1D031C1C
+      1C1C0213031C1C1C1C1C1C03031C1C1C1C1C1C0311031C1C1C1C1C1C1C1C1C1C
+      1C1C1C1C0309031C1C1C1C1C1C1C1C1C1C1C1C1C1C040A101C1C1C1C1C1C1C1C
+      1C1C1C1C1C1C0608071C1C1C1C1C1C1C1C1C1C1C1C1C1C06071C1C1C1C1C1C1C
+      1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C
+    }
+  end
+  object BitBtn2: TBitBtn
+    Left = 224
+    Top = 288
+    Width = 73
+    Height = 25
+    Cancel = True
+    Caption = 'Cancel'
+    ModalResult = 2
+    TabOrder = 4
+    Glyph.Data = {
+      36040000424D3604000000000000360000002800000010000000100000000100
+      2000000000000004000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00002900DEFF3929A5FF00000000000000000000000000000000000000000000
+      000000000000000000006352B5FF2900DEFF0000000000000000000000000000
+      00002900DEFF3108DEFF524A6BFF000000000000000000000000000000000000
+      0000000000004229C6FF2900DEFF7B6BCEFF0000000000000000000000000000
+      00008473EFFF2900DEFF3918D6FF5A5A5AFF0000000000000000000000000000
+      00003918CEFF2900DEFFA59CC6FF000000000000000000000000000000000000
+      0000000000007B63EFFF2900DEFF5239C6FF636363FF00000000000000003918
+      CEFF2900DEFFA59CC6FF00000000000000000000000000000000000000000000
+      000000000000000000007B63EFFF2900DEFF5231C6FF52525AFF3110C6FF2900
+      D6FFA59CC6FF0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000007B5AEFFF2900DEFF2900D6FF2900D6FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000002908DEFF2900DEFF4229C6FF7373
+      73FF000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000003918CEFF2900DEFF735ACEFF3108E7FF5A39
+      D6FF7B7B8CFF0000000000000000000000000000000000000000000000000000
+      000000000000000000003918CEFF2900DEFF8C84BDFF00000000000000004218
+      E7FF4A29DEFF7B739CFF00000000000000000000000000000000000000000000
+      0000000000003910CEFF2900DEFF7363B5FF0000000000000000000000000000
+      00005A42E7FF3108DEFF7B6BB5FF000000000000000000000000000000000000
+      00003910CEFF2900DEFF5A42B5FF000000000000000000000000000000000000
+      000000000000947BEFFF2900DEFF000000000000000000000000000000004218
+      E7FF2900DEFF4229C6FF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003110
+      E7FF4A29E7FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000
+    }
+  end
   object ValueBox: TPanel
     Left = 8
-    Height = 220
-    Top = 116
-    Width = 360
+    Top = 96
+    Width = 289
+    Height = 185
     BevelInner = bvRaised
     BevelOuter = bvLowered
-    ClientHeight = 220
-    ClientWidth = 360
     TabOrder = 1
     object MenuBtn0: TSpeedButton
-      Left = 320
-      Height = 21
+      Left = 258
       Top = 8
       Width = 25
-      Color = clBtnFace
+      Height = 21
       Flat = True
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
@@ -1108,16 +1247,14 @@ object ActionForm: TActionForm
         84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      NumGlyphs = 0
       OnClick = MenuBtn0Click
     end
     object MenuBtn1: TSpeedButton
       Tag = 1
-      Left = 320
-      Height = 21
-      Top = 35
+      Left = 258
+      Top = 32
       Width = 25
-      Color = clBtnFace
+      Height = 21
       Flat = True
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
@@ -1147,16 +1284,14 @@ object ActionForm: TActionForm
         84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      NumGlyphs = 0
       OnClick = MenuBtn0Click
     end
     object MenuBtn2: TSpeedButton
       Tag = 2
-      Left = 320
-      Height = 21
-      Top = 68
+      Left = 258
+      Top = 56
       Width = 25
-      Color = clBtnFace
+      Height = 21
       Flat = True
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
@@ -1186,16 +1321,14 @@ object ActionForm: TActionForm
         84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      NumGlyphs = 0
       OnClick = MenuBtn0Click
     end
     object MenuBtn3: TSpeedButton
       Tag = 3
-      Left = 320
-      Height = 21
-      Top = 99
+      Left = 258
+      Top = 80
       Width = 25
-      Color = clBtnFace
+      Height = 21
       Flat = True
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
@@ -1225,16 +1358,14 @@ object ActionForm: TActionForm
         84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      NumGlyphs = 0
       OnClick = MenuBtn0Click
     end
     object MenuBtn4: TSpeedButton
       Tag = 4
-      Left = 320
-      Height = 21
-      Top = 132
+      Left = 258
+      Top = 104
       Width = 25
-      Color = clBtnFace
+      Height = 21
       Flat = True
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
@@ -1264,16 +1395,14 @@ object ActionForm: TActionForm
         84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      NumGlyphs = 0
       OnClick = MenuBtn0Click
     end
     object MenuBtn5: TSpeedButton
       Tag = 5
-      Left = 320
-      Height = 21
-      Top = 164
+      Left = 258
+      Top = 128
       Width = 25
-      Color = clBtnFace
+      Height = 21
       Flat = True
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
@@ -1303,100 +1432,103 @@ object ActionForm: TActionForm
         84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      NumGlyphs = 0
       OnClick = MenuBtn0Click
     end
     object ValueText0: TStaticText
       Left = 8
-      Height = 17
       Top = 12
-      Width = 145
+      Width = 81
+      Height = 17
       Alignment = taRightJustify
+      AutoSize = False
       Caption = 'message0:'
       TabOrder = 0
     end
     object ValueVal0: TEdit
-      Left = 160
-      Height = 21
+      Left = 96
       Top = 8
-      Width = 160
-      OnClick = ValueVal0Click
+      Width = 161
+      Height = 21
       TabOrder = 1
+      OnClick = ValueVal0Click
     end
     object ValueVal1: TEdit
       Tag = 1
-      Left = 160
+      Left = 96
+      Top = 32
+      Width = 161
       Height = 21
-      Top = 35
-      Width = 160
-      OnClick = ValueVal0Click
       TabOrder = 2
+      OnClick = ValueVal0Click
     end
     object ValueText1: TStaticText
       Tag = 1
       Left = 8
+      Top = 36
+      Width = 81
       Height = 17
-      Top = 40
-      Width = 145
       Alignment = taRightJustify
+      AutoSize = False
       Caption = 'message1:'
       TabOrder = 3
     end
     object ValueVal2: TEdit
       Tag = 2
-      Left = 160
+      Left = 96
+      Top = 56
+      Width = 161
       Height = 21
-      Top = 68
-      Width = 160
-      OnClick = ValueVal0Click
       TabOrder = 4
+      OnClick = ValueVal0Click
     end
     object ValueText2: TStaticText
       Tag = 2
       Left = 8
+      Top = 60
+      Width = 81
       Height = 17
-      Top = 72
-      Width = 145
       Alignment = taRightJustify
+      AutoSize = False
       Caption = 'message2:'
       TabOrder = 5
     end
     object ValueVal3: TEdit
       Tag = 3
-      Left = 160
+      Left = 96
+      Top = 80
+      Width = 161
       Height = 21
-      Top = 99
-      Width = 160
-      OnClick = ValueVal0Click
       TabOrder = 6
+      OnClick = ValueVal0Click
     end
     object ValueText3: TStaticText
       Tag = 3
       Left = 8
+      Top = 84
+      Width = 81
       Height = 17
-      Top = 104
-      Width = 145
       Alignment = taRightJustify
+      AutoSize = False
       Caption = 'message3:'
       TabOrder = 7
     end
     object RelativeBtn: TCheckBox
       Left = 96
-      Height = 18
+      Top = 160
+      Width = 89
+      Height = 17
       Hint = 'Values are relative to current values'
-      Top = 196
-      Width = 69
       Caption = 'Relative'
       ParentShowHint = False
       ShowHint = True
       TabOrder = 12
     end
     object NotBtn: TCheckBox
-      Left = 200
-      Height = 18
+      Left = 192
+      Top = 160
+      Width = 89
+      Height = 17
       Hint = 'Reverse the result of the question'
-      Top = 196
-      Width = 48
       Caption = 'NOT'
       ParentShowHint = False
       ShowHint = True
@@ -1404,58 +1536,57 @@ object ActionForm: TActionForm
     end
     object ValueVal4: TEdit
       Tag = 4
-      Left = 160
+      Left = 96
+      Top = 104
+      Width = 161
       Height = 21
-      Top = 132
-      Width = 160
-      OnClick = ValueVal0Click
       TabOrder = 8
+      OnClick = ValueVal0Click
     end
     object ValueText4: TStaticText
       Tag = 4
       Left = 8
+      Top = 108
+      Width = 81
       Height = 17
-      Top = 136
-      Width = 145
       Alignment = taRightJustify
+      AutoSize = False
       Caption = 'message4:'
       TabOrder = 9
     end
     object ValueVal5: TEdit
       Tag = 5
-      Left = 160
+      Left = 96
+      Top = 128
+      Width = 161
       Height = 21
-      Top = 164
-      Width = 160
-      OnClick = ValueVal0Click
       TabOrder = 10
+      OnClick = ValueVal0Click
     end
     object ValueText5: TStaticText
       Tag = 5
       Left = 8
+      Top = 132
+      Width = 81
       Height = 17
-      Top = 168
-      Width = 145
       Alignment = taRightJustify
+      AutoSize = False
       Caption = 'message5:'
       TabOrder = 11
     end
   end
   object WhoBox: TGroupBox
     Left = 48
-    Height = 100
     Top = 8
-    Width = 317
+    Width = 249
+    Height = 81
     Caption = ' Applies to '
-    ClientHeight = 77
-    ClientWidth = 309
     TabOrder = 0
     object WhoMenuBtn: TSpeedButton
-      Left = 278
-      Height = 21
-      Top = 53
+      Left = 216
+      Top = 34
       Width = 25
-      Color = clBtnFace
+      Height = 21
       Flat = True
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
@@ -1485,116 +1616,66 @@ object ActionForm: TActionForm
         84FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
       }
-      NumGlyphs = 0
       OnClick = WhoNameClick
     end
     object WhoSelf: TRadioButton
-      Left = 8
-      Height = 18
+      Left = 6
+      Top = 2
+      Width = 113
+      Height = 17
       Hint = 'Apply action to object itself'
-      Top = 5
-      Width = 43
       Caption = 'Self'
       Checked = True
-      OnClick = WhoOtherClick
       ParentShowHint = False
       ShowHint = True
-      State = cbChecked
       TabOrder = 0
+      TabStop = True
+      OnClick = WhoOtherClick
     end
     object WhoOther: TRadioButton
-      Left = 8
-      Height = 18
+      Left = 6
+      Top = 18
+      Width = 57
+      Height = 17
       Hint = 'Apply action to other object'
-      Top = 29
-      Width = 56
       Caption = 'Other'
-      OnClick = WhoOtherClick
       ParentShowHint = False
       ShowHint = True
       TabOrder = 1
-      TabStop = False
+      OnClick = WhoOtherClick
     end
     object WhoObject: TRadioButton
-      Left = 8
-      Height = 18
+      Left = 6
+      Top = 34
+      Width = 57
+      Height = 17
       Hint = 'Apply action to particular object'
-      Top = 53
-      Width = 66
       Caption = 'Object:'
-      OnClick = WhoOtherClick
       ParentShowHint = False
       ShowHint = True
       TabOrder = 2
-      TabStop = False
+      OnClick = WhoOtherClick
     end
     object WhoName: TEdit
-      Left = 118
+      Left = 70
+      Top = 34
+      Width = 145
       Height = 21
-      Top = 53
-      Width = 160
-      AutoSize = False
-      OnClick = WhoNameClick
       ReadOnly = True
       TabOrder = 3
+      OnClick = WhoNameClick
     end
   end
-  object OKBtn: TButton
-    Left = 293
-    Height = 21
-    Top = 344
-    Width = 75
-    Caption = '&OK'
-    Default = True
-    Font.Name = 'Default'
-    ModalResult = 1
-    ParentFont = False
-    TabOrder = 3
-  end
-  object CancelBtn: TButton
-    Left = 184
-    Height = 21
-    Top = 344
-    Width = 75
-    Cancel = True
-    Caption = '&Cancel'
-    Font.Name = 'Default'
-    ModalResult = 2
-    ParentFont = False
-    TabOrder = 4
-  end
   object FontDialog1: TFontDialog
+    Font.Color = clWindowText
     Font.Height = -11
-    MinFontSize = 0
-    MaxFontSize = 0
-    left = 88
-    top = 344
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    Left = 88
+    Top = 288
   end
   object ColorDialog1: TColorDialog
-    Color = clBlack
-    CustomColors.Strings = (
-      'ColorA=000000'
-      'ColorB=000080'
-      'ColorC=008000'
-      'ColorD=008080'
-      'ColorE=800000'
-      'ColorF=800080'
-      'ColorG=808000'
-      'ColorH=808080'
-      'ColorI=C0C0C0'
-      'ColorJ=0000FF'
-      'ColorK=00FF00'
-      'ColorL=00FFFF'
-      'ColorM=FF0000'
-      'ColorN=FF00FF'
-      'ColorO=FFFF00'
-      'ColorP=FFFFFF'
-      'ColorQ=C0DCC0'
-      'ColorR=F0CAA6'
-      'ColorS=F0FBFF'
-      'ColorT=A4A0A0'
-    )
-    left = 128
-    top = 344
+    Left = 184
+    Top = 288
   end
 end

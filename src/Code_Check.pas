@@ -12,6 +12,7 @@ var
 
 procedure Code_Report_Error(str: string; pos: Integer; descr: string);
 function Code_Syntax_Check_Program(str: string): Boolean;
+function Code_Syntax_Check_Expression(str: string): Boolean;
 
 implementation
 
@@ -29,11 +30,13 @@ begin
     code_error_line := 1;
     if pos < 1 then
       pos := 1;
-    if pos > Length(str) then
-      pos := Length(str);
+    if pos > Length(str) + 1 then
+      pos := Length(str) + 1;
     for i := 1 to pos do
     begin
-      if (str[i] = #13) or (str[i] = #10) then
+      if i > Length(str) then
+        Inc(code_error_position)
+      else if (str[i] = #13) or ((str[i] = #10) and ((i = 1) or (str[i - 1] <> #13))) then
       begin
         Inc(code_error_line);
         code_error_position := 0;
@@ -57,6 +60,20 @@ begin
   if not Code_Check2(str, tl1, tl2) then
     Exit;
   Result := Code_Check3_Program(str, tl2);
+end;
+
+function Code_Syntax_Check_Expression(str: string): Boolean;
+var
+  tl1: RTokenList1;
+  tl2: RTokenList2;
+begin
+  Result := False;
+  code_error_occured := False;
+  if not Code_Check1(str, tl1) then
+    Exit;
+  if not Code_Check2(str, tl1, tl2) then
+    Exit;
+  Result := Code_Check3_Expression(str, tl2);
 end;
 
 end.

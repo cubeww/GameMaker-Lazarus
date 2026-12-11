@@ -6,11 +6,10 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons,
-  StdCtrls, Graphics_SimpleImage, Action_Class;
+  StdCtrls, MOcomponents, Action_Class;
 
 type
   TActionForm = class(TForm)
-    CancelBtn: TButton;
     MotionBox: TPanel;
     Motion7: TSpeedButton;
     Motion8: TSpeedButton;
@@ -22,7 +21,8 @@ type
     Motion2: TSpeedButton;
     Motion3: TSpeedButton;
     MotionText: TStaticText;
-    OKBtn: TButton;
+    OKBtn: TBitBtn;
+    BitBtn2: TBitBtn;
     ValueBox: TPanel;
     ValueText0: TStaticText;
     ValueVal0: TEdit;
@@ -45,6 +45,7 @@ type
     MenuBtn3: TSpeedButton;
     WhoMenuBtn: TSpeedButton;
     ColorDialog1: TColorDialog;
+    ActionImg: TSimpleImage;
     SpeedEdit: TEdit;
     StaticText1: TStaticText;
     NotBtn: TCheckBox;
@@ -62,10 +63,8 @@ type
     procedure MenuBtn0Click(Sender: TObject);
     procedure FormCanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
       var Resize: Boolean);
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
   private
-    ActionImg: TSimpleImage;
+    { Private declarations }
   public
     { Public declarations }
   end;
@@ -561,20 +560,6 @@ procedure TActionForm.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);
 begin
   Resize := False;
-end;
-
-procedure TActionForm.FormCreate(Sender: TObject);
-begin
-  ActionImg := TSimpleImage.Create(Self);
-  ActionImg.Parent := Self;
-  ActionImg.Top := 24;
-  ActionImg.Left := 10;
-end;
-
-procedure TActionForm.FormDestroy(Sender: TObject);
-begin
-  if ActionImg <> nil then
-    ActionImg.Free;
 end;
 
 end.

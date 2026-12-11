@@ -6,12 +6,13 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, ComCtrls, Menus, LCLType, TimeLine_Class, Event_Class;
+  StdCtrls, ComCtrls, Menus, Buttons, LCLType,
+  TimeLine_Class, Event_Class;
 
 type
   TTimeLineForm = class(TForm)
-    Panel1: TPanel;
-    OKBtn: TButton;
+    ButtonPanel: TPanel;
+    OKBtn: TBitBtn;
     ActionPanel: TPanel;
     ActionList: TListBox;
     ListMenu: TPopupMenu;
@@ -36,17 +37,18 @@ type
     AddEvent1: TMenuItem;
     ChangeEvent1: TMenuItem;
     DeleteEvent1: TMenuItem;
-    AddEventBtn: TButton;
-    DeleteEventBtn: TButton;
-    ChangeEventBtn: TButton;
-    MergeEventBtn: TButton;
-    ShiftEventBtn: TButton;
-    ClearEventBtn: TButton;
     N4: TMenuItem;
     ShiftMoments1: TMenuItem;
     MergeMoments1: TMenuItem;
-    DuplicateEventBtn: TButton;
-    procedure ActionListStartDrag(Sender: TObject; var DragObject: TDragObject);
+    AddBtn: TBitBtn;
+    ChangeBtn: TBitBtn;
+    Delete: TBitBtn;
+    DuplicateBtn: TBitBtn;
+    ShiftBtn: TBitBtn;
+    MergeBtn: TBitBtn;
+    ClearBtn: TBitBtn;
+    SpreadBtn: TBitBtn;
+    ShowInformationBtn: TBitBtn;
     procedure OKBtnClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure ActionListDrawItem(Control: TWinControl; Index: Integer;
@@ -70,20 +72,22 @@ type
     procedure NameEditChange(Sender: TObject);
     procedure ActionListContextPopup(Sender: TObject; MousePos: TPoint;
       var Handled: Boolean);
-    procedure AddEventBtnClick(Sender: TObject);
+    procedure AddBtnClick(Sender: TObject);
     procedure EventListClick(Sender: TObject);
     procedure FormResize(Sender: TObject);
-    procedure DeleteEventBtnClick(Sender: TObject);
-    procedure ChangeEventBtnClick(Sender: TObject);
+    procedure DeleteBtnClick(Sender: TObject);
+    procedure ChangeBtnClick(Sender: TObject);
     procedure EventListContextPopup(Sender: TObject; MousePos: TPoint;
       var Handled: Boolean);
-    procedure MergeEventBtnClick(Sender: TObject);
-    procedure ClearEventBtnClick(Sender: TObject);
-    procedure ShiftEventBtnClick(Sender: TObject);
+    procedure MergeBtnClick(Sender: TObject);
+    procedure ClearBtnClick(Sender: TObject);
+    procedure ShiftBtnClick(Sender: TObject);
     procedure ActionPagesDrawTab(Control: TCustomTabControl; TabIndex: Integer;
       const Rect: TRect; Active: Boolean);
-    procedure DuplicateEventBtnClick(Sender: TObject);
+    procedure DuplicateBtnClick(Sender: TObject);
     procedure RecreateActionPanel;
+    procedure SpreadBtnClick(Sender: TObject);
+    procedure ShowInformationBtnClick(Sender: TObject);
   private
     thetimeline: CTimeLine;
     backup: CTimeLine;
@@ -95,7 +99,7 @@ type
     procedure CreateEventList(ind: Integer);
     procedure FillInActions;
     procedure SetHint(str: string); reintroduce;
-    procedure ActionImageMouseUp(Sender: TObject; Button: TMouseButton;
+    procedure ActionImageMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
   public
   end;
@@ -105,21 +109,27 @@ function TimeLine_ShowForm(ind: Integer): TTimeLineForm;
 implementation
 
 uses
-  TimeLine_Main, Object_Form, Maker_Form, Maker_Preferences, Resource_Tree,
-  Support_ValuesDialog, Graphics_SimpleImage, Library_Actions, Library_Main,
-  Action_Class, Action_Main, Action_Form;
+  LCLIntf,
+  TimeLine_Main, TimeLine_Information, Object_Form, Maker_Form,
+  Maker_Preferences, Maker_Registration, Resource_Tree, Support_ValuesDialog,
+  MOcomponents, Library_Actions, Library_Main, Action_Class, Action_Main,
+  Action_Form;
 
 {$R *.lfm}
 
+const
+  TCM_GETROWCOUNT_MSG = $132C;
+
 var
-  dragitem: Integer;
-  dragcopy: Boolean;
-  dragform: TTimeLineForm;
+  dragitem: Integer = -1;
+  dragcopy: Boolean = False;
+  dragform: TTimeLineForm = nil;
 
 function TimeLine_ShowForm(ind: Integer): TTimeLineForm;
 begin
   Result := TTimeLineForm.Create(nil);
-  MainForm.CorrectMDIPosition(Result);
+  if MainForm <> nil then
+    MainForm.CorrectMDIPosition(Result);
   Result.thetimeline := TimeLine_Data(ind);
   if Result.thetimeline <> nil then
     Result.thetimeline.CleanUp;
@@ -133,28 +143,29 @@ begin
   Result.FillInProperties;
   Result.CreateEventList(0);
   Result.ModalResult := mrCancel;
-  Result.BringToFront;
 end;
 
 procedure TTimeLineForm.RecreateActionPanel;
 begin
   Library_Destroy_Panel(ActionPages);
-  Library_Create_Panel(ActionPages, ActionImageMouseUp);
+  Library_Create_Panel(ActionPages, ActionImageMouseDown);
   FormResize(Self);
 end;
 
 procedure TTimeLineForm.FillInProperties;
 begin
   NameEdit.Text := TimeLine_Name(theindex);
+  Caption := 'Time Line Properties: ' + NameEdit.Text;
 end;
 
 procedure TTimeLineForm.NameEditChange(Sender: TObject);
 begin
   if TimeLine_Name(theindex) <> NameEdit.Text then
   begin
+    Caption := 'Time Line Properties: ' + NameEdit.Text;
     TimeLine_SetName(theindex, NameEdit.Text);
     ResourceTree_Repaint;
-    TimeLine_Changed := True;
+    TimeLine_SetChanged(theindex);
     changed := True;
   end;
 end;
@@ -188,7 +199,7 @@ begin
   end;
 end;
 
-procedure TTimeLineForm.AddEventBtnClick(Sender: TObject);
+procedure TTimeLineForm.AddBtnClick(Sender: TObject);
 var
   val, ind: Integer;
 begin
@@ -207,22 +218,26 @@ begin
   end;
 end;
 
-procedure TTimeLineForm.DeleteEventBtnClick(Sender: TObject);
+procedure TTimeLineForm.DeleteBtnClick(Sender: TObject);
+var
+  v1, v2: Integer;
 begin
   if (EventList.ItemIndex < 0) or (thetimeline = nil) or (currentevent = nil) then
     Exit;
-  if (currentevent.numb <= 0) or
-     (MessageDlg('Are you sure you want to remove the moment with all its actions?',
-       mtConfirmation, [mbYes, mbNo], 0) = mrYes) then
+  v1 := thetimeline.steps[EventList.ItemIndex];
+  v2 := v1;
+  if Query2Values('Deleting Moments', 'From moment:', v1, 'Till moment:', v2) then
   begin
-    thetimeline.Delete(thetimeline.steps[EventList.ItemIndex]);
+    if v1 < 0 then
+      v1 := 0;
+    thetimeline.Delete(v1, v2);
     CreateEventList(EventList.ItemIndex);
-    TimeLine_Changed := True;
+    TimeLine_SetChanged(theindex);
     changed := True;
   end;
 end;
 
-procedure TTimeLineForm.ChangeEventBtnClick(Sender: TObject);
+procedure TTimeLineForm.ChangeBtnClick(Sender: TObject);
 var
   oldval, newval, ind: Integer;
 begin
@@ -240,7 +255,7 @@ begin
         if ind >= 0 then
         begin
           CreateEventList(ind);
-          TimeLine_Changed := True;
+          TimeLine_SetChanged(theindex);
           changed := True;
         end
         else
@@ -252,37 +267,27 @@ begin
   end;
 end;
 
-procedure TTimeLineForm.DuplicateEventBtnClick(Sender: TObject);
+procedure TTimeLineForm.DuplicateBtnClick(Sender: TObject);
 var
-  oldval, newval, ind: Integer;
+  v1, v2, v3: Integer;
 begin
   if (EventList.ItemIndex < 0) or (thetimeline = nil) or (currentevent = nil) then
     Exit;
-  oldval := thetimeline.steps[EventList.ItemIndex];
-  newval := oldval;
-  if Query1Value('Duplicating a Moment', 'Indicate new moment:', newval) then
+  v1 := thetimeline.steps[EventList.ItemIndex];
+  v2 := v1;
+  v3 := v1 + 1;
+  if Query3Values('Duplicate Moments', 'From moment:', v1, 'Till moment:', v2, 'To moment:', v3) then
   begin
-    if newval >= 0 then
-    begin
-      if oldval <> newval then
-      begin
-        ind := thetimeline.Duplicate(oldval, newval);
-        if ind >= 0 then
-        begin
-          CreateEventList(ind);
-          TimeLine_Changed := True;
-          changed := True;
-        end
-        else
-          ShowMessage('New moment already exists.');
-      end;
-    end
-    else
-      ShowMessage('Moments cannot be negative.');
+    if v1 < 0 then
+      v1 := 0;
+    thetimeline.Duplicate(v1, v2, v3);
+    CreateEventList(EventList.ItemIndex);
+    TimeLine_SetChanged(theindex);
+    changed := True;
   end;
 end;
 
-procedure TTimeLineForm.MergeEventBtnClick(Sender: TObject);
+procedure TTimeLineForm.MergeBtnClick(Sender: TObject);
 var
   v1, v2: Integer;
 begin
@@ -294,14 +299,14 @@ begin
   begin
     if v1 < 0 then
       v1 := 0;
-    thetimeline.Merge(v1, v2 - v1);
+    thetimeline.Merge(v1, v2);
     CreateEventList(thetimeline.Find(v1));
-    TimeLine_Changed := True;
+    TimeLine_SetChanged(theindex);
     changed := True;
   end;
 end;
 
-procedure TTimeLineForm.ClearEventBtnClick(Sender: TObject);
+procedure TTimeLineForm.ClearBtnClick(Sender: TObject);
 begin
   if (EventList.ItemIndex < 0) or (thetimeline = nil) then
     Exit;
@@ -310,12 +315,12 @@ begin
   begin
     thetimeline.Clear;
     CreateEventList(0);
-    TimeLine_Changed := True;
+    TimeLine_SetChanged(theindex);
     changed := True;
   end;
 end;
 
-procedure TTimeLineForm.ShiftEventBtnClick(Sender: TObject);
+procedure TTimeLineForm.ShiftBtnClick(Sender: TObject);
 var
   v1, v2, v3: Integer;
 begin
@@ -323,16 +328,46 @@ begin
     Exit;
   v1 := thetimeline.steps[EventList.ItemIndex];
   v2 := v1;
-  v3 := 1;
-  if Query3Values('Shift Moments', 'From moment:', v1, 'Till moment:', v2, 'By amount:', v3) then
+  v3 := v1 + 1;
+  if Query3Values('Shift Moments', 'From moment:', v1, 'Till moment:', v2, 'To moment:', v3) then
   begin
     if v1 < 0 then
       v1 := 0;
-    thetimeline.Shift(v1, v2 - v1, v3);
+    thetimeline.Shift(v1, v2, v3);
     CreateEventList(EventList.ItemIndex);
-    TimeLine_Changed := True;
+    TimeLine_SetChanged(theindex);
     changed := True;
   end;
+end;
+
+procedure TTimeLineForm.SpreadBtnClick(Sender: TObject);
+var
+  v1, v2, v3: Integer;
+begin
+  if (EventList.ItemIndex < 0) or (thetimeline = nil) or (currentevent = nil) then
+    Exit;
+  v1 := thetimeline.steps[EventList.ItemIndex];
+  v2 := v1;
+  v3 := 100;
+  if Query3Values('Spread Moments', 'From moment:', v1, 'Till moment:', v2, 'Percentage:', v3) then
+  begin
+    if v1 < 0 then
+      v1 := 0;
+    if v3 >= 0 then
+    begin
+      thetimeline.Spread(v1, v2, v3);
+      CreateEventList(EventList.ItemIndex);
+      TimeLine_SetChanged(theindex);
+      changed := True;
+    end
+    else
+      ShowMessage('Percentage cannot be negative.');
+  end;
+end;
+
+procedure TTimeLineForm.ShowInformationBtnClick(Sender: TObject);
+begin
+  TimeLine_ShowInformation(theindex);
 end;
 
 procedure TTimeLineForm.EventListContextPopup(Sender: TObject; MousePos: TPoint;
@@ -381,11 +416,17 @@ begin
   ActionList.ShowHint := pref_actionhints;
   if pref_actionhints then
   begin
-    ind := ActionList.ItemAtPos(Point(X, Y), True);
+    ind := ActionList.ItemAtPos(Types.Point(X, Y), True);
     if (ind >= 0) and (currentevent <> nil) then
       s := Action_HintText(currentevent.actions[ind])
+    else if ActionList.Count = 0 then
+      s := 'Drag actions here'
     else
-      s := 'Drag actions here';
+    begin
+      ActionList.ShowHint := False;
+      Exit;
+    end;
+    ActionList.Hint := s;
     SetHint(s);
   end;
 end;
@@ -397,7 +438,7 @@ var
 begin
   if Button <> mbLeft then
   begin
-    ind := ActionList.ItemAtPos(Point(X, Y), True);
+    ind := ActionList.ItemAtPos(Types.Point(X, Y), True);
     if (ind >= 0) and (ind < ActionList.Items.Count) then
     begin
       if not ActionList.Selected[ind] then
@@ -423,7 +464,7 @@ begin
   end
   else
   begin
-    dragitem := ActionList.ItemAtPos(Point(X, Y), True);
+    dragitem := ActionList.ItemAtPos(Types.Point(X, Y), True);
     dragcopy := ssAlt in Shift;
     dragform := Self;
   end;
@@ -442,7 +483,7 @@ begin
     Exit;
   end;
   lb := Sender as TListBox;
-  ind := lb.ItemAtPos(Point(X, Y), True);
+  ind := lb.ItemAtPos(Types.Point(X, Y), True);
   if ind <> -1 then
   begin
     r := lb.ItemRect(ind);
@@ -480,11 +521,11 @@ begin
     FillInActions;
     lb.ItemIndex := ind;
   end;
-  TimeLine_Changed := True;
+  TimeLine_SetChanged(theindex);
   changed := True;
 end;
 
-procedure TTimeLineForm.ActionImageMouseUp(Sender: TObject; Button: TMouseButton;
+procedure TTimeLineForm.ActionImageMouseDown(Sender: TObject; Button: TMouseButton;
   Shift: TShiftState; X, Y: Integer);
 var
   act: CAction;
@@ -501,6 +542,11 @@ begin
       begin
         currentevent.Delete(ActionList.Items.Count - 1);
         FillInActions;
+      end
+      else
+      begin
+        TimeLine_SetChanged(theindex);
+        changed := True;
       end;
       ActionList.Invalidate;
     end
@@ -522,7 +568,7 @@ begin
     if dragitem >= 0 then
       Accept := (Source as TListBox).Parent.Parent is TTimeLineForm
     else
-      Accept := False;
+      (Source as TListBox).EndDrag(False);
   end;
 end;
 
@@ -559,12 +605,13 @@ end;
 
 procedure TTimeLineForm.EditProperties1Click(Sender: TObject);
 begin
-  if (ActionList.ItemIndex >= 0) and (ActionList.ItemIndex < currentevent.numb) then
+  if (currentevent <> nil) and (ActionList.ItemIndex >= 0) and
+     (ActionList.ItemIndex < currentevent.numb) then
   begin
     if Action_EditProperties(currentevent.actions[ActionList.ItemIndex]) then
     begin
       ActionList.Invalidate;
-      TimeLine_Changed := True;
+      TimeLine_SetChanged(theindex);
       changed := True;
     end;
   end;
@@ -610,7 +657,7 @@ begin
   end;
   FillInActions;
   ActionList.ItemIndex := pos;
-  TimeLine_Changed := True;
+  TimeLine_SetChanged(theindex);
   changed := True;
 end;
 
@@ -628,7 +675,7 @@ begin
   ActionList.ItemIndex := pos;
   if pos >= 0 then
     ActionList.Selected[pos] := True;
-  TimeLine_Changed := True;
+  TimeLine_SetChanged(theindex);
   changed := True;
 end;
 
@@ -641,7 +688,7 @@ procedure TTimeLineForm.Clear1Click(Sender: TObject);
 begin
   currentevent.Clear;
   FillInActions;
-  TimeLine_Changed := True;
+  TimeLine_SetChanged(theindex);
   changed := True;
 end;
 
@@ -659,17 +706,15 @@ begin
       if Application.Components[i] is THintWindow then
       begin
         hw := THintWindow(Application.Components[i]);
-        if hw.Visible and (hw.Caption <> str) then
+        if hw.Caption <> str then
         begin
-          r := hw.CalcHintRect(400, str, nil);
+          r := hw.CalcHintRect(600, str, nil);
           r.Left := r.Left + Mouse.CursorPos.X;
           r.Right := r.Right + Mouse.CursorPos.X;
           r.Top := r.Top + Mouse.CursorPos.Y + 24;
           r.Bottom := r.Bottom + Mouse.CursorPos.Y + 24;
           hw.ActivateHint(r, str);
-        end
-        else if not hw.Visible then
-          hw.Caption := '';
+        end;
         Break;
       end;
     end;
@@ -677,8 +722,23 @@ begin
 end;
 
 procedure TTimeLineForm.FormCreate(Sender: TObject);
+var
+  idx: Integer;
 begin
-  Library_Create_Panel(ActionPages, ActionImageMouseUp);
+  Library_Create_Panel(ActionPages, ActionImageMouseDown);
+  idx := pref_defaultobjecttab - 1;
+  if idx > ActionPages.PageCount then
+  begin
+    pref_defaultobjecttab := ActionPages.PageCount;
+    idx := ActionPages.PageCount - 1;
+  end;
+  if idx <= 0 then
+  begin
+    pref_defaultobjecttab := 1;
+    idx := 0;
+  end;
+  if (ActionPages.PageCount > 0) and (idx >= 0) and (idx < ActionPages.PageCount) then
+    ActionPages.ActivePageIndex := idx;
   FormResize(Sender);
 end;
 
@@ -686,12 +746,30 @@ procedure TTimeLineForm.ActionPagesDrawTab(Control: TCustomTabControl;
   TabIndex: Integer; const Rect: TRect; Active: Boolean);
 var
   s: string;
+  {$IFDEF WINDOWS}
+  lf: TLogFont;
+  newFont, oldFont: HFONT;
+  {$ENDIF}
 begin
   if Control.InheritsFrom(TCustomControl) then
   begin
     TCustomControl(TObject(Control)).Canvas.FillRect(Rect);
     s := ActionPages.Pages[TabIndex].Caption;
-    if ActionPages.TabPosition in [tpTop, tpBottom] then
+    if ActionPages.TabPosition in [tpLeft, tpRight] then
+    begin
+      {$IFDEF WINDOWS}
+      GetObject(TCustomControl(TObject(Control)).Canvas.Font.Handle, SizeOf(lf), @lf);
+      lf.lfEscapement := 2700;
+      lf.lfOrientation := 2700;
+      newFont := CreateFontIndirect(lf);
+      oldFont := SelectObject(TCustomControl(TObject(Control)).Canvas.Handle, newFont);
+      TCustomControl(TObject(Control)).Canvas.TextOut(Rect.Right - 4, Rect.Top + 4, s);
+      DeleteObject(SelectObject(TCustomControl(TObject(Control)).Canvas.Handle, oldFont));
+      {$ELSE}
+      TCustomControl(TObject(Control)).Canvas.TextOut(Rect.Left + 4, Rect.Top + 4, s);
+      {$ENDIF}
+    end
+    else
       TCustomControl(TObject(Control)).Canvas.TextOut(Rect.Left + 4, Rect.Top + 4, s);
   end;
 end;
@@ -700,7 +778,7 @@ procedure TTimeLineForm.FormClose(Sender: TObject; var CloseAction: TCloseAction
 var
   res: Integer;
 begin
-  if changed and TimeLine_Changed and (ModalResult <> mrOk) then
+  if changed and pref_warning and (ModalResult <> mrOk) then
   begin
     res := MessageDlg('Save the changes to ' + TimeLine_Name(theindex) + '?',
       mtWarning, [mbYes, mbNo, mbCancel], 0);
@@ -729,14 +807,19 @@ begin
   Close;
 end;
 
-procedure TTimeLineForm.ActionListStartDrag(Sender: TObject;
-  var DragObject: TDragObject);
-begin
-  dragitem := ActionList.ItemIndex;
-end;
-
 procedure TTimeLineForm.FormResize(Sender: TObject);
+var
+  rows: Integer;
 begin
+  rows := 1;
+  {$IFDEF WINDOWS}
+  if ActionPages.HandleAllocated then
+    rows := SendMessage(ActionPages.Handle, TCM_GETROWCOUNT_MSG, 0, 0);
+  {$ENDIF}
+  if rows < 1 then
+    rows := 1;
+  ActionPages.Width := 96 + 24 * rows;
+  ActionPanel.ReAlign;
   ActionList.Height := ActionPanel.Height - ActionList.Top - 5;
   ActionList.Width := ActionPanel.Width - ActionList.Left - 6;
   EventList.Height := ActionPanel.Height - EventList.Top - 5;

@@ -1,42 +1,41 @@
 object ScriptInfoForm: TScriptInfoForm
-  Left = 550
-  Height = 409
-  Top = 267
-  Width = 416
-  ActiveControl = InfoList
+  Left = 297
+  Top = 293
   Caption = 'Script Information'
-  ClientHeight = 409
-  ClientWidth = 416
+  ClientHeight = 373
+  ClientWidth = 400
+  Color = clBtnFace
+  Font.Color = clWindowText
   Font.Height = -11
-  FormStyle = fsStayOnTop
-  OnClose = FormClose
-  Position = poDefault
-  LCLVersion = '0.9.29'
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  FormStyle = fsMDIChild
+  Position = poDefaultPosOnly
   Visible = True
+  OnClose = FormClose
   object ToolBar: TToolBar
     Left = 0
-    Height = 24
     Top = 0
-    Width = 416
-    AutoSize = True
+    Width = 400
+    Height = 28
     BorderWidth = 1
     Images = ImagesForm.ToolbarImages
     Indent = 3
-    ParentFont = False
     ParentShowHint = False
     ShowHint = True
     TabOrder = 0
+    Wrapable = False
     object OKBtn: TToolButton
       Left = 3
+      Top = 0
       Hint = 'Close the form'
-      Top = 2
       Caption = 'OKBtn'
       ImageIndex = 18
       OnClick = OKBtnClick
     end
     object ToolButton2: TToolButton
       Left = 26
-      Top = 2
+      Top = 0
       Width = 8
       Caption = 'ToolButton2'
       ImageIndex = 14
@@ -44,15 +43,15 @@ object ScriptInfoForm: TScriptInfoForm
     end
     object SaveBtn: TToolButton
       Left = 34
+      Top = 0
       Hint = 'Save the information to a file'
-      Top = 2
       Caption = 'SaveBtn'
       ImageIndex = 2
       OnClick = SaveBtnClick
     end
     object ToolButton3: TToolButton
       Left = 57
-      Top = 2
+      Top = 0
       Width = 8
       Caption = 'ToolButton3'
       ImageIndex = 3
@@ -60,15 +59,15 @@ object ScriptInfoForm: TScriptInfoForm
     end
     object PrintBtn: TToolButton
       Left = 65
+      Top = 0
       Hint = 'Print the information'
-      Top = 2
       Caption = 'PrintBtn'
       ImageIndex = 3
       OnClick = PrintBtnClick
     end
     object ToolButton1: TToolButton
       Left = 88
-      Top = 2
+      Top = 0
       Width = 8
       Caption = 'ToolButton1'
       ImageIndex = 4
@@ -76,8 +75,8 @@ object ScriptInfoForm: TScriptInfoForm
     end
     object RefreshBtn: TToolButton
       Left = 96
+      Top = 0
       Hint = 'Refresh the Information'
-      Top = 2
       Caption = 'RefreshBtn'
       ImageIndex = 84
       OnClick = RefreshBtnClick
@@ -85,34 +84,46 @@ object ScriptInfoForm: TScriptInfoForm
   end
   object InfoStatus: TStatusBar
     Left = 0
-    Height = 15
-    Top = 394
-    Width = 416
+    Top = 354
+    Width = 400
+    Height = 19
     Panels = <    
       item
         Text = 'Click a line to move to the resource'
         Width = 50
       end>
+    SimplePanel = False
   end
-  object InfoList: TMemo
+  object InfoList: TRichMemo
     Left = 0
-    Height = 370
-    Top = 24
-    Width = 416
+    Top = 28
+    Width = 400
+    Height = 326
+    Cursor = crHandPoint
     Align = alClient
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    Lines.Strings = (
+      'InfoList'
+    )
     ParentFont = False
-    ScrollBars = ssAutoVertical
-    TabOrder = 1
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 2
+    WordWrap = False
+    OnMouseDown = InfoListMouseDown
   end
   object PrintDialog1: TPrintDialog
-    left = 168
-    top = 40
+    Left = 168
+    Top = 40
   end
   object SaveDialog1: TSaveDialog
     DefaultExt = '.rtf'
     Filter = 'Documents|*.rtf|Text Files|*.txt'
     Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
-    left = 128
-    top = 40
+    Left = 128
+    Top = 40
   end
 end

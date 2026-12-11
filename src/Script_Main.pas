@@ -5,10 +5,10 @@ unit Script_Main;
 interface
 
 uses
-  ComCtrls, Support_Stream, Script_Class;
+  Classes, SysUtils, ComCtrls, Support_Stream, Script_Class;
 
 var
-  Script_Changed: Boolean;
+  Script_Changed: Boolean = False;
 
 procedure Script_Init;
 procedure Script_Import(fname: string);
@@ -25,22 +25,45 @@ function Script_Exists(ind: Integer): Boolean;
 function Script_Name(ind: Integer): string;
 procedure Script_SetName(ind: Integer; nm: string);
 function Script_Find(nm: string): Integer;
+function Script_LastChanged(ind: Integer): TDateTime;
+procedure Script_SetChanged(ind: Integer);
+procedure Script_SetLastChanged(ind: Integer; dt: TDateTime);
 function Script_Data(ind: Integer): CScript;
 function Script_ImageIndex(ind: Integer): Integer;
 procedure Script_EditProperties(ind: Integer);
+procedure Script_EditPropertiesLine(ind, line: Integer);
 procedure Script_Properties_Closed(ind: Integer);
 
 implementation
 
 uses
-  SysUtils, Dialogs, Support_File, Maker_Form, Maker_Preferences,
+  Dialogs, Support_File, Maker_Form, Maker_Preferences,
   Resource_Tree, Script_Form;
 
 var
   items: array of CScript = nil;
   forms: array of TScriptForm = nil;
   names: array of string = nil;
+  lastchanged: array of TDateTime = nil;
   number: Integer = 0;
+
+function ReadCompressedCStream(str: CStream): CStream;
+var
+  mem: TMemoryStream;
+begin
+  mem := str.ReadStreamC;
+  try
+    Result := CStream.Create;
+    if mem.Size > 0 then
+    begin
+      mem.Position := 0;
+      Result.CopyFrom(mem, mem.Size);
+      Result.Position := 0;
+    end;
+  finally
+    mem.Free;
+  end;
+end;
 
 procedure Script_Init;
 var
@@ -56,6 +79,7 @@ begin
     SetLength(items, 0);
     SetLength(forms, 0);
     SetLength(names, 0);
+    SetLength(lastchanged, 0);
     number := 0;
   end;
   Script_Changed := False;
@@ -104,10 +128,14 @@ begin
       if Pos('#define', line) = 1 then
         Break;
       if scr <> '' then
-        scr := scr + #10;
+        scr := scr + #13#10;
       scr := scr + line;
     end;
-    items[ind].script := scr;
+    if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+    begin
+      items[ind].script := scr;
+      Script_SetChanged(ind);
+    end;
   end;
   CloseFile(f);
 end;
@@ -119,7 +147,7 @@ begin
   if ResourceTree_Type(node) = 3 then
   begin
     ind := ResourceTree_Index(node);
-    if items[ind] <> nil then
+    if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
     begin
       WriteLn(f, '#define ' + names[ind]);
       WriteLn(f, items[ind].script);
@@ -149,29 +177,44 @@ end;
 
 function Script_Load(str: CStream): Boolean;
 var
-  i: Integer;
+  ver, i: Integer;
+  cstr: CStream;
   ex: Boolean;
 begin
   Result := False;
   Script_Init;
-  if str.ReadInteger <> 400 then
+  ver := str.ReadInteger;
+  if (ver <> 400) and (ver <> 800) then
     Exit;
   number := str.ReadInteger;
   SetLength(items, number);
   SetLength(forms, number);
   SetLength(names, number);
+  SetLength(lastchanged, number);
   for i := 0 to number - 1 do
   begin
-    ex := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    if ex then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CScript.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
+    if ver >= 800 then
+      cstr := ReadCompressedCStream(str)
+    else
+      cstr := str;
+    try
+      ex := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      if ex then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CScript.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   Script_Changed := False;
@@ -180,29 +223,44 @@ end;
 
 function Script_Merge(str: CStream; var delta: Integer): Boolean;
 var
-  i, n: Integer;
+  ver, i, n: Integer;
+  cstr: CStream;
   ex: Boolean;
 begin
   Result := False;
   delta := number;
-  if str.ReadInteger <> 400 then
+  ver := str.ReadInteger;
+  if (ver <> 400) and (ver <> 800) then
     Exit;
   n := str.ReadInteger;
   SetLength(items, number + n);
   SetLength(forms, number + n);
   SetLength(names, number + n);
+  SetLength(lastchanged, number + n);
   for i := number to number + n - 1 do
   begin
-    ex := str.ReadBoolean;
-    items[i] := nil;
-    forms[i] := nil;
-    names[i] := '';
-    if ex then
-    begin
-      names[i] := str.ReadString;
-      items[i] := CScript.Create;
-      if not items[i].LoadFromStream(str) then
-        Exit;
+    if ver >= 800 then
+      cstr := ReadCompressedCStream(str)
+    else
+      cstr := str;
+    try
+      ex := cstr.ReadBoolean;
+      items[i] := nil;
+      forms[i] := nil;
+      names[i] := '';
+      lastchanged[i] := Now;
+      if ex then
+      begin
+        names[i] := cstr.ReadString;
+        if ver >= 800 then
+          lastchanged[i] := cstr.ReadReal;
+        items[i] := CScript.Create;
+        if not items[i].LoadFromStream(cstr) then
+          Exit;
+      end;
+    finally
+      if ver >= 800 then
+        cstr.Free;
     end;
   end;
   number := number + n;
@@ -214,18 +272,27 @@ end;
 function Script_Save(str: CStream; exe: Boolean): Boolean;
 var
   i: Integer;
+  cstr: CStream;
 begin
   Result := False;
-  str.WriteInteger(400);
+  str.WriteInteger(800);
   str.WriteInteger(number);
   for i := 0 to number - 1 do
   begin
-    str.WriteBoolean(items[i] <> nil);
-    if items[i] <> nil then
-    begin
-      str.WriteString(names[i]);
-      if not items[i].SaveToStream(str, exe) then
-        Exit;
+    cstr := CStream.Create;
+    try
+      cstr.WriteBoolean(items[i] <> nil);
+      if items[i] <> nil then
+      begin
+        cstr.WriteString(names[i]);
+        if not exe then
+          cstr.WriteReal(lastchanged[i]);
+        if not items[i].SaveToStream(cstr, exe) then
+          Exit;
+      end;
+      str.WriteStreamC(cstr);
+    finally
+      cstr.Free;
     end;
   end;
   Result := True;
@@ -238,10 +305,12 @@ begin
     SetLength(items, number + 5);
     SetLength(forms, number + 5);
     SetLength(names, number + 5);
+    SetLength(lastchanged, number + 5);
   end;
   Inc(number);
   items[number - 1] := CScript.Create;
   names[number - 1] := 'script' + IntToStr(number - 1);
+  lastchanged[number - 1] := Now;
   forms[number - 1] := nil;
   Result := number - 1;
   Script_Changed := True;
@@ -313,6 +382,28 @@ begin
     end;
 end;
 
+function Script_LastChanged(ind: Integer): TDateTime;
+begin
+  Result := Now;
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+    Result := lastchanged[ind];
+end;
+
+procedure Script_SetChanged(ind: Integer);
+begin
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+  begin
+    lastchanged[ind] := Now;
+    Script_Changed := True;
+  end;
+end;
+
+procedure Script_SetLastChanged(ind: Integer; dt: TDateTime);
+begin
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+    lastchanged[ind] := dt;
+end;
+
 function Script_Data(ind: Integer): CScript;
 begin
   Result := nil;
@@ -342,13 +433,27 @@ begin
       if s <> items[ind].script then
       begin
         items[ind].script := s;
-        Script_Changed := True;
+        Script_SetChanged(ind);
       end;
     end
     else if forms[ind] <> nil then
       forms[ind].BringToFront
     else
       forms[ind] := Script_ShowForm(ind);
+  end;
+end;
+
+procedure Script_EditPropertiesLine(ind, line: Integer);
+begin
+  if (ind >= 0) and (ind < number) and (items[ind] <> nil) then
+  begin
+    Script_EditProperties(ind);
+    if pref_codeeditorinternal or (pref_codeeditor = '') or
+       (not FileExists(pref_codeeditor)) then
+    begin
+      if (line > 0) and (forms[ind] <> nil) and (forms[ind].editor <> nil) then
+        forms[ind].editor.GotoPosition(line - 1, 0);
+    end;
   end;
 end;
 

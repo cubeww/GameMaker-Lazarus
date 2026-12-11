@@ -6,20 +6,20 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ComCtrls, StdCtrls,
-  Menus, Spin, PrintersDlgs, Clipbrd,
+  Menus, PrintersDlgs, Clipbrd,
   RichMemo, Maker_Images;
 
 type
   THelpForm = class(TForm)
     Editor: TRichMemo;
-    FontSize: TSpinEdit;
     ToolBar: TToolBar;
     CutButton: TToolButton;
     CopyButton: TToolButton;
     PasteButton: TToolButton;
     ToolButton10: TToolButton;
     FontName: TComboBox;
-    ToolButton11: TToolButton;
+    FontSizeStr: TEdit;
+    FontSize: TUpDown;
     BoldButton: TToolButton;
     ItalicButton: TToolButton;
     UnderlineButton: TToolButton;
@@ -80,9 +80,6 @@ type
     Options1: TMenuItem;
     OptionsBtn: TToolButton;
     ToolButton6: TToolButton;
-    procedure EditorKeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
-    procedure EditorMouseUp(Sender: TObject; Button: TMouseButton;
-      Shift: TShiftState; X, Y: Integer);
     procedure EditorSelectionChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure Undo1Click(Sender: TObject);
@@ -120,6 +117,9 @@ type
     oldcolor: TColor;
     changed: Boolean;
     fp: TFontParams;
+    procedure EditorKeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure EditorMouseUp(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
     procedure GetFontNames;
     procedure UpdateForm;
   public
@@ -129,7 +129,7 @@ type
 var
   HelpForm: THelpForm;
 
-procedure Help_ShowForm(str: TMemoryStream);
+procedure Help_ShowForm(str: TMemoryStream = nil);
 
 implementation
 
@@ -140,13 +140,23 @@ uses
 
 procedure Help_ShowForm(str: TMemoryStream);
 begin
+  FreeAndNil(HelpForm.backup);
   HelpForm.backup := TMemoryStream.Create;
   if str <> nil then
+  begin
+    str.Position := 0;
     HelpForm.backup.LoadFromStream(str);
-  HelpForm.Editor.Clear;
-  HelpForm.backup.Position := 0;
-  HelpForm.Editor.LoadRichText(HelpForm.backup);
-  HelpForm.backup.Position := 0;
+    HelpForm.Editor.Lines.Clear;
+    HelpForm.backup.Position := 0;
+    HelpForm.Editor.LoadRichText(HelpForm.backup);
+    HelpForm.backup.Position := 0;
+  end
+  else
+  begin
+    HelpForm.Editor.SaveRichText(HelpForm.backup);
+    HelpForm.backup.Position := 0;
+  end;
+  HelpForm.Editor.Color := helpopt_backcolor;
   HelpForm.oldcolor := HelpForm.Editor.Color;
   HelpForm.changed := False;
   HelpForm.ModalResult := mrCancel;
@@ -157,6 +167,7 @@ procedure THelpForm.GetFontNames;
 var
   i: Integer;
 begin
+  FontName.Items.Clear;
   for i := 0 to Screen.Fonts.Count - 1 do
     FontName.Items.Add(Screen.Fonts[i]);
   FontName.Sorted := True;
@@ -167,34 +178,39 @@ begin
   if Visible then
   begin
     FUpdating := True;
-    BoldButton.Down := fsBold in fp.Style;
-    ItalicButton.Down := fsItalic in fp.Style;
-    UnderlineButton.Down := fsUnderline in fp.Style;
-    FontSize.Value := fp.Size;
-    FontName.ItemIndex := FontName.Items.IndexOf(fp.Name);
-    CopyButton.Enabled := Editor.SelLength > 0;
-    CutButton.Enabled := CopyButton.Enabled;
-    PasteButton.Enabled := Clipboard.HasFormat(CF_TEXT);
-    Bold1.Checked := BoldButton.Down;
-    Italic1.Checked := ItalicButton.Down;
-    Underline1.Checked := UnderlineButton.Down;
-    Bulletedlist1.Checked := BulletsButton.Down;
-    Alignleft1.Checked := LeftAlign.Down;
-    Aligncenter1.Checked := CenterAlign.Down;
-    Alignright1.Checked := RightAlign.Down;
-    Undo1.Enabled := Editor.CanUndo;
-    Cut1.Enabled := CutButton.Enabled;
-    Copy1.Enabled := CopyButton.Enabled;
-    Paste1.Enabled := PasteButton.Enabled;
-    StatusBar1.Panels[0].Text := IntToStr(Editor.CaretPos.X + 1) + ':';
-    StatusBar1.Panels[1].Text := IntToStr(Editor.CaretPos.Y + 1);
-    if Editor.CanUndo then
-      StatusBar1.Panels[2].Text := 'Modified'
-    else
-      StatusBar1.Panels[2].Text := '';
-    if Editor.CanFocus then
-      Editor.SetFocus;
-    FUpdating := False;
+    try
+      BoldButton.Down := fsBold in fp.Style;
+      ItalicButton.Down := fsItalic in fp.Style;
+      UnderlineButton.Down := fsUnderline in fp.Style;
+      if fp.Size > 0 then
+        FontSize.Position := fp.Size;
+      FontName.ItemIndex := FontName.Items.IndexOf(fp.Name);
+      CopyButton.Enabled := Editor.SelLength > 0;
+      CutButton.Enabled := CopyButton.Enabled;
+      PasteButton.Enabled := Clipboard.HasFormat(CF_TEXT);
+      Bold1.Checked := BoldButton.Down;
+      Italic1.Checked := ItalicButton.Down;
+      Underline1.Checked := UnderlineButton.Down;
+      Bulletedlist1.Checked := BulletsButton.Down;
+      Alignleft1.Checked := LeftAlign.Down;
+      Aligncenter1.Checked := CenterAlign.Down;
+      Alignright1.Checked := RightAlign.Down;
+      Undo1.Enabled := Editor.CanUndo;
+      Cut1.Enabled := CutButton.Enabled;
+      Copy1.Enabled := CopyButton.Enabled;
+      Paste1.Enabled := PasteButton.Enabled;
+      if StatusBar1.Panels.Count >= 3 then
+      begin
+        StatusBar1.Panels[0].Text := IntToStr(Editor.CaretPos.Y + 1) + ':';
+        StatusBar1.Panels[1].Text := IntToStr(Editor.CaretPos.X + 1);
+        if Editor.Modified then
+          StatusBar1.Panels[2].Text := 'Modified'
+        else
+          StatusBar1.Panels[2].Text := '';
+      end;
+    finally
+      FUpdating := False;
+    end;
   end;
 end;
 
@@ -211,6 +227,8 @@ begin
     finally
       fs.Free;
     end;
+    Help_SetChanged;
+    changed := True;
   end;
 end;
 
@@ -236,6 +254,10 @@ end;
 
 procedure THelpForm.Print1Click(Sender: TObject);
 begin
+  if PrintDialog1.Execute then
+  begin
+    // Native rich-text print hook
+  end;
 end;
 
 procedure THelpForm.Closesavingchanges1Click(Sender: TObject);
@@ -279,12 +301,14 @@ var
   ln: Integer;
 begin
   try
-    ln := Editor.CaretPos.Y;
-    ln := StrToInt(InputBox('Goto Line', 'line number:', IntToStr(ln)));
+    ln := Editor.CaretPos.Y + 1;
+    ln := StrToInt(InputBox('Goto Line', 'Line number:', IntToStr(ln)));
   except
     Exit;
   end;
-  Editor.CaretPos := Point(0, ln);
+  if ln < 1 then
+    ln := 1;
+  Editor.CaretPos := Point(0, ln - 1);
   Editor.SelLength := 0;
   UpdateForm;
 end;
@@ -300,6 +324,8 @@ begin
     fp.Color := FontDialog1.Font.Color;
     fp.Style := FontDialog1.Font.Style;
     Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
+    Help_SetChanged;
+    changed := True;
     UpdateForm;
   end;
 end;
@@ -330,6 +356,8 @@ begin
   begin
     fp.Color := ColorDialog1.Color;
     Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
+    Help_SetChanged;
+    changed := True;
     UpdateForm;
   end;
 end;
@@ -340,7 +368,8 @@ begin
   if ColorDialog1.Execute then
   begin
     Editor.Color := ColorDialog1.Color;
-    help_changed := True;
+    helpopt_backcolor := Editor.Color;
+    Help_SetChanged;
     changed := True;
   end;
 end;
@@ -348,6 +377,16 @@ end;
 procedure THelpForm.Align1Click(Sender: TObject);
 begin
   if FUpdating then Exit;
+  case TComponent(Sender).Tag of
+    0: Editor.Alignment := taLeftJustify;
+    1: Editor.Alignment := taRightJustify;
+    2: Editor.Alignment := taCenter;
+  end;
+  LeftAlign.Down := Editor.Alignment = taLeftJustify;
+  RightAlign.Down := Editor.Alignment = taRightJustify;
+  CenterAlign.Down := Editor.Alignment = taCenter;
+  Help_SetChanged;
+  changed := True;
   UpdateForm;
 end;
 
@@ -365,6 +404,8 @@ begin
   else
     fp.Style := fp.Style - [fsBold];
   Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
+  Help_SetChanged;
+  changed := True;
   UpdateForm;
 end;
 
@@ -376,6 +417,8 @@ begin
   else
     fp.Style := fp.Style - [fsItalic];
   Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
+  Help_SetChanged;
+  changed := True;
   UpdateForm;
 end;
 
@@ -387,6 +430,8 @@ begin
   else
     fp.Style := fp.Style - [fsUnderline];
   Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
+  Help_SetChanged;
+  changed := True;
   UpdateForm;
 end;
 
@@ -397,21 +442,33 @@ begin
   begin
     fp.Name := FontName.Items[FontName.ItemIndex];
     Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
+    Help_SetChanged;
+    changed := True;
     UpdateForm;
   end;
 end;
 
 procedure THelpForm.FontSizeStrChange(Sender: TObject);
+var
+  sz: Integer;
 begin
   if FUpdating then Exit;
-  fp.Size := FontSize.Value;
-  Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
-  UpdateForm;
+  sz := StrToIntDef(FontSizeStr.Text, FontSize.Position);
+  if sz > 0 then
+  begin
+    fp.Size := sz;
+    Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
+    Help_SetChanged;
+    changed := True;
+    UpdateForm;
+  end;
 end;
 
 procedure THelpForm.BulletsButtonClick(Sender: TObject);
 begin
   if FUpdating then Exit;
+  Help_SetChanged;
+  changed := True;
   UpdateForm;
 end;
 
@@ -434,15 +491,30 @@ end;
 
 procedure THelpForm.EditorChange(Sender: TObject);
 begin
-  help_changed := True;
+  if FUpdating then Exit;
+  Help_SetChanged;
   changed := True;
   Undo1.Enabled := Editor.CanUndo;
   UpdateForm;
 end;
 
 procedure THelpForm.FormCreate(Sender: TObject);
+var
+  p: TStatusPanel;
 begin
   GetFontNames;
+  Editor.OnKeyUp := EditorKeyUp;
+  Editor.OnMouseUp := EditorMouseUp;
+  if StatusBar1.Panels.Count < 3 then
+  begin
+    StatusBar1.Panels.Clear;
+    p := StatusBar1.Panels.Add;
+    p.Width := 50;
+    p := StatusBar1.Panels.Add;
+    p.Width := 50;
+    p := StatusBar1.Panels.Add;
+    p.Width := 100;
+  end;
   Editor.HandleNeeded;
 end;
 
@@ -450,8 +522,10 @@ procedure THelpForm.FormShow(Sender: TObject);
 begin
   if Editor.GetTextAttributes(Editor.SelStart, fp) then
   begin
-    fp.Name := Editor.Font.Name;
-    Editor.SetTextAttributes(Editor.SelStart, Editor.SelLength, fp);
+    if fp.Name = '' then
+      fp.Name := Editor.Font.Name;
+    if fp.Size <= 0 then
+      fp.Size := Editor.Font.Size;
     UpdateForm;
   end;
 end;
@@ -476,17 +550,21 @@ begin
     end;
     if res = mrNo then
     begin
-      backup.Position := 0;
-      Editor.LoadRichText(backup);
+      if backup <> nil then
+      begin
+        backup.Position := 0;
+        Editor.LoadRichText(backup);
+      end;
       Editor.Color := oldcolor;
+      helpopt_backcolor := oldcolor;
     end;
   end;
-  backup.Free;
-  if helpopt_data <> nil then
-    helpopt_data.Free;
+  FreeAndNil(backup);
+  FreeAndNil(helpopt_data);
   helpopt_data := TMemoryStream.Create;
-  if Length(HelpForm.Editor.Lines.Text) > 0 then
-    HelpForm.Editor.SaveRichText(helpopt_data);
+  if Length(Editor.Lines.Text) > 0 then
+    Editor.SaveRichText(helpopt_data);
+  helpopt_backcolor := Editor.Color;
   CanClose := True;
 end;
 

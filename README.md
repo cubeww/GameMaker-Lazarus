@@ -1,6 +1,6 @@
 # GameMaker-Lazarus
 
-An open-source 1:1 Lazarus (Free Pascal / LCL) reconstruction of the classic **GameMaker** IDE, aiming to faithfully reproduce its original architecture, UI layout, resource formats, and editing workflows.
+An open-source 1:1 Lazarus (Free Pascal / LCL) reconstruction of the classic **GameMaker 8.1** IDE, aiming to faithfully reproduce its original architecture, UI layout, resource formats, and editing workflows.
 
 ## Project Structure
 
